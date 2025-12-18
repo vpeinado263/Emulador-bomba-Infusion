@@ -1,4 +1,4 @@
-const closeStep = () => {
+const CloseStep = () => {
   return (
     <div className="flex-1 flex flex-col justify-center items-center text-sm">
       <div className="flex flex-col items-center mb-2">
@@ -9,4 +9,4 @@ const closeStep = () => {
   );
 };
 
-export default closeStep;
+export default CloseStep;
