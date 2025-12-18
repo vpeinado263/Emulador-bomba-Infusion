@@ -1,5 +1,5 @@
 # simulador-bomba-infusión
-Proyecto educativo que simula la lógica de una bomba de Insulina. 
+Proyecto educativo que simula la lógica de una bomba de Infusión. 
 Entorno Web.
 
 ## Archivo de script de Bash 
