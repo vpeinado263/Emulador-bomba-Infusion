@@ -2,12 +2,13 @@ import { useDevice } from "@/contexts/DeviceContext";
 import CloseStep from "../atoms/WorkingRegion/CloseStep";
 import InfusingStep from "../atoms/WorkingRegion/InfusingStep";
 import InsertStep from "../atoms/WorkingRegion/InsertStep";
-import Loadingstep from "../atoms/WorkingRegion/LoadingStep";
+import LoadingStep from "../atoms/WorkingRegion/LoadingStep";
+
 
 const WorkingRegion = ({ variant }) => {
   const { step, inserted, closed, loading } = useDevice();
   const variants = {
-    loading: <Loadingstep />,
+    loading: <LoadingStep />,
     insert: <InsertStep />,
     close: <CloseStep />,
     infusing: <InfusingStep />

@@ -1,4 +1,4 @@
-const Loadingstep = () => {
+const LoadingStep = () => {
   return (
     <div className="flex-1 flex flex-col justify-center items-center text-sm">
       <div className="flex flex-col items-center mb-2">
@@ -13,4 +13,4 @@ const Loadingstep = () => {
   );
 };
 
-export default Loadingstep;
+export default LoadingStep;
