@@ -10,7 +10,7 @@ const DeviceLayout = () => {
       <div className="flex flex-col justify-start">
         <ControlSet />
       </div>
-      <div className="w-[370px] h-[600px] bg-gradient-to-b from-[#74ACDF] to-white rounded-2xl flex flex-col justify-between items-center p-4 shadow-lg">
+      <div className="w-[370px] h-[600px] bg-gradient-to-b from-[#033c72] to-white rounded-2xl flex flex-col justify-between items-center p-4 shadow-lg">
         <FluidIndicators />
         <div className="flex flex-col items-center gap-4">
           <Lcd className="bg-white border-2 border-[#74ACDF] rounded-lg p-2 shadow-inner" />
