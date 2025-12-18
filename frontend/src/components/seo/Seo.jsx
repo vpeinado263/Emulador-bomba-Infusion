@@ -1,12 +1,12 @@
 import Head from "next/head";
 
 const Seo = ({
-  title = "Emulador Bomba de Infusión Plum A+",
-  description = "Simulador web de bomba de infusión Hospira Plum A+ para fines educativos.",
+  title = "Emulador Bomba de Infusión",
+  description = "Emulador de bomba de infusión web para capacitar al personal de salud replicando su funcionamiento real y alertas de seguridad.",
   url = "http://localhost:3000",
   image = "/og-image.png",
   author = "Victor Hugo Peinado ",
-  keywords = "bomba infusion, emulador, hospira, Plum A+",
+  keywords = "bomba de infusión, emulador de bomba, capacitación enfermería, simulador médico",
   children,
 }) => {
   const jsonLd = {
@@ -40,7 +40,7 @@ const Seo = ({
       <meta property="og:description" content={description} />
       <meta property="og:image" content={image} />
       <meta property="og:url" content={url} />
-      <meta property="og:site_name" content="Emulador Plum A+" />
+      <meta property="og:site_name" content="Emulador práctica" />
 
       {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />
