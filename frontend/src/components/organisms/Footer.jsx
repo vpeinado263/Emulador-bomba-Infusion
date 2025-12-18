@@ -4,7 +4,7 @@ const Footer = () => {
       <div className="flex flex-col items-center gap-2">
         <p className="font-semibold">
           © 2025 Emulador Educativo Bomba de Infusión
-          <div className="flex items-center justify-center">☀️</div>
+          <span className="flex items-center justify-center">☀️</span>
           Emulator Plum Z+. Todos los derechos reservados.
         </p>
       </div>
