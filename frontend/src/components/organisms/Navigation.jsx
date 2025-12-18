@@ -15,9 +15,7 @@ const Navigation = () => {
 
         <nav className="hidden md:flex gap-8 items-center">
           <NavItem href="/">Inicio</NavItem>
-          <NavItem href="/">Manual del Operador</NavItem>
-          <NavItem href="/">Guías</NavItem>
-          <NavItem href="/">Ayuda</NavItem>
+          <NavItem href="/operador">Manual del Operador</NavItem>
         </nav>
 
         <button
