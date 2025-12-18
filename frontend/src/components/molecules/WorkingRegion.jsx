@@ -4,14 +4,13 @@ import InfusingStep from "../atoms/WorkingRegion/InfusingStep";
 import InsertStep from "../atoms/WorkingRegion/InsertStep";
 import LoadingStep from "../atoms/WorkingRegion/LoadingStep";
 
-
 const WorkingRegion = ({ variant }) => {
   const { step, inserted, closed, loading } = useDevice();
   const variants = {
     loading: <LoadingStep />,
     insert: <InsertStep />,
     close: <CloseStep />,
-    infusing: <InfusingStep />
+    infusing: <InfusingStep />,
   };
 
   if (variant) return variants[variant] || null;
