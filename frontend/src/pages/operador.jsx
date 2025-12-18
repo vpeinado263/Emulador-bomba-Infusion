@@ -1,11 +1,7 @@
-import React from 'react'
+import React from "react";
 
 const operador = () => {
-  return (
-    <div>
-      
-    </div>
-  )
-}
+  return <div></div>;
+};
 
-export default operador
+export default operador;
