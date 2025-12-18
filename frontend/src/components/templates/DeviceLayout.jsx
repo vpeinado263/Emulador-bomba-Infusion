@@ -10,13 +10,13 @@ const DeviceLayout = () => {
       <div className="flex flex-col justify-start">
         <ControlSet />
       </div>
-      <div className="w-[370px] h-[600px] bg-[rgb(122,77,115)] rounded-2xl flex flex-col justify-between items-center p-4">
+      <div className="w-[370px] h-[600px] bg-gradient-to-b from-[#74ACDF] to-white rounded-2xl flex flex-col justify-between items-center p-4 shadow-lg">
         <FluidIndicators />
-        <div>
-          <Lcd />
-          <SoftkeysSelector />
+        <div className="flex flex-col items-center gap-4">
+          <Lcd className="bg-white border-2 border-[#74ACDF] rounded-lg p-2 shadow-inner" />
+          <SoftkeysSelector className="flex gap-2" />
         </div>
-        <ControlPanel />
+        <ControlPanel className="bg-[#74ACDF] p-2 rounded-lg w-full flex justify-around items-center shadow-md" />
       </div>
     </div>
   );
