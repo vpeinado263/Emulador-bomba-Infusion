@@ -6,7 +6,7 @@ const StatusRegion = ({ variant }) => {
     case "hospira":
       return (
         <StatusRow>
-          <StatusLabel>HOSPIRA Plum A+</StatusLabel>
+          <StatusLabel>Emulator Plum Z+</StatusLabel>
         </StatusRow>
       );
     case "setup":
