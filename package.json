@@ -13,8 +13,5 @@
   "scripts": {
     "format": "prettier --write \"frontend/**/*.{js,jsx,ts,tsx,json,css,md}\" \"backend/**/*.{js,ts,json,css,md}\"",
     "lint": "cd frontend && eslint . --ext .js,.jsx,.ts,.tsx"
-  },
-  "dependencies": {
-    "lucide-react": "^0.555.0"
   }
 }
