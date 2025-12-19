@@ -3,7 +3,7 @@ import StatusRow from "../atoms/StatusRegion/StatusRow";
 
 const StatusRegion = ({ variant }) => {
   switch (variant) {
-    case "hospira":
+    case "emulador":
       return (
         <StatusRow>
           <StatusLabel>Emulator Plum Z+</StatusLabel>
