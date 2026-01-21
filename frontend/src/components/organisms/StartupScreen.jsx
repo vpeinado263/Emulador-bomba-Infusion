@@ -3,6 +3,7 @@ import MessageRegion from "../molecules/MessageRegion";
 import SoftkeyLabel from "../molecules/SoftkeyLabel";
 import StatusRegion from "../molecules/StatusRegion";
 import WorkingRegion from "../molecules/WorkingRegion";
+import SoftkeysSelector from "./SoftkeysSelector";
 
 const StartupScreen = () => {
   const { step } = useDevice();
@@ -18,6 +19,9 @@ const StartupScreen = () => {
       </div>
       <div>
         <SoftkeyLabel />
+      </div>
+      <div>
+        <SoftkeysSelector />
       </div>
     </div>
   );

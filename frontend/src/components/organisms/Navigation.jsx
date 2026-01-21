@@ -49,8 +49,8 @@ const NavItem = ({ href, children, onClick }) => (
     onClick={onClick}
     className="relative text-gray-700 text-lg cursor-pointer transition-colors duration-300
                hover:text-red-500
-               after:absolute after:left-0 after:bottom-[-3px]
-               after:h-[2px] after:w-0 after:bg-red-500
+               after:absolute after:left-0 after:bottom-3px
+               after:h-2px after:w-0 after:bg-red-500
                after:transition-all after:duration-300
                hover:after:w-full"
   >

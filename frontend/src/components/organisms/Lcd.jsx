@@ -12,7 +12,7 @@ const Lcd = () => {
   switch (step) {
     case 0:
       return !isOn && !loading ? (
-        <div className="bg-black w-64 h-60 rounded-md" />
+        <div className="bg-black w-64 h-70 rounded-md" />
       ) : (
         <StartupScreen />
       );
