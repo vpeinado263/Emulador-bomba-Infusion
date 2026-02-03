@@ -9,7 +9,9 @@
     "start": "next start",
     "lint": "next lint",
     "format":  "prettier --write \"src/**/*.{js,jsx,ts,tsx,json,css,md,html}\" --ignore-path .gitignore",
-    "format:check": "prettier --check \"src/**/*.{js,jsx,ts,tsx,json,css,md,html}\""
+    "format:check": "prettier --check \"src/**/*.{js,jsx,ts,tsx,json,css,md,html}\"",
+    "clean": "rm -rf .next && rm -rf out",
+    "dev:clean": "npm run clean && npm run dev"
   },
   "dependencies": {
     "lucide-react": "^0.562.0",
