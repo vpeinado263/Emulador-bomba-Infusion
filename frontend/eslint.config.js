@@ -10,6 +10,13 @@ const compat = new FlatCompat({ baseDirectory: __dirname });
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals"),
   {
+    rules: {
+      "react/prop-types": "off",
+      "react/react-in-jsx-scope": "off", 
+      "prettier/prettier": "warn"
+    }
+  },
+  {
     ignores: [
       "node_modules/**",
       ".next/**",
