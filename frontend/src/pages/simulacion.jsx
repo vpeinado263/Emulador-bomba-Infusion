@@ -1,4 +1,5 @@
 import React from 'react'
+import DeviceLayout from "./DeviceLayout";
 
 const simulacion = () => {
   return (
