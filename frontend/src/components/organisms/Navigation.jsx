@@ -8,9 +8,9 @@ const Navigation = () => {
   return (
     <header className="w-full bg-gray-50 border-b border-yellow-500/40 shadow-md relative z-50">
       <div className="max-w-4xl mx-auto py-4 px-4 flex justify-between items-center">
-      <Link href="/" className="text-xl font-semibold text-gray-700">
-        Bomba de Infusión
-       </Link>
+        <Link href="/" className="text-xl font-semibold text-gray-700">
+          Bomba de Infusión
+        </Link>
 
         {/* Desktop */}
         <nav className="hidden md:flex gap-8 items-center">
