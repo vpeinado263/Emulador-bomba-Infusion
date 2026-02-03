@@ -1,7 +1,7 @@
 import DeviceLayout from "@/components/templates/DeviceLayout";
 import React from "react";
 
-const Simulacion = () => {
+const simulacion = () => {
   return (
     <>
        <section className="w-full flex justify-center">
@@ -11,4 +11,4 @@ const Simulacion = () => {
   );
 };
 
-export default Simulacion;
+export default simulacion;
