@@ -109,7 +109,7 @@ const Footer = () => {
 
       {/* Copyright */}
       <div className="bg-gray-200 text-center text-xs py-4 px-4">
-        © 2025 Emulador Educativo Bomba de Infusión ·{" "}
+        © 2026 Emulador Educativo Bomba de Infusión ·{" "}
         <span className="font-medium">Victor Peinado</span>
       </div>
     </footer>
