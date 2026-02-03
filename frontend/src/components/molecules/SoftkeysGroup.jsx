@@ -1,4 +1,4 @@
-import SoftkeyButton from "../atoms/Botones Individuales/SoftkeyButton";
+import SoftkeyButton from "@atoms/Botones Individuales/SoftkeyButton";
 
 const SoftkeysGroup = ({ labels }) => {
   return (

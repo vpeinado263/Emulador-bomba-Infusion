@@ -1,4 +1,4 @@
-import LineFlowIndicator from "../atoms/Indicadores/LineFlowIndicator";
+import LineFlowIndicator from "@atoms/Indicadores/LineFlowIndicator";
 
 const FluidDrop = ({ line, active }) => {
   return (

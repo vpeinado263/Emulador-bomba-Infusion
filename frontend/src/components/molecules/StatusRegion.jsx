@@ -1,5 +1,5 @@
-import StatusLabel from "../atoms/StatusRegion/StatusLabel";
-import StatusRow from "../atoms/StatusRegion/StatusRow";
+import StatusLabel from "@atoms/StatusRegion/StatusLabel";
+import StatusRow from "@atoms/StatusRegion/StatusRow";
 
 const StatusRegion = ({ variant }) => {
   switch (variant) {

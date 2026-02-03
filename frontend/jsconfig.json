@@ -8,7 +8,9 @@
       "@organisms/*": ["./src/components/organisms/*"],
       "@contexts/*": ["./src/contexts/*"],
       "@styles/*": ["./src/styles/*"],
-      "@public/*": ["./public/*"]
+      "@public/*": ["./public/*"],
+      "@Layouts/*": ["./src/components/Layouts/*"],
+      "styles/*": ["./src/styles/*"]
     }
   },
   "exclude": ["node_modules", ".next", "out", "build"]
