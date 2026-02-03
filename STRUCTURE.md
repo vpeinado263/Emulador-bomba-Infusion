@@ -63,18 +63,17 @@
 |   |   |   |-- _document.jsx
 |   |   |   |-- index.jsx
 |   |   |   |-- operador.jsx
+|   |   |   |-- simulacion.jsx
 |   |   |-- styles/
 |   |   |   |-- globals.css
 |   |-- eslint.config.js
 |   |-- jsconfig.json
 |   |-- next.config.js
 |   |-- package.json
+|   |-- package-lock.json
 |   |-- postcss.config.js
-|-- node_modules
 |-- generate_tree.sh
 |-- LICENSE
-|-- package.json
-|-- package-lock.json
 |-- prettier.config.json
 |-- README.md
 |-- STRUCTURE.md

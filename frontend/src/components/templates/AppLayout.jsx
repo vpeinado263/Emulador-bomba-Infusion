@@ -1,18 +1,17 @@
-import { DeviceProvider } from "@/contexts/DeviceContext";
 import Footer from "../organisms/Footer";
 import Navigation from "../organisms/Navigation";
 
-
-const AppLayout = () => {
+const AppLayout = ({ children }) => {
   return (
-    <DeviceProvider>
-      <div className="min-h-screen flex flex-col">
-        {/* Navbar */}
-        <Navigation />
-        {/* Footer */}
-        <Footer />
-      </div>
-    </DeviceProvider>
+    <div className="min-h-screen flex flex-col">
+      <Navigation />
+
+      <main className="flex-1 flex items-center justify-center py-24 bg-gray-50">
+        {children}
+      </main>
+
+      <Footer />
+    </div>
   );
 };
 

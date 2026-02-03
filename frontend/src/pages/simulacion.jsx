@@ -1,16 +1,14 @@
-import React from 'react'
-import DeviceLayout from "./DeviceLayout";
+import DeviceLayout from "@/components/templates/DeviceLayout";
+import React from "react";
 
-const simulacion = () => {
+const Simulacion = () => {
   return (
-    <div>
-         <main className="flex-1 flex items-center justify-center py-24 bg-gray-50">
-          <div className="w-full max-w-6xl flex justify-center">
-            <DeviceLayout />
-          </div>
-        </main>
-    </div>
-  )
-}
+    <>
+       <section className="w-full flex justify-center">
+        <DeviceLayout />
+       </section>
+    </>
+  );
+};
 
-export default simulacion
+export default Simulacion;
