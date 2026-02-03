@@ -10,8 +10,6 @@
       "@styles/*": ["./src/styles/*"],
       "@public/*": ["./public/*"],
       "@Layouts/*": ["./src/components/Layouts/*"],
-      "styles/*": ["./src/styles/*"],
-      "icons/*": ["./public/icons/*"]
     }
   },
   "exclude": ["node_modules", ".next", "out", "build"]
