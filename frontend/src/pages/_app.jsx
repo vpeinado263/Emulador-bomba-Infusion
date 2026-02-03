@@ -11,7 +11,7 @@ export default function App({ Component, pageProps }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 1500);
+    const timer = setTimeout(() => setLoading(false), 1500);  
     return () => clearTimeout(timer);
   }, []);
 
@@ -25,9 +25,13 @@ export default function App({ Component, pageProps }) {
       <Seo />
 
       <DeviceProvider>
-        <AppLayout>
-          {loading ? <SpinnerInicio /> : <Component {...pageProps} />}
+        {loading ? (
+          <SpinnerInicio />
+        ) : (
+          <AppLayout>
+         <Component {...pageProps} />
         </AppLayout>
+        )}
       </DeviceProvider>
     </>
   );
