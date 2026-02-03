@@ -8,21 +8,25 @@ const Navigation = () => {
   return (
     <header className="w-full bg-gray-50 border-b border-yellow-500/40 shadow-md relative z-50">
       <div className="max-w-4xl mx-auto py-4 px-4 flex justify-between items-center">
-        <h1 className="text-xl font-semibold text-gray-700">
-          Bomba de Infusión
-        </h1>
+      <Link href="/" className="text-xl font-semibold text-gray-700">
+        Bomba de Infusión
+       </Link>
 
         {/* Desktop */}
         <nav className="hidden md:flex gap-8 items-center">
           <NavItem href="/">Inicio</NavItem>
           <NavItem href="/simulacion">Simulación</NavItem>
+          <NavItem href="/tecnicas">Técnicas UTI</NavItem>
+          <NavItem href="/protocolos">Protocolos</NavItem>
           <NavItem href="/operador">Manual</NavItem>
+          <NavItem href="/proyecto">Sobre el Proyecto</NavItem>
         </nav>
 
         {/* Mobile button */}
         <button
           onClick={() => setOpen(!open)}
           className="md:hidden text-gray-700"
+          aria-label="Abrir menú de navegación"
         >
           {open ? <X size={28} /> : <Menu size={28} />}
         </button>
@@ -38,8 +42,17 @@ const Navigation = () => {
             <NavItem href="/simulacion" onClick={() => setOpen(false)}>
               Simulación
             </NavItem>
+            <NavItem href="/tecnicas" onClick={() => setOpen(false)}>
+              Técnicas UTI
+            </NavItem>
+            <NavItem href="/protocolos" onClick={() => setOpen(false)}>
+              Protocolos
+            </NavItem>
             <NavItem href="/operador" onClick={() => setOpen(false)}>
               Manual
+            </NavItem>
+            <NavItem href="/proyecto" onClick={() => setOpen(false)}>
+              Sobre el Proyecto
             </NavItem>
           </div>
         </div>
