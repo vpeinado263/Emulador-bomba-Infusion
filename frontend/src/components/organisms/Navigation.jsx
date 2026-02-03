@@ -8,14 +8,18 @@ const Navigation = () => {
 
   return (
     <header className="w-full bg-gray-50 border-b border-yellow-500/40 shadow-md">
-      <div className="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div className="max-w-4xl mx-auto py-4 flex justify-between items-center">
         <h1 className="text-xl font-semibold text-gray-700">
           Bomba de Infusión
         </h1>
 
         <nav className="hidden md:flex gap-8 items-center">
           <NavItem href="/">Inicio</NavItem>
-          <NavItem href="/operador">Manual del Operador</NavItem>
+          <NavItem href="/">Emulador</NavItem>
+          <NavItem href="/">Técnicas UCI</NavItem>
+          <NavItem href="/">Protocolos</NavItem>
+          <NavItem href="/operador">Manual</NavItem>
+          <NavItem href="/">Sobre el Proyecto</NavItem>
         </nav>
 
         <button
@@ -34,7 +38,23 @@ const Navigation = () => {
             </NavItem>
 
             <NavItem href="/bomba" onClick={() => setOpen(false)}>
-              Manual del Operador
+              Simulción
+            </NavItem>
+
+            <NavItem href="/bomba" onClick={() => setOpen(false)}>
+              Técnicas UCI
+            </NavItem>
+
+            <NavItem href="/bomba" onClick={() => setOpen(false)}>
+              Protocolos
+            </NavItem>
+
+            <NavItem href="/bomba" onClick={() => setOpen(false)}>
+              Manual 
+            </NavItem>
+
+            <NavItem href="/bomba" onClick={() => setOpen(false)}>
+              Sobre el Proyecto
             </NavItem>
           </div>
         </div>
