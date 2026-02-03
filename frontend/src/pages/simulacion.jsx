@@ -4,9 +4,9 @@ import React from "react";
 const simulacion = () => {
   return (
     <>
-       <section className="w-full flex justify-center">
+      <section className="w-full flex justify-center">
         <DeviceLayout />
-       </section>
+      </section>
     </>
   );
 };

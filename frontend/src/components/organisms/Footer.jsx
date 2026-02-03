@@ -1,22 +1,29 @@
 import Link from "next/link";
-import { Facebook, Instagram, X, Youtube, Mail, MessageCircle } from "lucide-react";
+import {
+  Facebook,
+  Instagram,
+  X,
+  Youtube,
+  Mail,
+  MessageCircle,
+} from "lucide-react";
 
 const Footer = () => {
   const phoneNumber = "542612448018";
-  const whatsappMessage = "Hola, quisiera más información sobre la bomba de infusión";
+  const whatsappMessage =
+    "Hola, quisiera más información sobre la bomba de infusión";
   const whatsappLink = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodeURIComponent(
-    whatsappMessage
+    whatsappMessage,
   )}`;
 
   const email = "vpeinado263@gmail.com";
   const mailLink = `mailto:${email}?subject=${encodeURIComponent(
-    "Consulta Emulador Bomba de Infusión"
+    "Consulta Emulador Bomba de Infusión",
   )}&body=${encodeURIComponent("Hola, quisiera realizar una consulta.")}`;
 
   return (
     <footer className="w-full bg-black text-gray-700">
       <div className="max-w-6xl mx-auto grid gap-10 px-6 py-12 md:grid-cols-3">
-
         {/* Logo */}
         <div className="flex justify-center md:justify-start">
           <img
@@ -30,7 +37,6 @@ const Footer = () => {
         <div>
           <h2 className="text-lg font-semibold mb-4">Contacto</h2>
           <ul className="space-y-4 text-sm">
-
             <li>
               <Link
                 href={whatsappLink}
@@ -52,14 +58,12 @@ const Footer = () => {
                 <span>Correo electrónico</span>
               </Link>
             </li>
-
           </ul>
         </div>
 
         {/* Redes */}
         <div>
           <ul className="flex gap-4">
-
             <li>
               <Link
                 href="https://es-la.facebook.com/"
@@ -99,7 +103,6 @@ const Footer = () => {
                 <Youtube className="w-6 h-6 hover:text-red-500 transition" />
               </Link>
             </li>
-
           </ul>
         </div>
       </div>
