@@ -15,8 +15,16 @@
 |   |-- src/
 |   |   |-- components/
 |   |   |   |-- atoms/
-|   |   |   |   |-- Botones/
-|   |   |   |   |-- Individuales/
+|   |   |   |   |-- Botones Individuales/
+|   |   |   |   |-- ButtonNumeric.jsx
+|   |   |   |   |-- Close.jsx
+|   |   |   |   |-- Insert.jsx
+|   |   |   |   |-- OnOff.jsx
+|   |   |   |   |-- Select.jsx
+|   |   |   |   |-- Silence.jsx
+|   |   |   |   |-- SoftkeyButton.jsx
+|   |   |   |   |-- Start.jsx
+|   |   |   |   |-- Stop.jsx
 |   |   |   |   |-- Indicadores/
 |   |   |   |   |   |-- BatteryCapacitySymbol.jsx
 |   |   |   |   |   |-- ChargeIndicator.jsx
@@ -63,18 +71,23 @@
 |   |   |   |-- _document.jsx
 |   |   |   |-- index.jsx
 |   |   |   |-- operador.jsx
+|   |   |   |-- protocolos.jsx
+|   |   |   |-- proyecto.jsx
 |   |   |   |-- simulacion.jsx
+|   |   |   |-- tecnicas.jsx
 |   |   |-- styles/
 |   |   |   |-- globals.css
 |   |-- eslint.config.js
 |   |-- jsconfig.json
 |   |-- next.config.js
-|   |-- package.json
 |   |-- package-lock.json
+|   |-- package.json
 |   |-- postcss.config.js
+|   |-- prettier.config.json
+|   |-- tailwind.config.js
+|-- .gitignore
 |-- generate_tree.sh
 |-- LICENSE
-|-- prettier.config.json
 |-- README.md
 |-- STRUCTURE.md
 ```
