@@ -1,4 +1,4 @@
-import DeviceLayout from "@Layouts/DeviceLayout";
+import DeviceLayout from "@layouts/DeviceLayout";
 
 const simulacion = () => {
   return (
