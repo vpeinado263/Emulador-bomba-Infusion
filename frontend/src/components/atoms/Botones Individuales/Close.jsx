@@ -11,8 +11,6 @@ const Close = () => {
        text-white 
        font-bold 
        rounded-md
-       border-2
-       border-gray-800 
        shadow-md hover:bg-red-700
        active:scale-95
        active:shadow-inner transition"
