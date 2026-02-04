@@ -16,15 +16,15 @@
 |   |   |-- components/
 |   |   |   |-- atoms/
 |   |   |   |   |-- Botones Individuales/
-|   |   |   |   |-- ButtonNumeric.jsx
-|   |   |   |   |-- Close.jsx
-|   |   |   |   |-- Insert.jsx
-|   |   |   |   |-- OnOff.jsx
-|   |   |   |   |-- Select.jsx
-|   |   |   |   |-- Silence.jsx
-|   |   |   |   |-- SoftkeyButton.jsx
-|   |   |   |   |-- Start.jsx
-|   |   |   |   |-- Stop.jsx
+|   |   |   |   |   |-- ButtonNumeric.jsx
+|   |   |   |   |   |-- Close.jsx
+|   |   |   |   |   |-- Insert.jsx
+|   |   |   |   |   |-- OnOff.jsx
+|   |   |   |   |   |-- Select.jsx
+|   |   |   |   |   |-- Silence.jsx
+|   |   |   |   |   |-- SoftkeyButton.jsx
+|   |   |   |   |   |-- Start.jsx
+|   |   |   |   |   |-- Stop.jsx
 |   |   |   |   |-- Indicadores/
 |   |   |   |   |   |-- BatteryCapacitySymbol.jsx
 |   |   |   |   |   |-- ChargeIndicator.jsx
@@ -39,10 +39,12 @@
 |   |   |   |   |   |-- LoadingStep.jsx
 |   |   |   |   |-- SpinnerInicio.jsx
 |   |   |   |-- Layouts/
+|   |   |   |   |-- AppLayout.jsx
+|   |   |   |   |-- DeviceLayout.jsx
 |   |   |   |   |-- ScreenLayout.jsx
 |   |   |   |-- molecules/
 |   |   |   |   |-- ActionButtonsUno.jsx
-|   |   |   |   |-- ActionsButtonsDos.jsx
+|   |   |   |   |-- ActionButtonDos.jsx
 |   |   |   |   |-- ControlSet.jsx
 |   |   |   |   |-- FluidDrop.jsx
 |   |   |   |   |-- MessageRegion.jsx
@@ -55,15 +57,13 @@
 |   |   |   |   |-- ControlPanel.jsx
 |   |   |   |   |-- FluidIndicators.jsx
 |   |   |   |   |-- Footer.jsx
-|   |   |   |   |-- Lcd.jsx
 |   |   |   |   |-- Navigation.jsx
 |   |   |   |   |-- SoftkeysSelector.jsx
 |   |   |   |   |-- StartupScreen.jsx
 |   |   |   |-- seo/
 |   |   |   |   |-- Seo.jsx
 |   |   |   |-- templates/
-|   |   |   |   |-- AppLayout.jsx
-|   |   |   |   |-- DeviceLayout.jsx
+|   |   |   |   |-- Lcd.jsx
 |   |   |-- contexts/
 |   |   |   |-- DeviceContext.jsx
 |   |   |-- pages/
