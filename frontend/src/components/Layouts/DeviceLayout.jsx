@@ -14,7 +14,7 @@ const DeviceLayout = () => {
       {/* Cuerpo del dispositivo */}
       <div
         className="
-        w-370px h-600px
+        w-372px h-600px
         bg-linear-to-b from-[#5c0c6f] to-white
         rounded-2xl
         flex flex-col
@@ -30,7 +30,7 @@ const DeviceLayout = () => {
         </div>
 
         {/* Pantalla */}
-        <div className="flex justify-center">
+        <div className="flex flex-col items-center">
           <Lcd />
         </div>
 
