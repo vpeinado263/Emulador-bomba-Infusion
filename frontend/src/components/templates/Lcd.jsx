@@ -5,7 +5,6 @@ import SoftkeyLabel from "@molecules/SoftkeyLabel";
 import StatusRegion from "@molecules/StatusRegion";
 import WorkingRegion from "@molecules/WorkingRegion";
 import StartupScreen from "@organisms/StartupScreen";
-import SoftkeysSelector from "./SoftkeysSelector";
 
 const Lcd = () => {
   const { step, isOn, loading } = useDevice();
@@ -26,7 +25,6 @@ const Lcd = () => {
           <WorkingRegion />
           <MessageRegion />
           <SoftkeyLabel />
-          <SoftkeysSelector />
         </ScreenLayout>
       );
     case 5:
@@ -36,7 +34,6 @@ const Lcd = () => {
           <WorkingRegion variant="infusing" />
           <MessageRegion />
           <SoftkeyLabel />
-          <SoftkeysSelector />
         </ScreenLayout>
       );
 
