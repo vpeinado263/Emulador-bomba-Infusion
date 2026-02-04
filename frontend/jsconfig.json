@@ -6,11 +6,10 @@
       "@atoms/*": ["./src/components/atoms/*"],
       "@molecules/*": ["./src/components/molecules/*"],
       "@organisms/*": ["./src/components/organisms/*"],
-      "@templates/*": ["./src/components/templates/*"],
       "@contexts/*": ["./src/contexts/*"],
       "@styles/*": ["./src/styles/*"],
       "@public/*": ["./public/*"],
-      "@Layouts/*": ["./src/components/Layouts/*"],
+      "@layouts/*": ["./src/components/layouts/*"],
     }
   },
   "exclude": ["node_modules", ".next", "out", "build"]
