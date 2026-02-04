@@ -5,13 +5,13 @@
 |-- frontend/
 |   |-- node_modules
 |   |-- public/
-|   |   |-- batery.svg
-|   |   |-- enchufe.svg
-|   |   |-- lineflowindicator.svg
+|   |   |-- icons/
+|   |   |   |-- batery.svg
+|   |   |   |-- enchufe.svg
+|   |   |   |-- lineflowindicator.svg
+|   |   |   |-- softkeybutton.svg
 |   |   |-- nurshing.ico
 |   |   |-- og-image.png
-|   |   |-- softkeybutton.svg
-|   |   |-- tabla.html
 |   |-- src/
 |   |   |-- components/
 |   |   |   |-- atoms/
@@ -38,7 +38,7 @@
 |   |   |   |   |   |-- InsertStep.jsx
 |   |   |   |   |   |-- LoadingStep.jsx
 |   |   |   |   |-- SpinnerInicio.jsx
-|   |   |   |-- Layouts/
+|   |   |   |-- layouts/
 |   |   |   |   |-- AppLayout.jsx
 |   |   |   |   |-- DeviceLayout.jsx
 |   |   |   |   |-- ScreenLayout.jsx
@@ -57,13 +57,12 @@
 |   |   |   |   |-- ControlPanel.jsx
 |   |   |   |   |-- FluidIndicators.jsx
 |   |   |   |   |-- Footer.jsx
+|   |   |   |   |-- Lcd.jsx
 |   |   |   |   |-- Navigation.jsx
 |   |   |   |   |-- SoftkeysSelector.jsx
 |   |   |   |   |-- StartupScreen.jsx
 |   |   |   |-- seo/
 |   |   |   |   |-- Seo.jsx
-|   |   |   |-- templates/
-|   |   |   |   |-- Lcd.jsx
 |   |   |-- contexts/
 |   |   |   |-- DeviceContext.jsx
 |   |   |-- pages/
@@ -77,6 +76,7 @@
 |   |   |   |-- tecnicas.jsx
 |   |   |-- styles/
 |   |   |   |-- globals.css
+|   |-- .gitignore
 |   |-- eslint.config.js
 |   |-- jsconfig.json
 |   |-- next.config.js
