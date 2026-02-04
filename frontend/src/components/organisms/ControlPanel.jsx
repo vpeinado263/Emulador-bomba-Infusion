@@ -1,5 +1,5 @@
-import ActionButtonsUno from "@molecules/ActionButtonsUno";
-import ActionsButtonsDos from "@molecules/ActionsButtonsDos";
+import ActionButtonsUno from "@molecules/ActionButtonUno";
+import ActionsButtonsDos from "@molecules/ActionButtonDos";
 import NumericKeys from "@molecules/NumericKeys";
 
 const ControlPanel = () => {
