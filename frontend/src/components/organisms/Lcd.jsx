@@ -3,56 +3,42 @@ import ScreenLayout from "@layouts/ScreenLayout";
 import MessageRegion from "@molecules/MessageRegion";
 import StatusRegion from "@molecules/StatusRegion";
 import WorkingRegion from "@molecules/WorkingRegion";
-import StartupScreen from "@organisms/StartupScreen";
+import ScreenLayoutOff from "../layouts/ScreenLayoutOff";
 import SoftkeysSelector from "./SoftkeysSelector";
 
 const Lcd = () => {
   const { step, isOn, loading } = useDevice();
 
-  if (loading || step === 0) {
-    return <StartupScreen />;
-  }
-
   switch (step) {
-    case 1: // SETUP sin insertar
-    case 2: // SETUP insertado
+    case 0:
+    <ScreenLayoutOff>
+      <StatusRegion />
+          <WorkingRegion />
+          <MessageRegion />
+          <SoftkeysSelector />
+    </ScreenLayoutOff>
+    case 1:
+    case 2:
       return (
         <ScreenLayout>
-          <StatusRegion />
+          <StatusRegion variant="setup" />
           <WorkingRegion />
           <MessageRegion />
           <SoftkeysSelector />
         </ScreenLayout>
       );
-    case 3: // Infusión activa
-      return (
-        <ScreenLayout>
-          <StatusRegion variant="infusing" />
-          <WorkingRegion variant="infusing" />
-          <MessageRegion showBattery={true} />
-          <SoftkeysSelector />
-        </ScreenLayout>
-      );
-    case 4: // Pausado
-      return (
-        <ScreenLayout>
-          <StatusRegion variant="paused" />
-          <WorkingRegion variant="paused" />
-          <MessageRegion />
-          <SoftkeysSelector />
-        </ScreenLayout>
-      );
-    case 5: // Alarma/Stop
+    case 5:
       return (
         <ScreenLayout>
           <StatusRegion variant="ab" />
-          <WorkingRegion variant="stopped" />
-          <MessageRegion showAlert={true} />
-          <SoftkeysSelector />
+          <WorkingRegion variant="infusing" />
+          <MessageRegion />
+          
         </ScreenLayout>
       );
+
     default:
-      return <StartupScreen />;
+      return null;
   }
 };
 

@@ -14,7 +14,6 @@ const DeviceLayout = () => {
       {/* Cuerpo del dispositivo */}
       <div
         className="
-        w-372px h-600px
         bg-linear-to-b from-[#5c0c6f] to-white
         rounded-2xl
         flex flex-col

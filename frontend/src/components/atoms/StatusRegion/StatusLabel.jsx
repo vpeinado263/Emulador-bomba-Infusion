@@ -1,9 +1,16 @@
-const StatusLabel = ({ children, flex = 1, bg = "bg-gren-300" }) => (
+const StatusLabel = ({ children, flex = 1, className = "" }) => (
   <div
-    className={`${bg} flex justify-center items-center border border-green-600 text-black text-xs h-8 flex-${flex}`}
+    className={`
+      bg-green-300 
+      border border-green-600 
+      text-black text-xs 
+      h-8 
+      flex-${flex}
+      flex justify-center items-center
+      ${className}
+    `}
   >
-    {children}
+    {children || ""}
   </div>
 );
-
 export default StatusLabel;

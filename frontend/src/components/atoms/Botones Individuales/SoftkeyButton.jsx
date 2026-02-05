@@ -2,12 +2,12 @@ const SoftkeyButton = ({ label }) => {
   return (
     <div>
       <div className="flex justify-between">
-        <span className="w-16 h-7 bg-green-200 border border-green-600">
+        <span className="w-18 h-10 bg-green-200 border border-green-600">
           {" "}
           {label}
         </span>
       </div>
-      <button className="w-16 h-7 flex items-center justify-center bg-gray-200 hover:bg-gray-300 border">
+      <button className="w-18 h-10 flex items-center justify-center bg-gray-200 hover:bg-gray-300 border">
         <img
           src="/icons/softkeybutton.svg"
           alt="Botón softkey"

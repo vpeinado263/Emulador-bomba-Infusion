@@ -5,10 +5,10 @@ import WorkingRegion from "../molecules/WorkingRegion";
 import SoftkeysSelector from "./SoftkeysSelector";
 
 const StartupScreen = () => {
-  const { step } = useDevice();
+  const { } = useDevice();
 
   return (
-    <div className="w-63.6 h-75 bg-green-200 flex flex-col justify-between rounded-md">
+    <div className="h-70 bg-green-950 flex flex-col justify-between rounded-md">
       <div>
         <StatusRegion />
       </div>
