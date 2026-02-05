@@ -6,10 +6,7 @@ const MessageRegion = () => {
 
   // Si está apagado, mostrar área negra sin contenido
   if (!isOn) {
-    return (
-      <div className="h-7 bg-black">
-      </div>
-    );
+    return <div className="h-7 bg-black"></div>;
   }
 
   // Si está encendido, mostrar normal

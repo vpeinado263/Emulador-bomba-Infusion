@@ -1,7 +1,7 @@
 import { useDevice } from "@/contexts/DeviceContext";
 
 const OnOff = () => {
-  const { togglePower} = useDevice();
+  const { togglePower } = useDevice();
 
   return (
     <button

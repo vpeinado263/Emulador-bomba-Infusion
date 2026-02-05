@@ -11,12 +11,12 @@ const Lcd = () => {
 
   switch (step) {
     case 0:
-    <ScreenLayoutOff>
-      <StatusRegion />
-          <WorkingRegion />
-          <MessageRegion />
-          <SoftkeysSelector />
-    </ScreenLayoutOff>
+      <ScreenLayoutOff>
+        <StatusRegion />
+        <WorkingRegion />
+        <MessageRegion />
+        <SoftkeysSelector />
+      </ScreenLayoutOff>;
     case 1:
     case 2:
       return (
@@ -33,7 +33,6 @@ const Lcd = () => {
           <StatusRegion variant="ab" />
           <WorkingRegion variant="infusing" />
           <MessageRegion />
-          
         </ScreenLayout>
       );
 

@@ -6,7 +6,7 @@ import LoadingStep from "@atoms/Working/LoadingStep";
 
 const WorkingRegion = ({ variant }) => {
   const { step, inserted, closed, loading, isOn } = useDevice();
-  
+
   const variants = {
     loading: <LoadingStep />,
     insert: <InsertStep />,
@@ -26,17 +26,18 @@ const WorkingRegion = ({ variant }) => {
 
   // Determinar variante por defecto
   if (loading) return variants.loading;
-  
+
   if (step === 0) return variants.loading;
-  
+
   if ((step === 1 || step === 2) && !inserted) return variants.insert;
-  
+
   if ((step === 1 || step === 2) && inserted && !closed) return variants.close;
-  
-  if ((step === 1 || step === 2) && inserted && closed) return variants.infusing;
-  
+
+  if ((step === 1 || step === 2) && inserted && closed)
+    return variants.infusing;
+
   if (step === 3) return variants.infusing;
-  
+
   if (step === 4 || step === 5) return variants.stopped;
 
   return variants.loading;
