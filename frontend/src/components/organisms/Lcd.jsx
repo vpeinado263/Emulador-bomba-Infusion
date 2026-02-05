@@ -18,8 +18,8 @@ const Lcd = () => {
     case 2: // SETUP insertado
       return (
         <ScreenLayout>
-          <StatusRegion variant="setup" />
-          <WorkingRegion variant="setup" />
+          <StatusRegion />
+          <WorkingRegion />
           <MessageRegion />
           <SoftkeysSelector />
         </ScreenLayout>

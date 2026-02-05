@@ -8,11 +8,11 @@ const MessageRegion = () => {
     <div className="h-7 bg-black text-white text-xs flex items-center justify-between px-2">
       <div className="flex-1">
         {alarms.length > 0 ? (
-          <span className="text-red-300 animate-pulse">
-            ⚠ {alarms[alarms.length - 1]}
+          <span className="text-white animate-pulse">
+            {alarms[alarms.length - 1]}
           </span>
         ) : (
-          <span>Enter Value using keypad</span>
+          <span>Enter value using keypad</span>
         )}
       </div>
       {

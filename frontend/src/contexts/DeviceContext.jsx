@@ -94,7 +94,7 @@ export const DeviceProvider = ({ children }) => {
     if (inserted && closed && rate > 0) {
       setStep(3);
     } else {
-      setAlarms((prev) => [...prev, "Configure la tasa primero"]);
+      setAlarms((prev) => [...prev, "Yes clears ALL settings"]);
     }
   };
 
