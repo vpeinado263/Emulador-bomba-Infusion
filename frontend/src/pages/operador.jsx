@@ -16,6 +16,18 @@ const operador = () => {
         pitido", la bomba se encenderá automáticamente al detectar que se perdió
         la alimentación AC y cambiará a modo de batería de respaldo.
       </p>
+      <h1>Encendido</h1>
+      <p>Presione para encender el Plum A+ y verá la pantalla de Auto-pruebas del Sistema.
+
+PRECAUCIÓN: LA BOMBA DEBE INICIARSE INICIALMENTE CON ENERGÍA DE CORRIENTE ALTERNA (AC), DE LO CONTRARIO EL PUERTO DE DATOS PODRÍA NO FUNCIONAR CORRECTAMENTE.
+
+Después de que las auto-pruebas se completen exitosamente, la pantalla procederá a la siguiente pantalla.
+
+La programación de la bomba puede comenzar durante la fase de verificación del cassette de las pruebas de inicio.
+
+NOTA: Si la batería está ausente o defectuosa, aparecerá un mensaje "Batería no instalada" con un aviso "Continuar sin batería" (solo con energía AC).
+
+PRECAUCIÓN: NO OPERAR EL PLUM A+ EN PACIENTES CON LA BATERÍA REMOVIDA. EL USO DE UNA BATERÍA ADECUADAMENTE MANTENIDA Y CARGADA AYUDA A CONFIRMAR EL FUNCIONAMIENTO ADECUADO.</p>
     </section>
   );
 };
