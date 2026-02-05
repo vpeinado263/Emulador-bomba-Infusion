@@ -2,44 +2,57 @@
 
 /* Agregar a globals.css */
 @keyframes spin-slow {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
   }
-  
-  @keyframes progress {
-    from { width: 0%; }
-    to { width: 100%; }
+  to {
+    transform: rotate(360deg);
   }
-  
-  @keyframes fade-in-out {
-    0%, 100% { opacity: 0.5; }
-    50% { opacity: 1; }
+}
+
+@keyframes progress {
+  from {
+    width: 0%;
   }
-  
-  .animate-spin-slow {
-    animation: spin-slow 3s linear infinite;
+  to {
+    width: 100%;
   }
-  
-  .animate-progress {
-    animation: progress 2s ease-in-out infinite;
+}
+
+@keyframes fade-in-out {
+  0%,
+  100% {
+    opacity: 0.5;
   }
-  
-  .animate-fade-in-out {
-    animation: fade-in-out 2s ease-in-out infinite;
+  50% {
+    opacity: 1;
   }
-  
-  .animation-delay-150 {
-    animation-delay: 150ms;
-  }
-  
-  .animation-delay-300 {
-    animation-delay: 300ms;
-  }
-  
-  .animation-delay-500 {
-    animation-delay: 500ms;
-  }
-  
-  .animate-pulse-medical {
-    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
+
+.animate-progress {
+  animation: progress 2s ease-in-out infinite;
+}
+
+.animate-fade-in-out {
+  animation: fade-in-out 2s ease-in-out infinite;
+}
+
+.animation-delay-150 {
+  animation-delay: 150ms;
+}
+
+.animation-delay-300 {
+  animation-delay: 300ms;
+}
+
+.animation-delay-500 {
+  animation-delay: 500ms;
+}
+
+.animate-pulse-medical {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

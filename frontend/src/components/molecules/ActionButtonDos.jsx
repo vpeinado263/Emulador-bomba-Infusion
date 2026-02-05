@@ -7,7 +7,7 @@ const ActionButtonDos = () => {
       <Select />
       <Silence />
     </div>
-  )
-}
+  );
+};
 
-export default ActionButtonDos
+export default ActionButtonDos;

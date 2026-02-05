@@ -10,7 +10,7 @@ export const DeviceProvider = ({ children }) => {
   const [step, setStep] = useState(0);
   const [inserted, setInserted] = useState(false);
   const [closed, setClosed] = useState(false);
-  
+
   // Nuevos estados para infusión
   const [rate, setRate] = useState(0); // mL/h
   const [volumeInfused, setVolumeInfused] = useState(0); // mL
@@ -55,13 +55,14 @@ export const DeviceProvider = ({ children }) => {
   // Simular infusión
   useEffect(() => {
     let interval;
-    if (step === 3 && rate > 0) { // Infusión activa
+    if (step === 3 && rate > 0) {
+      // Infusión activa
       interval = setInterval(() => {
-        setVolumeInfused(prev => {
-          const newVolume = prev + (rate / 3600); // mL por segundo
+        setVolumeInfused((prev) => {
+          const newVolume = prev + rate / 3600; // mL por segundo
           if (newVolume >= volumeToInfuse) {
             setStep(5); // Terminado
-            setAlarms(prev => [...prev, "Infusión completada"]);
+            setAlarms((prev) => [...prev, "Infusión completada"]);
             clearInterval(interval);
             return volumeToInfuse;
           }
@@ -77,9 +78,9 @@ export const DeviceProvider = ({ children }) => {
     let batteryInterval;
     if (isOn && !isCharging) {
       batteryInterval = setInterval(() => {
-        setBatteryLevel(prev => {
+        setBatteryLevel((prev) => {
           if (prev <= 5) {
-            setAlarms(prev => [...prev, "Batería baja"]);
+            setAlarms((prev) => [...prev, "Batería baja"]);
             return 5;
           }
           return prev - 0.1;
@@ -93,14 +94,14 @@ export const DeviceProvider = ({ children }) => {
     if (inserted && closed && rate > 0) {
       setStep(3);
     } else {
-      setAlarms(prev => [...prev, "Configure la tasa primero"]);
+      setAlarms((prev) => [...prev, "Configure la tasa primero"]);
     }
   };
 
   const stopInfusion = () => {
     if (step === 3) {
       setStep(5);
-      setAlarms(prev => [...prev, "Infusión detenida manualmente"]);
+      setAlarms((prev) => [...prev, "Infusión detenida manualmente"]);
     }
   };
 
@@ -147,7 +148,7 @@ export const DeviceProvider = ({ children }) => {
         setInfusionRate,
         setVolumeToInfuse,
         clearAlarm,
-        setIsCharging
+        setIsCharging,
       }}
     >
       {children}

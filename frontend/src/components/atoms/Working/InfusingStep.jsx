@@ -14,7 +14,7 @@ const InfusingStep = () => {
         </div>
         <span className="text-xl">{rate.toFixed(1)}</span> {/* Actual */}
       </div>
-      
+
       {/* Volumen */}
       <div className="flex items-center gap-11 mb-3">
         <span className="text-xl">0</span> {/* Mínimo */}
@@ -22,9 +22,10 @@ const InfusingStep = () => {
           <span className="text-sm">VolInf</span>
           <span className="text-xs">mL</span>
         </div>
-        <span className="text-xl">{volumeInfused.toFixed(1)}</span> {/* Actual */}
+        <span className="text-xl">{volumeInfused.toFixed(1)}</span>{" "}
+        {/* Actual */}
       </div>
-      
+
       {/* Objetivo */}
       <div className="flex items-center gap-8">
         <span className="text-sm">VTBI: {volumeToInfuse} mL</span>

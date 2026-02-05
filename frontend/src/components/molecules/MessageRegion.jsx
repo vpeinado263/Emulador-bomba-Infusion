@@ -15,11 +15,11 @@ const MessageRegion = () => {
           <span>Enter Value using keypad</span>
         )}
       </div>
-      {(
+      {
         <div className="flex items-center gap-1">
-          <BatteryCapacitySymbol/>
+          <BatteryCapacitySymbol />
         </div>
-      )}
+      }
     </div>
   );
 };
