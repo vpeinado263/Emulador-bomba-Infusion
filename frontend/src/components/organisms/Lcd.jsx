@@ -9,31 +9,50 @@ import SoftkeysSelector from "./SoftkeysSelector";
 const Lcd = () => {
   const { step, isOn, loading } = useDevice();
 
+  if (loading || step === 0) {
+    return <StartupScreen />;
+  }
+
   switch (step) {
-    case 0:
-    <StartupScreen />
-    case 1:
-    case 2:
+    case 1: // SETUP sin insertar
+    case 2: // SETUP insertado
       return (
         <ScreenLayout>
           <StatusRegion variant="setup" />
-          <WorkingRegion />
+          <WorkingRegion variant="setup" />
           <MessageRegion />
           <SoftkeysSelector />
         </ScreenLayout>
       );
-    case 5:
+    case 3: // Infusión activa
+      return (
+        <ScreenLayout>
+          <StatusRegion variant="infusing" />
+          <WorkingRegion variant="infusing" />
+          <MessageRegion showBattery={true} />
+          <SoftkeysSelector />
+        </ScreenLayout>
+      );
+    case 4: // Pausado
+      return (
+        <ScreenLayout>
+          <StatusRegion variant="paused" />
+          <WorkingRegion variant="paused" />
+          <MessageRegion />
+          <SoftkeysSelector />
+        </ScreenLayout>
+      );
+    case 5: // Alarma/Stop
       return (
         <ScreenLayout>
           <StatusRegion variant="ab" />
-          <WorkingRegion variant="infusing" />
-          <MessageRegion />
+          <WorkingRegion variant="stopped" />
+          <MessageRegion showAlert={true} />
           <SoftkeysSelector />
         </ScreenLayout>
       );
-
     default:
-      return null;
+      return <StartupScreen />;
   }
 };
 

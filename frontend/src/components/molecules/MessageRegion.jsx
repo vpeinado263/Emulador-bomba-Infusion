@@ -1,12 +1,25 @@
+import { useDevice } from "@/contexts/DeviceContext";
 import BatteryCapacitySymbol from "@atoms/Indicadores/BatteryCapacitySymbol";
 
-const MessageRegion = ({ showBattery = true }) => {
+const MessageRegion = () => {
+  const { alarms } = useDevice();
+
   return (
-    <div>
-      <h1>mensaje </h1>
-      <div className="h-7 bg-black">
-        {showBattery && <BatteryCapacitySymbol />}
+    <div className="h-7 bg-black text-white text-xs flex items-center justify-between px-2">
+      <div className="flex-1">
+        {alarms.length > 0 ? (
+          <span className="text-red-300 animate-pulse">
+            ⚠ {alarms[alarms.length - 1]}
+          </span>
+        ) : (
+          <span>Enter Value using keypad</span>
+        )}
+      </div>
+      {(
+        <div className="flex items-center gap-1">
+          <BatteryCapacitySymbol/>
         </div>
+      )}
     </div>
   );
 };
