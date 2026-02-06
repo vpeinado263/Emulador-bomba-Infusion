@@ -6,7 +6,6 @@ import { DeviceProvider } from "@/contexts/DeviceContext";
 import Seo from "@/components/seo/Seo";
 import AppLayout from "@/components/layouts/AppLayout";
 
-
 export default function App({ Component, pageProps }) {
   const [loading, setLoading] = useState(true);
 
