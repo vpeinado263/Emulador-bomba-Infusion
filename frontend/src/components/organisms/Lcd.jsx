@@ -3,8 +3,8 @@ import ScreenLayout from "@layouts/ScreenLayout";
 import MessageRegion from "@molecules/MessageRegion";
 import StatusRegion from "@molecules/StatusRegion";
 import WorkingRegion from "@molecules/WorkingRegion";
-import ScreenLayoutOff from "../layouts/ScreenLayoutOff";
-import SoftkeysSelector from "./SoftkeysSelector";
+import ScreenLayoutOff from "@layouts/ScreenLayoutOff";
+import SoftkeysSelector from "@organisms/SoftkeysSelector";
 
 const Lcd = () => {
   const { step, isOn, loading } = useDevice();

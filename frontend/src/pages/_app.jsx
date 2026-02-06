@@ -2,8 +2,8 @@ import React from "react";
 import Head from "next/head";
 import "@/styles/globals.css";
 import { useState, useEffect } from "react";
-import SpinnerInicio from "@/components/atoms/SpinnerInicio";
-import { DeviceProvider } from "@/contexts/DeviceContext";
+import SpinnerInicio from "@atoms/SpinnerInicio";
+import { DeviceProvider } from "@contexts/DeviceContext";
 import Seo from "@/components/seo/Seo";
 import AppLayout from "@layouts/AppLayout";
 

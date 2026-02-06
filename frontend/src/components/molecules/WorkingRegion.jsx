@@ -1,4 +1,4 @@
-import { useDevice } from "@/contexts/DeviceContext";
+import { useDevice } from "@contexts/DeviceContext";
 import CloseStep from "@atoms/Working/CloseStep";
 import InfusingStep from "@atoms/Working/InfusingStep";
 import InsertStep from "@atoms/Working/InsertStep";
