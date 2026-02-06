@@ -1,4 +1,3 @@
-import React from "react";
 import Head from "next/head";
 import "@/styles/globals.css";
 import { useState, useEffect } from "react";
@@ -25,14 +24,9 @@ export default function App({ Component, pageProps }) {
       <Seo />
 
       <DeviceProvider>
-        {loading ? (
-          <SpinnerInicio />
-        ) : (
-          <LayoutApp>
-            <Component {...pageProps} />
-          </LayoutApp>
-            
-        )}
+        <LayoutApp>
+        {loading ? <SpinnerInicio /> : <Component {...pageProps} />}
+        </LayoutApp>
       </DeviceProvider>
     </>
   );
