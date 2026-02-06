@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "baseUrl": ".", 
     "paths": {
       "@/*": ["./src/*"],
       "@components/*": ["./src/components/*"],
@@ -9,7 +10,7 @@
       "@contexts/*": ["./src/contexts/*"],
       "@styles/*": ["./src/styles/*"],
       "@public/*": ["./public/*"],
-      "@layouts/*": ["./src/components/layouts/*"],
+      "@layouts/*": ["./src/components/layouts/*"]
     }
   },
   "exclude": ["node_modules", ".next", "out", "build"]
