@@ -2,10 +2,10 @@ import React from "react";
 import Head from "next/head";
 import "@/styles/globals.css";
 import { useState, useEffect } from "react";
-import SpinnerInicio from "@/components/atoms/SpinnerInicio";
-import Seo from "@/components/seo/Seo";
-import AppLayout from "@/components/layouts/AppLayout";
-import { DeviceProvider } from "@/contexts/DeviceContext";
+import SpinnerInicio from "../components/atoms/SpinnerInicio";
+import Seo from "../components/seo/Seo";
+import AppLayout from "../components/layouts/";
+import { DeviceProvider } from "../contexts/DeviceContext";
 
 export default function App({ Component, pageProps }) {
   const [loading, setLoading] = useState(true);
