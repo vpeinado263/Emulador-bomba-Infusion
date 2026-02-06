@@ -4,8 +4,8 @@ import "@/styles/globals.css";
 import { useState, useEffect } from "react";
 import SpinnerInicio from "@/components/atoms/SpinnerInicio";
 import Seo from "@/components/seo/Seo";
-import AppLayout from "@/components/layouts/AppLayout";
 import { DeviceProvider } from "@/contexts/DeviceContext";
+import LayoutApp from "@/components/layouts/LayoutApp";
 
 export default function App({ Component, pageProps }) {
   const [loading, setLoading] = useState(true);
@@ -28,9 +28,10 @@ export default function App({ Component, pageProps }) {
         {loading ? (
           <SpinnerInicio />
         ) : (
-          <AppLayout>
+          <LayoutApp>
             <Component {...pageProps} />
-          </AppLayout>
+          </LayoutApp>
+            
         )}
       </DeviceProvider>
     </>
