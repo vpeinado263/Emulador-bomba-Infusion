@@ -1,5 +1,5 @@
-import Select from "@atoms/Botones Individuales/Select";
-import Silence from "@atoms/Botones Individuales/Silence";
+import Select from "@/atoms/Botones Individuales/Select";
+import Silence from "@/atoms/Botones Individuales/Silence";
 
 const ActionButtonDos = () => {
   return (

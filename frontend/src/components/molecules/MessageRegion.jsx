@@ -1,5 +1,5 @@
-import { useDevice } from "@contexts/DeviceContext";
-import BatteryCapacitySymbol from "@atoms/Indicadores/BatteryCapacitySymbol";
+import { useDevice } from "@/contexts/DeviceContext";
+import BatteryCapacitySymbol from "@/atoms/Indicadores/BatteryCapacitySymbol";
 
 const MessageRegion = () => {
   const { alarms, isOn } = useDevice();

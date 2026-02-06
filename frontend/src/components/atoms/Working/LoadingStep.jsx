@@ -1,4 +1,4 @@
-import { useDevice } from "@contexts/DeviceContext";
+import { useDevice } from "@/contexts/DeviceContext";
 
 const LoadingStep = () => {
   const { loading } = useDevice(); // Añade esto para saber si está cargando

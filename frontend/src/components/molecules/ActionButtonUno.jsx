@@ -1,6 +1,6 @@
-import OnOff from "@atoms/Botones Individuales/OnOff";
-import Start from "@atoms/Botones Individuales/Start";
-import Stop from "@atoms/Botones Individuales/Stop";
+import OnOff from "@/atoms/Botones Individuales/OnOff";
+import Start from "@/atoms/Botones Individuales/Start";
+import Stop from "@/atoms/Botones Individuales/Stop";
 import ChargeIndicator from "@atoms/Indicadores/ChargeIndicator";
 
 const ActionButtonUno = () => {

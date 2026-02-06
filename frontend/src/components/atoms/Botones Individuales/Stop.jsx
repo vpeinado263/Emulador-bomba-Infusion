@@ -1,4 +1,4 @@
-import { useDevice } from "@contexts/DeviceContext";
+import { useDevice } from "@/contexts/DeviceContext";
 
 const Stop = () => {
   const { stopInfusion } = useDevice();
