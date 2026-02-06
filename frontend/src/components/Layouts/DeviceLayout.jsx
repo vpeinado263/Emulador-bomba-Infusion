@@ -1,7 +1,7 @@
-import ControlSet from "../molecules/ControlSet";
-import ControlPanel from "../organisms/ControlPanel";
-import FluidIndicators from "../organisms/FluidIndicators";
-import Lcd from "../organisms/Lcd";
+import ControlSet from "@/components/molecules/ControlSet";
+import ControlPanel from "@/components/organisms/ControlPanel";
+import FluidIndicators from "@/components/organisms/FluidIndicators";
+import Lcd from "@/components/organisms/Lcd";
 
 const DeviceLayout = () => {
   return (

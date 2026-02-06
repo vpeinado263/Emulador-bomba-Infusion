@@ -1,4 +1,4 @@
-import FluidDrop from "../molecules/FluidDrop";
+import FluidDrop from "@/components/molecules/FluidDrop";
 
 const FluidIndicators = () => {
   return (

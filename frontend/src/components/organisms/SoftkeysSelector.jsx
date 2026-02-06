@@ -1,4 +1,4 @@
-import SoftkeysGroup from "../molecules/SoftkeysGroup";
+import SoftkeysGroup from "@/components/molecules/SoftkeysGroup";
 
 
 const SoftkeysSelector = () => {

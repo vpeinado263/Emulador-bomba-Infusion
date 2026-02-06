@@ -1,10 +1,10 @@
 import { useDevice } from "@/contexts/DeviceContext";
-import ScreenLayout from "../layouts/ScreenLayout";
-import ScreenLayoutOff from "../layouts/ScreenLayoutOff";
-import MessageRegion from "../molecules/MessageRegion";
-import StatusRegion from "../molecules/StatusRegion";
-import WorkingRegion from "../molecules/WorkingRegion";
-import SoftkeysSelector from "./SoftkeysSelector";
+import ScreenLayout from "@/components/layouts/ScreenLayout";
+import ScreenLayoutOff from "@/components/layouts/ScreenLayoutOff";
+import MessageRegion from "@/components/molecules/MessageRegion";
+import StatusRegion from "@/components/molecules/StatusRegion";
+import WorkingRegion from "@/components/molecules/WorkingRegion";
+import SoftkeysSelector from "@/components/organisms/SoftkeysSelector";
 
 
 const Lcd = () => {

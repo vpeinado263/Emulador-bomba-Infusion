@@ -1,5 +1,5 @@
-import Footer from "../organisms/Footer";
-import Navigation from "../organisms/Navigation";
+import Footer from "@/components/organisms/Footer";
+import Navigation from "@/components/organisms/Navigation";
 
 const AppLayout = ({ children }) => {
   return (

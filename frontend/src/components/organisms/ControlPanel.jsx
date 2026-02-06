@@ -1,6 +1,6 @@
-import ActionButtonDos from "../molecules/ActionButtonDos";
-import ActionButtonUno from "../molecules/ActionButtonUno";
-import NumericKeys from "../molecules/NumericKeys";
+import ActionButtonDos from "@/components/molecules/ActionButtonDos";
+import ActionButtonUno from "@/components/molecules/ActionButtonUno";
+import NumericKeys from "@/components/molecules/NumericKeys";
 
 const ControlPanel = () => {
   const handleKeyPress = (key) => {
