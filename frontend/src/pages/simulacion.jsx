@@ -1,12 +1,11 @@
-import DeviceLayout from '@layouts/DeviceLayout'
-import React from 'react'
+import DeviceLayout from '@layouts/DeviceLayout';
 
 const simulacion = () => {
   return (
     <div>
       <DeviceLayout />
     </div>
-  )
-}
+  );
+};
 
-export default simulacion
+export default simulacion;

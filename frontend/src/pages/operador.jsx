@@ -1,5 +1,3 @@
-import React from "react";
-
 const operador = () => {
   return (
     <section className="text-center space-y-6">

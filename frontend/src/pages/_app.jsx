@@ -1,10 +1,10 @@
 import React from "react";
 import Head from "next/head";
-import "@/styles/globals.css";
+import "@styles/globals.css";
 import { useState, useEffect } from "react";
 import SpinnerInicio from "@atoms/SpinnerInicio";
 import { DeviceProvider } from "@contexts/DeviceContext";
-import Seo from "@/components/seo/Seo";
+import Seo from "@components/seo/Seo";
 import AppLayout from "@layouts/AppLayout";
 
 export default function App({ Component, pageProps }) {

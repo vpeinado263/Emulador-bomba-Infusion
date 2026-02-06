@@ -1,8 +1,6 @@
 const ChargeIndicator = () => {
   return (
     <div className="relative w-17.5 h-7.5 flex items-center justify-center space-x-2">
-      {" "}
-      {/* w-17.5 = 17.5 * 4 = 70px (Tailwind usa escala de 1 = 0.25rem = 4px)*/}
       <img
         src="/icons//enchufe.svg"
         alt="Charge Indicator"

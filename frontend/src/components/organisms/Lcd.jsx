@@ -1,4 +1,4 @@
-import { useDevice } from "@/contexts/DeviceContext";
+import { useDevice } from "@contexts/DeviceContext";
 import ScreenLayout from "@layouts/ScreenLayout";
 import MessageRegion from "@molecules/MessageRegion";
 import StatusRegion from "@molecules/StatusRegion";

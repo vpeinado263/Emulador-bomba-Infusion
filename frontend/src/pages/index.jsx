@@ -1,5 +1,3 @@
-import React from "react";
-
 export default function Home() {
   return (
     <section className="text-center space-y-6">
@@ -12,4 +10,4 @@ export default function Home() {
       </p>
     </section>
   );
-}
+};

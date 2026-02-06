@@ -2,7 +2,7 @@ import { useDevice } from "@contexts/DeviceContext";
 import MessageRegion from "@molecules/MessageRegion";
 import StatusRegion from "@molecules/StatusRegion";
 import WorkingRegion from "@molecules/WorkingRegion";
-import SoftkeysSelector from "@organisms./SoftkeysSelector";
+import SoftkeysSelector from "@organisms/SoftkeysSelector";
 
 const StartupScreen = () => {
   const {} = useDevice();

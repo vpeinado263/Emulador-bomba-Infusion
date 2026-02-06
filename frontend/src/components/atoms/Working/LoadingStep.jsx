@@ -1,4 +1,3 @@
-import React from "react";
 import { useDevice } from "@contexts/DeviceContext";
 
 const LoadingStep = () => {

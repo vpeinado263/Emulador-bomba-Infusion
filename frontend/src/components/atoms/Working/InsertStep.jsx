@@ -1,5 +1,3 @@
-import React from "react";
-
 const InsertStep = () => {
   return (
     <div className="flex-1 flex flex-col justify-center items-center text-sm">
