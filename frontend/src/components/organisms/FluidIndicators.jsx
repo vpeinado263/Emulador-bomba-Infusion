@@ -1,6 +1,5 @@
 import FluidDrop from "../molecules/FluidDrop";
 
-
 const FluidIndicators = () => {
   return (
     <div className="flex space-x-40">
