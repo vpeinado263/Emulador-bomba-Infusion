@@ -1,5 +1,5 @@
-import Close from "@/atoms/Botones Individuales/Close";
-import Insert from "@/atoms/Botones Individuales/Insert";
+import Close from "../atoms/Botones Individuales/Close";
+import Insert from "../atoms/Botones Individuales/Insert";
 
 const ControlSet = () => {
   return (

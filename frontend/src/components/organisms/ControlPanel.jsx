@@ -1,6 +1,6 @@
-import ActionButtonsUno from "@/molecules/ActionButtonUno";
-import ActionsButtonsDos from "@/molecules/ActionButtonDos";
-import NumericKeys from "@/molecules/NumericKeys";
+import ActionButtonDos from "../molecules/ActionButtonDos";
+import ActionButtonUno from "../molecules/ActionButtonUno";
+import NumericKeys from "../molecules/NumericKeys";
 
 const ControlPanel = () => {
   const handleKeyPress = (key) => {
@@ -11,13 +11,13 @@ const ControlPanel = () => {
     <>
       <div className="flex justify-between gap-5">
         <div>
-          <ActionButtonsUno />
+          <ActionButtonUno />
         </div>
         <div>
           <NumericKeys onKeyPress={handleKeyPress} />
         </div>
         <div>
-          <ActionsButtonsDos />
+          <ActionButtonDos />
         </div>
       </div>
     </>
