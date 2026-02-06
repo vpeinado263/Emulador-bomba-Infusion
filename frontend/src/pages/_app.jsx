@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import SpinnerInicio from "@/components/atoms/SpinnerInicio";
 import { DeviceProvider } from "@/contexts/DeviceContext";
 import Seo from "@/components/seo/Seo";
-import AppLayout from "@/components/layouts/AppLayout";
+import AppLayout from "@layouts/AppLayout";
 
 export default function App({ Component, pageProps }) {
   const [loading, setLoading] = useState(true);
