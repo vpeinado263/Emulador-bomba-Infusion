@@ -29,6 +29,17 @@ const operador = () => {
         ADECUADAMENTE MANTENIDA Y CARGADA AYUDA A CONFIRMAR EL FUNCIONAMIENTO
         ADECUADO.
       </p>
+      <h1 className="text-4xl font-bold text-gray-800">
+        Teclas de Operación - Botón [START]
+      </h1>
+      <p className="max-w-xl mx-auto text-gray-600">
+       La tecla [INICIAR] se utiliza para comenzar la infusión y como confirmación final de la programación.
+      </p>
+      <p>
+       Presione para comenzar la infusión.
+       Ejemplo de la Pantalla de Entrega Principal justo después de ser programada e iniciada.
+       NOTA: El Indicador de Flujo de Líquido de la Línea A también parpadeará para indicar bombeo.
+      </p>
     </section>
   );
 };
