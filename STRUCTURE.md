@@ -39,17 +39,17 @@
 |   |   |   |   |   |-- LoadingStep.jsx
 |   |   |   |   |-- SpinnerInicio.jsx
 |   |   |   |-- layouts/
-|   |   |   |   |-- AppLayout.jsx
 |   |   |   |   |-- DeviceLayout.jsx
+|   |   |   |   |-- LayoutApp.jsx
 |   |   |   |   |-- ScreenLayout.jsx
+|   |   |   |   |-- ScreenLayoutOff.jsx
 |   |   |   |-- molecules/
-|   |   |   |   |-- ActionButtonsUno.jsx
 |   |   |   |   |-- ActionButtonDos.jsx
+|   |   |   |   |-- ActionButtonsUno.jsx
 |   |   |   |   |-- ControlSet.jsx
 |   |   |   |   |-- FluidDrop.jsx
 |   |   |   |   |-- MessageRegion.jsx
 |   |   |   |   |-- NumericKeys.jsx
-|   |   |   |   |-- SoftkeyLabel.jsx
 |   |   |   |   |-- SoftkeysGroup.jsx
 |   |   |   |   |-- StatusRegion.jsx
 |   |   |   |   |-- WorkingRegion.jsx
