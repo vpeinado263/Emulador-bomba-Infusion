@@ -1,8 +1,10 @@
 import Head from "next/head";
 import "@/styles/globals.css";
 import { useState, useEffect } from "react";
+
 import SpinnerInicio from "@/components/atoms/SpinnerInicio";
 import Seo from "@/components/seo/Seo";
+import { DeviceProvider } from "@/contexts/DeviceContext";
 import LayoutApp from "@/components/layouts/LayoutApp";
 
 export default function App({ Component, pageProps }) {
@@ -22,9 +24,11 @@ export default function App({ Component, pageProps }) {
 
       <Seo />
 
-      <LayoutApp>
-        {loading ? <SpinnerInicio /> : <Component {...pageProps} />}
-      </LayoutApp>
+      <DeviceProvider>
+        <LayoutApp>
+          {loading ? <SpinnerInicio /> : <Component {...pageProps} />}
+        </LayoutApp>
+      </DeviceProvider>
     </>
   );
-}
+};
