@@ -1,0 +1,83 @@
+[
+    {
+      "nombre": "Abciximab",
+      "categoria": "Anticoagulante / Antiagregante plaquetario",
+      "dosis_predeterminada": "mcg/kg/min",
+      "unidad_dosis": "mcg/kg/min",
+      "concentracion_predeterminada": "mg/mL",
+      "unidad_concentracion": "mg/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Alteplasa (rt-PA)",
+      "categoria": "Trombolítico",
+      "dosis_predeterminada": "mg/kg/hr",
+      "unidad_dosis": "mg/kg/h",
+      "concentracion_predeterminada": "mg/mL",
+      "unidad_concentracion": "mg/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Eptifibatide",
+      "categoria": "Antiagregante plaquetario",
+      "dosis_predeterminada": "mcg/kg/min",
+      "unidad_dosis": "mcg/kg/min",
+      "concentracion_predeterminada": "mg/mL",
+      "unidad_concentracion": "mg/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Heparina",
+      "categoria": "Anticoagulante",
+      "dosis_predeterminada": "unidades/kg/hr",
+      "unidad_dosis": "U/kg/h",
+      "concentracion_predeterminada": "unidades/mL",
+      "unidad_concentracion": "U/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Lepirudina",
+      "categoria": "Anticoagulante",
+      "dosis_predeterminada": "mcg/kg/hr",
+      "unidad_dosis": "mcg/kg/h",
+      "concentracion_predeterminada": "mg/mL",
+      "unidad_concentracion": "mg/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Estreptoquinasa",
+      "categoria": "Trombolítico",
+      "dosis_predeterminada": "units/hr",
+      "unidad_dosis": "U/h",
+      "concentracion_predeterminada": "units/mL",
+      "unidad_concentracion": "U/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Tirofibán",
+      "categoria": "Antiagregante plaquetario",
+      "dosis_predeterminada": "mcg/kg/min",
+      "unidad_dosis": "mcg/kg/min",
+      "concentracion_predeterminada": "mg/mL",
+      "unidad_concentracion": "mg/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Uroquinasa",
+      "categoria": "Trombolítico",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    }
+  ]
+  

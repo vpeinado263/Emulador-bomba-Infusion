@@ -1,0 +1,184 @@
+[
+    {
+      "nombre": "Analgésico",
+      "categoria": "Genérico",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Antibiótico",
+      "categoria": "Genérico",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Famotidina",
+      "categoria": "Protector gástrico",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Furosemida",
+      "categoria": "Diurético",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Insulina",
+      "categoria": "Hormona",
+      "dosis_predeterminada": "unidades/hr",
+      "unidad_dosis": "U/h",
+      "concentracion_predeterminada": "unidades/mL",
+      "unidad_concentracion": "U/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Inmunoglobulina IV",
+      "categoria": "Hemoderivado",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Lípidos",
+      "categoria": "Soporte nutricional",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Infusión de Magnesio",
+      "categoria": "Electrolito",
+      "dosis_predeterminada": "g/hr",
+      "unidad_dosis": "g/h",
+      "concentracion_predeterminada": "g/mL",
+      "unidad_concentracion": "g/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Manitol",
+      "categoria": "Osmótico",
+      "dosis_predeterminada": "g/hr",
+      "unidad_dosis": "g/h",
+      "concentracion_predeterminada": "g/mL",
+      "unidad_concentracion": "g/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Metilprednisolona",
+      "categoria": "Corticoide",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Metoclopramida",
+      "categoria": "Antiemético",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Ondansetrón",
+      "categoria": "Antiemético",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Oxitocina",
+      "categoria": "Hormona",
+      "dosis_predeterminada": "mU/min",
+      "unidad_dosis": "mU/min",
+      "concentracion_predeterminada": "U/mL",
+      "unidad_concentracion": "U/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Pantoprazol",
+      "categoria": "Protector gástrico",
+      "dosis_predeterminada": "mg/min",
+      "unidad_dosis": "mg/min",
+      "concentracion_predeterminada": "mg/mL",
+      "unidad_concentracion": "mg/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Infusión de Potasio",
+      "categoria": "Electrolito",
+      "dosis_predeterminada": "mEq/hr",
+      "unidad_dosis": "mEq/h",
+      "concentracion_predeterminada": "mEq/mL",
+      "unidad_concentracion": "mEq/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Nutrición Parenteral Total (TPN)",
+      "categoria": "Soporte nutricional",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Ranitidina",
+      "categoria": "Protector gástrico",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Teofilina",
+      "categoria": "Broncodilatador",
+      "dosis_predeterminada": "mg/kg/hr",
+      "unidad_dosis": "mg/kg/h",
+      "concentracion_predeterminada": "mg/mL",
+      "unidad_concentracion": "mg/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    }
+
+  ]
+  

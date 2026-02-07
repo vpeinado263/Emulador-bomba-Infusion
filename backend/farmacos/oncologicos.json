@@ -1,0 +1,143 @@
+[
+    {
+      "nombre": "Carboplatino",
+      "categoria": "Quimioterapia",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Cisplatino",
+      "categoria": "Quimioterapia",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Ciclofosfamida",
+      "categoria": "Quimioterapia",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Citarabina",
+      "categoria": "Quimioterapia",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Docetaxel",
+      "categoria": "Quimioterapia",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Doxorrubicina",
+      "categoria": "Quimioterapia",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Etopósido",
+      "categoria": "Quimioterapia",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Ifosfamida",
+      "categoria": "Quimioterapia",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Fluorouracilo",
+      "categoria": "Quimioterapia",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Mesna",
+      "categoria": "Protector urotelial",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Metotrexato",
+      "categoria": "Quimioterapia",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Paclitaxel",
+      "categoria": "Quimioterapia",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Tenipósido",
+      "categoria": "Quimioterapia",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Vincristina",
+      "categoria": "Quimioterapia",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    }
+  ]
+  

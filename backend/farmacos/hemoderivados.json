@@ -1,0 +1,23 @@
+[
+    {
+      "nombre": "Albúmina",
+      "categoria": "Hemoderivado / Expansor plasmático",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Productos sanguíneos",
+      "categoria": "Hemoderivados",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    }
+  ]
+  

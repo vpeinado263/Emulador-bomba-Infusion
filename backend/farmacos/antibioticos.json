@@ -1,0 +1,133 @@
+[
+    {
+      "nombre": "Aciclovir",
+      "categoria": "Antiviral",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Amikacina",
+      "categoria": "Antibiótico - Aminoglucósido",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Anfotericina B",
+      "categoria": "Antifúngico",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Ampicilina-Sulbactam",
+      "categoria": "Antibiótico - Betalactámico",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Azitromicina",
+      "categoria": "Antibiótico - Macrólido",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    { "nombre": "Cefazolina", 
+      "categoria": "Antibiótico - Cefalosporina", 
+      "dosis_predeterminada": "mL/hr", 
+      "unidad_dosis": "mL/h", 
+      "concentracion_predeterminada": null, 
+      "unidad_concentracion": null, 
+      "via_administracion": "IV", 
+      "uso_uti": true 
+    },
+  { "nombre": "Cefepime", "categoria": "Antibiótico - Cefalosporina", "dosis_predeterminada": "mL/hr", "unidad_dosis": "mL/h", "concentracion_predeterminada": null, "unidad_concentracion": null, "via_administracion": "IV", "uso_uti": true },
+  { "nombre": "Cefoperazona", "categoria": "Antibiótico - Cefalosporina", "dosis_predeterminada": "mL/hr", "unidad_dosis": "mL/h", "concentracion_predeterminada": null, "unidad_concentracion": null, "via_administracion": "IV", "uso_uti": true },
+  { "nombre": "Cefotaxima", "categoria": "Antibiótico - Cefalosporina", "dosis_predeterminada": "mL/hr", "unidad_dosis": "mL/h", "concentracion_predeterminada": null, "unidad_concentracion": null, "via_administracion": "IV", "uso_uti": true },
+  { "nombre": "Cefoxitina", "categoria": "Antibiótico - Cefalosporina", "dosis_predeterminada": "mL/hr", "unidad_dosis": "mL/h", "concentracion_predeterminada": null, "unidad_concentracion": null, "via_administracion": "IV", "uso_uti": true },
+  { "nombre": "Ceftazidima", "categoria": "Antibiótico - Cefalosporina", "dosis_predeterminada": "mL/hr", "unidad_dosis": "mL/h", "concentracion_predeterminada": null, "unidad_concentracion": null, "via_administracion": "IV", "uso_uti": true },
+  { "nombre": "Ceftriaxona", "categoria": "Antibiótico - Cefalosporina", "dosis_predeterminada": "mL/hr", "unidad_dosis": "mL/h", "concentracion_predeterminada": null, "unidad_concentracion": null, "via_administracion": "IV", "uso_uti": true },
+  { "nombre": "Cefuroxima", "categoria": "Antibiótico - Cefalosporina", "dosis_predeterminada": "mL/hr", "unidad_dosis": "mL/h", "concentracion_predeterminada": null, "unidad_concentracion": null, "via_administracion": "IV", "uso_uti": true },
+  { "nombre": "Ciprofloxacina", "categoria": "Antibiótico - Fluoroquinolona", "dosis_predeterminada": "mL/hr", "unidad_dosis": "mL/h", "concentracion_predeterminada": null, "unidad_concentracion": null, "via_administracion": "IV", "uso_uti": true },
+  { "nombre": "Clindamicina", "categoria": "Antibiótico - Lincosamida", "dosis_predeterminada": "mL/hr", "unidad_dosis": "mL/h", "concentracion_predeterminada": null, "unidad_concentracion": null, "via_administracion": "IV", "uso_uti": true },
+  { "nombre": "Cotrimoxazol", "categoria": "Antibiótico combinado", "dosis_predeterminada": "mL/hr", "unidad_dosis": "mL/h", "concentracion_predeterminada": null, "unidad_concentracion": null, "via_administracion": "IV", "uso_uti": true },
+  { "nombre": "Eritromicina", "categoria": "Antibiótico - Macrólido", "dosis_predeterminada": "mL/hr", "unidad_dosis": "mL/h", "concentracion_predeterminada": null, "unidad_concentracion": null, "via_administracion": "IV", "uso_uti": true },
+  { "nombre": "Fluconazol", "categoria": "Antifúngico", "dosis_predeterminada": "mL/hr", "unidad_dosis": "mL/h", "concentracion_predeterminada": null, "unidad_concentracion": null, "via_administracion": "IV", "uso_uti": true },
+  { "nombre": "Gatifloxacina", "categoria": "Antibiótico - Fluoroquinolona", "dosis_predeterminada": "mL/hr", "unidad_dosis": "mL/h", "concentracion_predeterminada": null, "unidad_concentracion": null, "via_administracion": "IV", "uso_uti": true },
+  { "nombre": "Gentamicina", "categoria": "Antibiótico - Aminoglucósido", "dosis_predeterminada": "mL/hr", "unidad_dosis": "mL/h", "concentracion_predeterminada": null, "unidad_concentracion": null, "via_administracion": "IV", "uso_uti": true },
+  { "nombre": "Imipenem/Cilastatina", "categoria": "Antibiótico - Carbapenémico", "dosis_predeterminada": "mL/hr", "unidad_dosis": "mL/h", "concentracion_predeterminada": null, "unidad_concentracion": null, "via_administracion": "IV", "uso_uti": true },
+  { "nombre": "Levofloxacina", "categoria": "Antibiótico - Fluoroquinolona", "dosis_predeterminada": "mL/hr", "unidad_dosis": "mL/h", "concentracion_predeterminada": null, "unidad_concentracion": null, "via_administracion": "IV", "uso_uti": true },
+  { "nombre": "Metronidazol", "categoria": "Antibiótico", "dosis_predeterminada": "mL/hr", "unidad_dosis": "mL/h", "concentracion_predeterminada": null, "unidad_concentracion": null, "via_administracion": "IV", "uso_uti": true },
+  { "nombre": "Nafcilina", "categoria": "Antibiótico - Penicilina", "dosis_predeterminada": "mL/hr", "unidad_dosis": "mL/h", "concentracion_predeterminada": null, "unidad_concentracion": null, "via_administracion": "IV", "uso_uti": true },
+  { "nombre": "Ofloxacina", "categoria": "Antibiótico - Fluoroquinolona", "dosis_predeterminada": "mL/hr", "unidad_dosis": "mL/h", "concentracion_predeterminada": null, "unidad_concentracion": null, "via_administracion": "IV", "uso_uti": true },
+  { "nombre": "Oxacilina", "categoria": "Antibiótico - Penicilina", "dosis_predeterminada": "mL/hr", "unidad_dosis": "mL/h", "concentracion_predeterminada": null, "unidad_concentracion": null, "via_administracion": "IV", "uso_uti": true },
+  { "nombre": "Penicilina", "categoria": "Antibiótico - Penicilina", "dosis_predeterminada": "mL/hr", "unidad_dosis": "mL/h", "concentracion_predeterminada": null, "unidad_concentracion": null, "via_administracion": "IV", "uso_uti": true },
+  {
+    "nombre": "Piperacilina-Tazobactam",
+    "categoria": "Antibiótico - Penicilina con inhibidor",
+    "dosis_predeterminada": "mL/hr",
+    "unidad_dosis": "mL/h",
+    "concentracion_predeterminada": null,
+    "unidad_concentracion": null,
+    "via_administracion": "IV",
+    "uso_uti": true
+  },
+  {
+    "nombre": "Quinolona",
+    "categoria": "Antibiótico",
+    "dosis_predeterminada": "mL/hr",
+    "unidad_dosis": "mL/h",
+    "concentracion_predeterminada": null,
+    "unidad_concentracion": null,
+    "via_administracion": "IV",
+    "uso_uti": true
+  },
+  {
+    "nombre": "Ticarcilina-Clavulanato",
+    "categoria": "Antibiótico - Penicilina con inhibidor",
+    "dosis_predeterminada": "mL/hr",
+    "unidad_dosis": "mL/h",
+    "concentracion_predeterminada": null,
+    "unidad_concentracion": null,
+    "via_administracion": "IV",
+    "uso_uti": true
+  },
+  {
+    "nombre": "Tobramicina",
+    "categoria": "Antibiótico - Aminoglucósido",
+    "dosis_predeterminada": "mL/hr",
+    "unidad_dosis": "mL/h",
+    "concentracion_predeterminada": null,
+    "unidad_concentracion": null,
+    "via_administracion": "IV",
+    "uso_uti": true
+  },
+  {
+    "nombre": "Vancomicina",
+    "categoria": "Antibiótico - Glucopéptido",
+    "dosis_predeterminada": "mL/hr",
+    "unidad_dosis": "mL/h",
+    "concentracion_predeterminada": null,
+    "unidad_concentracion": null,
+    "via_administracion": "IV",
+    "uso_uti": true
+  }
+  ]
+  

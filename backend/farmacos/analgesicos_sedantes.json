@@ -1,0 +1,154 @@
+[
+    {
+      "nombre": "Alfentanilo",
+      "categoria": "Analgésico opioide",
+      "dosis_predeterminada": "mcg/kg/min",
+      "unidad_dosis": "mcg/kg/min",
+      "concentracion_predeterminada": "mcg/mL",
+      "unidad_concentracion": "mcg/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Atracurio",
+      "categoria": "Bloqueador neuromuscular",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+        "nombre": "Dexmedetomidina",
+        "categoria": "Sedante",
+        "dosis_predeterminada": "mcg/kg/hr",
+        "unidad_dosis": "mcg/kg/h",
+        "concentracion_predeterminada": "mcg/mL",
+        "unidad_concentracion": "mcg/mL",
+        "via_administracion": "IV",
+        "uso_uti": true
+    },
+    {
+      "nombre": "Etomidato",
+      "categoria": "Anestésico",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Fentanilo",
+      "categoria": "Opioide",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Hidromorfona",
+      "categoria": "Opioide",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Flumazenil",
+      "categoria": "Antagonista benzodiacepínico",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Lorazepam",
+      "categoria": "Benzodiacepina",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Metohexital",
+      "categoria": "Barbitúrico",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Midazolam",
+      "categoria": "Benzodiacepina",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Morfina",
+      "categoria": "Opioide",
+      "dosis_predeterminada": "mg/hr",
+      "unidad_dosis": "mg/h",
+      "concentracion_predeterminada": "mg/mL",
+      "unidad_concentracion": "mg/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Naloxona",
+      "categoria": "Antagonista opioide",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Pentobarbital",
+      "categoria": "Barbitúrico",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Propofol",
+      "categoria": "Sedante hipnótico",
+      "dosis_predeterminada": "mcg/kg/min",
+      "unidad_dosis": "mcg/kg/min",
+      "concentracion_predeterminada": "mg/mL",
+      "unidad_concentracion": "mg/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Vecuronio",
+      "categoria": "Bloqueador neuromuscular",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    }
+
+  ]
+  

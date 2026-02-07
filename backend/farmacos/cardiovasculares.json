@@ -1,0 +1,183 @@
+[
+    {
+      "nombre": "Amiodarona",
+      "categoria": "Antiarrítmico",
+      "dosis_predeterminada": "mg/min",
+      "unidad_dosis": "mg/min",
+      "concentracion_predeterminada": "mg/mL",
+      "unidad_concentracion": "mg/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Bretilio",
+      "categoria": "Antiarrítmico",
+      "dosis_predeterminada": "mg/min",
+      "unidad_dosis": "mg/min",
+      "concentracion_predeterminada": "mg/mL",
+      "unidad_concentracion": "mg/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Diltiazem",
+      "categoria": "Bloqueador de canales de calcio",
+      "dosis_predeterminada": "mg/hr",
+      "unidad_dosis": "mg/h",
+      "concentracion_predeterminada": "mg/mL",
+      "unidad_concentracion": "mg/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Dobutamina",
+      "categoria": "Inotrópico",
+      "dosis_predeterminada": "mcg/kg/min",
+      "unidad_dosis": "mcg/kg/min",
+      "concentracion_predeterminada": "mg/mL",
+      "unidad_concentracion": "mg/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Dopamina",
+      "categoria": "Vasopresor / Inotrópico",
+      "dosis_predeterminada": "mcg/kg/min",
+      "unidad_dosis": "mcg/kg/min",
+      "concentracion_predeterminada": "mg/mL",
+      "unidad_concentracion": "mg/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Epinefrina",
+      "categoria": "Vasopresor",
+      "dosis_predeterminada": "mcg/min",
+      "unidad_dosis": "mcg/min",
+      "concentracion_predeterminada": "mg/mL",
+      "unidad_concentracion": "mg/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Epoprostenol",
+      "categoria": "Vasodilatador pulmonar",
+      "dosis_predeterminada": "ng/kg/min",
+      "unidad_dosis": "ng/kg/min",
+      "concentracion_predeterminada": "mg/mL",
+      "unidad_concentracion": "mg/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Esmolol",
+      "categoria": "Betabloqueador",
+      "dosis_predeterminada": "mcg/kg/min",
+      "unidad_dosis": "mcg/kg/min",
+      "concentracion_predeterminada": "mg/mL",
+      "unidad_concentracion": "mg/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Isoproterenol",
+      "categoria": "Agonista beta-adrenérgico",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Labetalol",
+      "categoria": "Betabloqueador",
+      "dosis_predeterminada": "mg/min",
+      "unidad_dosis": "mg/min",
+      "concentracion_predeterminada": "mg/mL",
+      "unidad_concentracion": "mg/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Lidocaína",
+      "categoria": "Antiarrítmico",
+      "dosis_predeterminada": "mg/min",
+      "unidad_dosis": "mg/min",
+      "concentracion_predeterminada": "g/mL",
+      "unidad_concentracion": "g/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Milrinona",
+      "categoria": "Inotrópico",
+      "dosis_predeterminada": "mcg/kg/min",
+      "unidad_dosis": "mcg/kg/min",
+      "concentracion_predeterminada": "mg/mL",
+      "unidad_concentracion": "mg/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Nitroglicerina",
+      "categoria": "Vasodilatador",
+      "dosis_predeterminada": "mcg/min",
+      "unidad_dosis": "mcg/min",
+      "concentracion_predeterminada": "mg/mL",
+      "unidad_concentracion": "mg/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Nitroprusiato",
+      "categoria": "Vasodilatador",
+      "dosis_predeterminada": "mcg/kg/min",
+      "unidad_dosis": "mcg/kg/min",
+      "concentracion_predeterminada": "mg/mL",
+      "unidad_concentracion": "mg/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Noradrenalina",
+      "categoria": "Vasopresor",
+      "dosis_predeterminada": "mcg/min",
+      "unidad_dosis": "mcg/min",
+      "concentracion_predeterminada": "mg/mL",
+      "unidad_concentracion": "mg/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Fenilefrina",
+      "categoria": "Vasopresor",
+      "dosis_predeterminada": "mcg/min",
+      "unidad_dosis": "mcg/min",
+      "concentracion_predeterminada": "mg/mL",
+      "unidad_concentracion": "mg/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Procainamida",
+      "categoria": "Antiarrítmico",
+      "dosis_predeterminada": "mg/min",
+      "unidad_dosis": "mg/min",
+      "concentracion_predeterminada": "g/mL",
+      "unidad_concentracion": "g/mL",
+      "via_administracion": "IV",
+      "uso_uti": true
+    },
+    {
+      "nombre": "Verapamilo",
+      "categoria": "Bloqueador de canales de calcio",
+      "dosis_predeterminada": "mL/hr",
+      "unidad_dosis": "mL/h",
+      "concentracion_predeterminada": null,
+      "unidad_concentracion": null,
+      "via_administracion": "IV",
+      "uso_uti": true
+    }
+  ]
+  
