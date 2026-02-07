@@ -4,7 +4,6 @@ import WorkingRegion from "@/components/molecules/WorkingRegion";
 import SoftkeysSelector from "@/components/organisms/SoftkeysSelector";
 
 const StartupScreen = () => {
-
   return (
     <div className="h-70 bg-green-950 flex flex-col justify-between rounded-md">
       <div>

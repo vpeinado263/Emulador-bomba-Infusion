@@ -1,6 +1,5 @@
 import SoftkeysGroup from "@/components/molecules/SoftkeysGroup";
 
-
 const SoftkeysSelector = () => {
   const groups = [[""], [""], [""], [""]];
 
