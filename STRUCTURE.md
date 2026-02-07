@@ -1,6 +1,14 @@
 ```bash
 .
 |-- backend/
+|-- |-- farmacos/
+|   |   |-- analgesicos_sedantes.json
+|   |   |-- antibioticos.json
+|   |   |-- anticoagulantes.json
+|   |   |-- cardiovasculares.json
+|   |   |-- genericos.json
+|   |   |-- hemoderivados.json
+|   |   |-- oncologicos.json
 |   |-- package.json
 |-- frontend/
 |   |-- node_modules
