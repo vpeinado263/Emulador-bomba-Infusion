@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import SpinnerInicio from "@/components/atoms/SpinnerInicio";
 import Seo from "@/components/seo/Seo";
 import { DeviceProvider } from "@/contexts/DeviceContext";
+import { SelectionProvider } from "@/contexts/SelectionContext";
 import LayoutApp from "@/components/layouts/LayoutApp";
 
 export default function App({ Component, pageProps }) {
@@ -25,9 +26,11 @@ export default function App({ Component, pageProps }) {
       <Seo />
 
       <DeviceProvider>
-        <LayoutApp>
-          {loading ? <SpinnerInicio /> : <Component {...pageProps} />}
-        </LayoutApp>
+        <SelectionProvider>
+         <LayoutApp>
+           {loading ? <SpinnerInicio /> : <Component {...pageProps} />}
+         </LayoutApp>
+        </SelectionProvider>
       </DeviceProvider>
     </>
   );
