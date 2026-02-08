@@ -140,6 +140,119 @@ const operador = () => {
         datos. La tecla [PUNTO DECIMAL] se utiliza para ingresar manualmente
         números que no sean enteros (es decir, 1.2 mL).
       </p>
+      <h1 className="text-4xl font-bold text-gray-800">
+        Teclas de Operación - Botón [[Sofkeys]]
+      </h1>
+      <p className="max-w-xl mx-auto text-gray-600">
+        Descripción General: Las teclas suaves se encuentran en la parte
+        inferior de la pantalla principal y sirven para una variedad de
+        funciones. Lo que hace cada tecla se indica mediante el texto en la
+        pantalla encima de la tecla suave real. 1. Borrar Configuraciones: El
+        mensaje en pantalla "¿Borrar configuraciones?" puede aparecer.
+        Seleccione ▲ [Sí] para borrar todas las configuraciones. Borrar TODAS
+        las configuraciones al cambiar de paciente o múltiples parámetros de
+        programación. NOTA: Esto borra todos los parámetros de entrega, como
+        Tasa y VTBI en ambas líneas, así como elementos de configuración, como
+        las opciones de KVO y Llamada a Enfermería, a sus valores
+        predeterminados. NOTA: Si actualmente no existen configuraciones o todas
+        las configuraciones son cero, se omitirá esta pantalla. 2. Programar una
+        Tasa de Entrega: Para programar una tasa de entrega, seleccione ▲ [A].
+        Seleccione Línea ▲ [A] (o ▲ [B]) en la Pantalla de Entrega Principal.
+        NOTA: Volumen Infundido es un valor incremental que se borra en ▲
+        [Opciones/Vol Inf]. Desde la Pantalla de Entrega Principal, seleccione ▲
+        [A]. 3. Programación Piggyback: Con la Línea A bombeando, para programar
+        una entrega Piggyback, seleccione ▲ [B]. Si el campo dice "Concurrente",
+        seleccione ▲ [Cambiar Modo] para cambiar a "Piggyback". Seleccione ▲
+        [Sí] para continuar. 4. Programación Concurrente: Con el bombeo iniciado
+        en la línea A, para programar una tasa de entrega Concurrente,
+        seleccione ▲ [B]. Si el campo dice "Piggyback", seleccione ▲ [Cambiar
+        Modo] para cambiar a "Concurrente". NOTA: Si ▲ [A] (o V [B]) está
+        seleccionado antes de [STOP], la línea se detiene y la pantalla mostrará
+        la pantalla de programación. Seleccione ▲ [Cancelar/Retroceder] para
+        regresar a la pantalla principal de entrega. 5. Detener Infusiones:
+        Seleccione ▲ [Detener A], ▲ [Detener B], o ▲ [Detener Todo]. NOTA: Si ▲
+        [A] (o ▲ [B]) está seleccionado antes de [STOP], la pantalla mostrará la
+        pantalla de programación. Seleccione ▲ [Cancelar/Retroceder] para
+        regresar a la pantalla principal de entrega. NOTA: Este es un ejemplo
+        usando ▲ [Detener Todo]. 6. Iniciar/Reanudar Infusiones: Seleccione ▲
+        [Iniciar A], ▲ [Iniciar B], o ▲ [Iniciar Todo]. O, para descontinuar. 7.
+        Backprime (Cebado Inverso): Para iniciar un backprime, seleccione ▲
+        [Back Prime]. Seleccione y mantenga ▲ [Back Prime] hasta que el líquido
+        bombeado de la línea A a la línea B haya expulsado el aire de la trampa
+        de aire del cassette hacia el contenedor Secundario. Al soltar ▲ [Back
+        Prime], se realiza la prueba del cassette para confirmar la preparación
+        para el bombeo. Presionando [START] se reanudará la entrega programada.
+        8. Borrar Programa: Use ▲ [Borrar Programa] cuando cambie SOLO la Línea
+        A o B. Seleccione ▲ [Borrar Programa]. NOTA: Si la Línea A o B está
+        programada con una Terapia (es decir, Cálculo de Dosis), Tasa, VTBI y
+        Duración no mostrarán valores. Los valores a borrar pueden verse en la
+        pantalla de programación aplicable bajo ▲ [Terapia]. Seleccione ▲ [Sí].
+        9. Cancelar/Retroceder: Seleccione ▲ [Cancelar/Retroceder] para regresar
+        a la Pantalla de Entrega Principal o programar nuevas configuraciones.
+        10. Programación de Terapia (Cálculo de Dosis): Seleccione ▲ [A] en la
+        Pantalla de Entrega Principal. Seleccione ▲ [Terapia] para programación
+        de Cálculo de Dosis. Cuando la lista no contenga el nombre genérico del
+        fármaco deseado o el nombre del grupo, seleccione ▲ [Página Abajo] (o ▲
+        [Página Arriba]) hasta que aparezca, luego use [SELECT] para resaltar la
+        opción. Seleccione ▲ [Ingresar] para indicar la selección y avanzar a la
+        pantalla de selección de Terapia. Seleccione ▲ [Elegir] para seleccionar
+        Cálculo de Dosis y continuar. 11. Concentración del Contenedor:
+        Seleccione ▲ [Elegir] para continuar. O, use [SELECT] para cambiar las
+        unidades de Concentración del Contenedor a usar en la entrega. NOTA: En
+        este punto, la programación está completa a menos que se deseen ▲
+        [Opciones de Programa]. Consulte la Sección 6, Funciones Adicionales,
+        para más información. 12. Confirmación de Programación: Después de
+        ingresar el valor VTBI deseado y cualquier ▲ [Opciones de Programa]
+        deseada, presione [START]. Si Dosis, Fármaco, Conc. y Peso aparecen
+        correctos, seleccione ▲ [Sí] para comenzar el programa. 13. Modo
+        Piggyback: Para anular el valor predeterminado del Modo de Entrega
+        Piggyback, desplácese hacia abajo hasta Modo usando [SELECT], luego
+        seleccione ▲ [Cambiar Modo]. 14. Inicio Diferido: Para programar un
+        Inicio Diferido usando una Terapia (es decir, Cálculo de Dosis) primero
+        debe seleccionar qué línea quiere (A o B), luego seleccione ▲ [Terapia],
+        y luego ▲ [Opciones de Programa]. Si programa el Inicio Diferido
+        primero, se borrará al entrar en el modo Terapia. Seleccione ▲
+        [Ingresar] para confirmar el inicio diferido. 15. Llamada a Enfermería
+        (Callback): Después de programar los valores deseados para ambas líneas,
+        seleccione ▲ [Opciones de Programa]. Use [SELECT] para resaltar el campo
+        "Callback" y seleccione ▲ [Sí/No], si es necesario para obtener "Sí",
+        luego seleccione ▲ [Ingresar]. Seleccione V [Sí] para continuar con la
+        entrega. O, seleccione ▲ [No] para cancelar. 16. Modo Standby (En
+        Espera): Si la Línea A está infundiendo, seleccione ▲ [A] o ▲ [B] para
+        acceder a la pantalla de programa de la línea a colocar en Standby.
+        Seleccione ▲ [OPCIONES DE PROGRAMA]. Seleccione ▲ [STANDBY]. Confirme
+        que la información mostrada es correcta, luego seleccione ▲ [SÍ] para
+        colocar el programa en modo Standby. NOTA: Esta pantalla de ejemplo
+        muestra un Programa de Cálculo de Dosis con un Standby. Se parece a la
+        pantalla de Confirmación de Programa con la sustitución de "Poner
+        entrega en Standby" reemplazando "Confirmar Programa". Seleccionar ▲
+        [Sí] confirma tanto el Programa como el Standby. 17. Pantalla de
+        Opciones/Volúmenes Infundidos: Para seleccionar la Pantalla de Opciones,
+        seleccione ▲ [Opciones/Vol Inf]. Seleccione V [Elegir] para seleccionar
+        la pantalla de Volúmenes Infundidos. Para restaurar la cantidad borrada,
+        seleccione ▲ [Cancelar/Retroceder]. Para restaurar todas las cantidades,
+        seleccione la tecla suave ▲ [Cancelar/Retroceder]. Cuando se complete el
+        borrado de cantidades, seleccione ▲ [Ingresar] para regresar a la
+        Pantalla de Entrega Principal. 18. Presión/Tasa Post-Infusión:
+        Seleccione ▲ [Opciones/Vol Inf] desde la Pantalla de Entrega Principal
+        para regresar a la pantalla de Opciones. Use [SELECT] para resaltar la
+        opción Presión/Tasa Post-Infusión. Seleccione ▲ [Elegir] para continuar.
+        Tasa de Continuación permite una elección cuando se completa el VTBI.
+        Seleccione ▲ [KVO/Tasa]. KVO: La bomba volverá a un KVO fijo de 1 mL/h o
+        la última Tasa programada, la que sea menor. Tasa: La bomba continuará a
+        la Tasa programada. Seleccione ▲ [Ingresar] para mantener los cambios y
+        regresar a la Pantalla de Entrega Principal, o ▲ [Cancelar/Retroceder]
+        para restaurar los valores originales en la pantalla de Opciones. 19.
+        Iluminación/Contraste: Seleccione ▲ [Opciones/Vol Inf] desde la Pantalla
+        de Entrega Principal para regresar a la pantalla de Opciones. Use la
+        tecla [SELECT] para resaltar la Opción Iluminación/Contraste. Seleccione
+        ▲ [Elegir] para continuar. Mientras ve la pantalla para el efecto
+        deseado, seleccione V [Aumentar Configuración] o ▲ [Disminuir
+        Configuración] para cambiar el nivel. Seleccione ▲ [Ingresar] para
+        mantener el/los cambio(s) y regresar a la Pantalla de Entrega Principal,
+        o V [Cancelar/Retroceder] para restaurar las configuraciones anteriores
+        y regresar a la pantalla de Opciones.
+      </p>
     </section>
   );
 };
