@@ -163,24 +163,6 @@ const Select = () => {
     }
   };
 
-  const handleSelectCenter = () => {
-    if (!isOn || loading || shuttingDown) {
-      return;
-    }
-
-    // Botón central (SELECT) - Cambia modo
-    const modes = ['field', 'value', 'drug', 'units'];
-    const currentModeIndex = modes.indexOf(selectionMode);
-    const nextMode = modes[(currentModeIndex + 1) % modes.length];
-    setSelectionMode(nextMode);
-    
-    // NOTA del manual: Limpiar selecciones previas si se cambia a terapia
-    if (nextMode === 'drug') {
-      setSelectedDrug(null);
-      setCurrentDrugIndex(0);
-    }
-  };
-
   const isButtonActive = () => {
     if (!isOn || loading || shuttingDown) return false;
     return true;
@@ -224,17 +206,9 @@ const Select = () => {
           <div className="text-xl">▲</div>
         </button>
         
-        {/* Centro (texto SELECT) */}
-        <button
-          onClick={handleSelectCenter}
-          disabled={!isButtonActive()}
-          className="w-full h-1/3 flex items-center justify-center hover:bg-gray-200 disabled:opacity-30 disabled:cursor-not-allowed"
-          title="Centro: Cambiar modo de selección"
-        >
-          <span className="text-xs font-bold whitespace-nowrap">
-            SELECT
-          </span>
-        </button>
+        <span className="text-xs font-bold whitespace-nowrap">
+          SELECT
+        </span>
         
         {/* Flecha ABAJO */}
         <button
