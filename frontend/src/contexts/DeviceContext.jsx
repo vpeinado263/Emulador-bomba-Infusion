@@ -57,6 +57,14 @@ export const DeviceProvider = ({ children }) => {
     maxLimit: 600, // según manual
   });
 
+  // ============= ESTADO KVO (Keep Vein Open) =============
+  const [kvoMode, setKvoMode] = useState({
+    active: false,
+    rate: 1.0,
+    originalRate: null,
+    startTime: null,
+  });
+
   // ============= SISTEMA DE ALARMAS (Sección 7) =============
   const [alarms, setAlarms] = useState([]);
   const [alarmSilenced, setAlarmSilenced] = useState(false);
@@ -305,6 +313,59 @@ export const DeviceProvider = ({ children }) => {
     [settings.maxRateLimit],
   );
 
+  // ============= FUNCIONES KVO (Según manual SILENCE) =============
+  const handleKVOTransition = useCallback(() => {
+    if (lineA.status === "infusing" && lineA.volumeInfused >= lineA.vtbi) {
+      const kvoRate = Math.min(lineA.rate, 1.0);
+
+      setLineA((prev) => ({
+        ...prev,
+        rate: kvoRate,
+        status: "kvo",
+        kvoActive: true,
+      }));
+
+      setKvoMode({
+        active: true,
+        rate: kvoRate,
+        originalRate: lineA.rate,
+        startTime: new Date(),
+      });
+
+      // Alarma parpadeante según manual
+      setAlarms((prev) => [
+        ...prev,
+        {
+          id: "VTBI_COMPLETE_FLASHING",
+          message: "Línea A VTBI completado - Modo KVO activo",
+          priority: "ADVISORY",
+          timestamp: new Date(),
+          requiresSilence: true,
+          flashing: true,
+        },
+      ]);
+    }
+  }, [lineA]);
+
+  // ============= FUNCIÓN COMPLETA SILENCE =============
+  const handleSilenceAlarm = useCallback(() => {
+    setAlarmSilenced(true);
+
+    // Si hay alarma de VTBI completado, aplicar KVO
+    const vtbiCompleteAlarm = alarms.find(
+      (alarm) =>
+        alarm.id === "VTBI_COMPLETE_FLASHING" ||
+        alarm.id === "INFUSION_COMPLETE",
+    );
+
+    if (vtbiCompleteAlarm && settings.autoKVO) {
+      handleKVOTransition();
+    }
+
+    // Temporizador para reactivar alarmas
+    setTimeout(() => setAlarmSilenced(false), 120000); // 2 minutos
+  }, [alarms, settings.autoKVO, handleKVOTransition]);
+
   // ============= INFUSIÓN PIGGYBACK (Sección 4.5) =============
   const setupPiggyback = useCallback((drug, volume, rate, priority = "B") => {
     if (priority === "B") {
@@ -479,7 +540,49 @@ export const DeviceProvider = ({ children }) => {
       infusionInterval = setInterval(() => {
         setLineA((prev) => {
           if (prev.volumeInfused >= prev.vtbi) {
-            return { ...prev, status: "completed" };
+            // Verificar si debemos aplicar KVO automáticamente
+            if (settings.autoKVO) {
+              const kvoRate = Math.min(prev.rate, 1.0);
+
+              setKvoMode({
+                active: true,
+                rate: kvoRate,
+                originalRate: prev.rate,
+                startTime: new Date(),
+              });
+
+              // Crear alarma parpadeante
+              setAlarms((prevAlarms) => [
+                ...prevAlarms,
+                {
+                  id: "VTBI_COMPLETE_FLASHING",
+                  message: "Línea A VTBI completado",
+                  priority: "ADVISORY",
+                  timestamp: new Date(),
+                  requiresSilence: true,
+                  flashing: true,
+                },
+              ]);
+
+              return {
+                ...prev,
+                status: "kvo",
+                rate: kvoRate,
+              };
+            } else {
+              setAlarms((prevAlarms) => [
+                ...prevAlarms,
+                {
+                  id: "INFUSION_COMPLETE",
+                  message: "Infusión completada",
+                  priority: "ADVISORY",
+                  timestamp: new Date(),
+                  flashing: true,
+                },
+              ]);
+
+              return { ...prev, status: "completed" };
+            }
           }
 
           const newVolume = prev.volumeInfused + prev.rate / 3600; // mL por segundo
@@ -497,8 +600,7 @@ export const DeviceProvider = ({ children }) => {
     }
 
     return () => clearInterval(infusionInterval);
-  }, [lineA.status, lineB.status, isOn]);
-
+  }, [lineA.status, lineB.status, isOn, settings.autoKVO]);
   // ============= SIMULACIÓN DE BATERÍA =============
   useEffect(() => {
     let batteryInterval;
@@ -655,6 +757,7 @@ export const DeviceProvider = ({ children }) => {
         setAlarms,
         alarmSilenced,
         silenceAlarm,
+        silenceAlarm: handleSilenceAlarm, // <-- Usar la nueva función
 
         // Configuraciones
         settings,
@@ -682,6 +785,7 @@ export const DeviceProvider = ({ children }) => {
 
         // Funciones de utilidad
         checkAlarms,
+        handleKVOTransition, // <-- Exportar función KVO
       }}
     >
       {children}
