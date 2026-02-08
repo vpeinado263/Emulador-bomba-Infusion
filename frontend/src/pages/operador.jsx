@@ -60,6 +60,26 @@ const operador = () => {
         Entrega Principal. Borrar TODAS las configuraciones cuando cambie de
         paciente o múltiples parámetros de programación.
       </p>
+      <h1 className="text-4xl font-bold text-gray-800">
+        Teclas de Operación - Botón [SILENCE]
+      </h1>
+      <p className="max-w-xl mx-auto text-gray-600">
+      La tecla [SILENCE] se utiliza para silenciar una alarma audible 
+durante las acciones para corregir su causa.
+
+El usuario debe reconocer el mensaje de Callback
+y detener la alarma de audio presionando [SILENCE].
+
+Al completar la entrega, la pantalla muestra
+un mensaje parpadeante "Línea A VTBI completado" 
+y suena la alarma audible.
+      </p>
+      <p>NOTA: La tasa KVO cambiará a la tasa de 1.0 mL/h o menos
+dependiendo de la tasa de entrega y el modo "Bombeo" cambia a "KVO".
+Si se seleccionó la opción Continuar Tasa, el bombeo
+continúa a la tasa original.
+
+Presione para borrar la alarma.</p>
     </section>
   );
 };
