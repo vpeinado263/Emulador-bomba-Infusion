@@ -10,7 +10,7 @@ const Lcd = () => {
 
   switch (step) {
     case 0:
-     
+
     case 1:
       return (
         <ScreenLayout>

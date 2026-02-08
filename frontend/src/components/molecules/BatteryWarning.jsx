@@ -1,12 +1,11 @@
-
 import { useDevice } from "@/contexts/DeviceContext";
 
 const BatteryWarning = () => {
-  const { 
-    showBatteryWarning, 
-    setShowBatteryWarning, 
+  const {
+    showBatteryWarning,
+    setShowBatteryWarning,
     setIsCharging,
-    setBatteryLevel 
+    setBatteryLevel,
   } = useDevice();
 
   if (!showBatteryWarning) return null;
@@ -29,22 +28,30 @@ const BatteryWarning = () => {
         {/* Icono de advertencia */}
         <div className="flex justify-center mb-4">
           <div className="bg-yellow-500 rounded-full p-3">
-            <svg className="w-12 h-12 text-gray-800" fill="currentColor" viewBox="0 0 20 20">
-              <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+            <svg
+              className="w-12 h-12 text-gray-800"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                fillRule="evenodd"
+                d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                clipRule="evenodd"
+              />
             </svg>
           </div>
         </div>
-        
+
         {/* Título */}
         <h2 className="text-yellow-300 text-2xl font-bold text-center mb-2">
           ⚠️ Batería no instalada
         </h2>
-        
+
         {/* Mensaje */}
         <p className="text-gray-200 text-center mb-6">
           Continuar sin batería? (solo con energía AC)
         </p>
-        
+
         {/* PRECAUCIÓN del manual - Estilo similar al dispositivo médico */}
         <div className="bg-yellow-900 border-l-4 border-yellow-400 p-4 mb-6">
           <div className="flex items-start">
@@ -56,12 +63,14 @@ const BatteryWarning = () => {
                 PRECAUCIÓN:
               </p>
               <p className="text-sm text-yellow-100 mt-1">
-                NO OPERAR EL PLUM A+ EN PACIENTES CON LA BATERÍA REMOVIDA. EL USO DE UNA BATERÍA ADECUADAMENTE MANTENIDA Y CARGADA AYUDA A CONFIRMAR EL FUNCIONAMIENTO ADECUADO.
+                NO OPERAR EL PLUM A+ EN PACIENTES CON LA BATERÍA REMOVIDA. EL
+                USO DE UNA BATERÍA ADECUADAMENTE MANTENIDA Y CARGADA AYUDA A
+                CONFIRMAR EL FUNCIONAMIENTO ADECUADO.
               </p>
             </div>
           </div>
         </div>
-        
+
         {/* Botones de acción */}
         <div className="flex space-x-4">
           <button
@@ -77,7 +86,7 @@ const BatteryWarning = () => {
             CANCELAR
           </button>
         </div>
-        
+
         {/* Nota adicional */}
         <div className="mt-4 text-center">
           <p className="text-gray-400 text-sm">

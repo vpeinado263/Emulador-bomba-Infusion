@@ -33,12 +33,32 @@ const operador = () => {
         Teclas de Operación - Botón [START]
       </h1>
       <p className="max-w-xl mx-auto text-gray-600">
-       La tecla [INICIAR] se utiliza para comenzar la infusión y como confirmación final de la programación.
+        La tecla [INICIAR] se utiliza para comenzar la infusión y como
+        confirmación final de la programación.
       </p>
       <p>
-       Presione para comenzar la infusión.
-       Ejemplo de la Pantalla de Entrega Principal justo después de ser programada e iniciada.
-       NOTA: El Indicador de Flujo de Líquido de la Línea A también parpadeará para indicar bombeo.
+        Presione para comenzar la infusión. Ejemplo de la Pantalla de Entrega
+        Principal justo después de ser programada e iniciada. NOTA: El Indicador
+        de Flujo de Líquido de la Línea A también parpadeará para indicar
+        bombeo.
+      </p>
+      <h1 className="text-4xl font-bold text-gray-800">
+        Teclas de Operación - Botón [STOP]
+      </h1>
+      <p className="max-w-xl mx-auto text-gray-600">
+        La tecla [INICIAR] se utiliza para comenzar la infusión y como
+        confirmación final de la programación.
+      </p>
+      <p>
+        La tecla [STOP] se utiliza para detener la entrega actual en una línea;
+        se usa en conjunto con las teclas suaves para detener la entrega en
+        ambas líneas. Presione en la Pantalla de Entrega Principal. NOTA: Si
+        V[A] (o V[B]) está seleccionado antes de [STOP], la línea se detiene y
+        la pantalla mostrará la pantalla de programación. Seleccione
+        V[Cancel/Back] para regresar a la pantalla principal de entrega.
+        Presione en la Pantalla de Entrega Principal. Presione en la Pantalla de
+        Entrega Principal. Borrar TODAS las configuraciones cuando cambie de
+        paciente o múltiples parámetros de programación.
       </p>
     </section>
   );

@@ -101,30 +101,33 @@ export const DeviceProvider = ({ children }) => {
   const togglePower = useCallback(() => {
     if (!isOn) {
       // ============ ENCENDIDO ============
-      
+
       // PRECAUCIÓN del manual: Debe iniciar con AC
       if (!isCharging && batteryLevel < 10) {
-        setAlarms(prev => [...prev, {
-          id: 'AC_POWER_REQUIRED',
-          message: 'Conecte a corriente AC para encender',
-          priority: 'WARNING',
-          timestamp: new Date()
-        }]);
+        setAlarms((prev) => [
+          ...prev,
+          {
+            id: "AC_POWER_REQUIRED",
+            message: "Conecte a corriente AC para encender",
+            priority: "WARNING",
+            timestamp: new Date(),
+          },
+        ]);
         return; // No permite encender
       }
-  
+
       // NOTA del manual: Batería ausente/defectuosa
       if (batteryLevel <= 5) {
         setShowBatteryWarning(true);
         // Continuamos igual, pero mostramos advertencia
       }
-  
+
       setLoading(true);
       setSystemTestProgress(0);
-      
+
       // Simular auto-pruebas (3 segundos como en manual)
       const testInterval = setInterval(() => {
-        setSystemTestProgress(prev => {
+        setSystemTestProgress((prev) => {
           if (prev >= 100) {
             clearInterval(testInterval);
             setIsOn(true);
@@ -135,143 +138,152 @@ export const DeviceProvider = ({ children }) => {
           return prev + 33; // 33% cada segundo
         });
       }, 1000);
-  
     } else {
       // ============ APAGADO ============
-      
+
       // NOTA del manual: Todas las infusiones deben estar detenidas
-      if (lineA.status === 'infusing' || lineB.status === 'infusing') {
-        setAlarms(prev => [...prev, {
-          id: 'INFUSION_ACTIVE',
-          message: 'Detenga todas las infusiones antes de apagar',
-          priority: 'WARNING',
-          timestamp: new Date()
-        }]);
+      if (lineA.status === "infusing" || lineB.status === "infusing") {
+        setAlarms((prev) => [
+          ...prev,
+          {
+            id: "INFUSION_ACTIVE",
+            message: "Detenga todas las infusiones antes de apagar",
+            priority: "WARNING",
+            timestamp: new Date(),
+          },
+        ]);
         return; // No permite apagar
       }
-  
+
       // NOTA del manual: "doble pitido" de confirmación
       setShuttingDown(true);
-      
+
       // Esperar 5 segundos para el doble pitido
       setTimeout(() => {
         setIsOn(false);
         setShuttingDown(false);
         setShowBatteryWarning(false);
-        
-        // NOTA: Si se pierde AC durante estos 5 segundos, 
+
+        // NOTA: Si se pierde AC durante estos 5 segundos,
         // la bomba se enciende automáticamente
       }, 5000);
     }
   }, [isOn, isCharging, batteryLevel, lineA.status, lineB.status]);
-  
-  // ============= FUNCIONES DE INFUSIÓN (Sección 4.3) =============
-  const startInfusion = useCallback((line = "A") => {
-    if (line === "A") {
-      // Verificaciones según el manual
-      if (!isOn) {
-        setAlarms((prev) => [
-          ...prev,
-          {
-            id: "DEVICE_OFF",
-            message: "Dispositivo apagado",
-            priority: "WARNING",
-            timestamp: new Date(),
-          },
-        ]);
-        return;
-      }
-  
-      if (!inserted || !closed) {
-        setAlarms((prev) => [
-          ...prev,
-          {
-            id: "LINE_NOT_READY",
-            message: "Inserte y cierre el cassette primero",
-            priority: "WARNING",
-            timestamp: new Date(),
-          },
-        ]);
-        return;
-      }
-  
-      if (lineA.rate <= 0 || lineA.vtbi <= 0) {
-        setAlarms((prev) => [
-          ...prev,
-          {
-            id: "INVALID_PARAMS",
-            message: "Programe tasa y volumen primero",
-            priority: "WARNING",
-            timestamp: new Date(),
-          },
-        ]);
-        return;
-      }
-  
-      // NOTA del manual: START también es confirmación final de programación
-      // Aquí podríamos guardar la programación como confirmada
-      
-      // Cambiar estado según situación actual
-      const newStatus = lineA.status === 'paused' ? 'infusing' : 'infusing';
-      
-      setLineA((prev) => ({ 
-        ...prev, 
-        status: newStatus,
-        startTime: new Date(), // Agregar tiempo de inicio
-        confirmed: true // Marcar programación como confirmada
-      }));
-      
-      setStep(3); // Infusión en progreso
-      
-      // NOTA: El indicador de flujo deberá parpadear
-      // Esto lo manejaremos con un estado adicional
-      
-    } else if (line === "B") {
-      // Similar lógica para línea B
-      setLineB((prev) => ({ 
-        ...prev, 
-        status: "infusing",
-        startTime: new Date()
-      }));
-    }
-  }, [isOn, inserted, closed, lineA.rate, lineA.vtbi, lineA.status]);
 
-  const stopInfusion = useCallback((line = "A", showProgrammingScreen = false) => {
-    if (line === "A") {
-      // Verificar que realmente esté infundiendo o pausada
-      if (lineA.status === 'infusing' || lineA.status === 'paused') {
-        setLineA((prev) => ({ 
-          ...prev, 
-          status: "paused",
-          pausedAt: new Date()  // Guardar cuando se pausó
+  // ============= FUNCIONES DE INFUSIÓN (Sección 4.3) =============
+  const startInfusion = useCallback(
+    (line = "A") => {
+      if (line === "A") {
+        // Verificaciones según el manual
+        if (!isOn) {
+          setAlarms((prev) => [
+            ...prev,
+            {
+              id: "DEVICE_OFF",
+              message: "Dispositivo apagado",
+              priority: "WARNING",
+              timestamp: new Date(),
+            },
+          ]);
+          return;
+        }
+
+        if (!inserted || !closed) {
+          setAlarms((prev) => [
+            ...prev,
+            {
+              id: "LINE_NOT_READY",
+              message: "Inserte y cierre el cassette primero",
+              priority: "WARNING",
+              timestamp: new Date(),
+            },
+          ]);
+          return;
+        }
+
+        if (lineA.rate <= 0 || lineA.vtbi <= 0) {
+          setAlarms((prev) => [
+            ...prev,
+            {
+              id: "INVALID_PARAMS",
+              message: "Programe tasa y volumen primero",
+              priority: "WARNING",
+              timestamp: new Date(),
+            },
+          ]);
+          return;
+        }
+
+        // NOTA del manual: START también es confirmación final de programación
+        // Aquí podríamos guardar la programación como confirmada
+
+        // Cambiar estado según situación actual
+        const newStatus = lineA.status === "paused" ? "infusing" : "infusing";
+
+        setLineA((prev) => ({
+          ...prev,
+          status: newStatus,
+          startTime: new Date(), // Agregar tiempo de inicio
+          confirmed: true, // Marcar programación como confirmada
         }));
-        
-        // NOTA del manual: Si V[A] está seleccionado antes de STOP,
-        // muestra pantalla de programación
-        if (showProgrammingScreen) {
-          setCurrentScreen('programming');
+
+        setStep(3); // Infusión en progreso
+
+        // NOTA: El indicador de flujo deberá parpadear
+        // Esto lo manejaremos con un estado adicional
+      } else if (line === "B") {
+        // Similar lógica para línea B
+        setLineB((prev) => ({
+          ...prev,
+          status: "infusing",
+          startTime: new Date(),
+        }));
+      }
+    },
+    [isOn, inserted, closed, lineA.rate, lineA.vtbi, lineA.status],
+  );
+
+  const stopInfusion = useCallback(
+    (line = "A", showProgrammingScreen = false) => {
+      if (line === "A") {
+        // Verificar que realmente esté infundiendo o pausada
+        if (lineA.status === "infusing" || lineA.status === "paused") {
+          setLineA((prev) => ({
+            ...prev,
+            status: "paused",
+            pausedAt: new Date(), // Guardar cuando se pausó
+          }));
+
+          // NOTA del manual: Si V[A] está seleccionado antes de STOP,
+          // muestra pantalla de programación
+          if (showProgrammingScreen) {
+            setCurrentScreen("programming");
+          }
+        }
+      } else if (line === "B") {
+        if (lineB.status === "infusing" || lineB.status === "paused") {
+          setLineB((prev) => ({
+            ...prev,
+            status: "paused",
+            pausedAt: new Date(),
+          }));
+
+          if (showProgrammingScreen) {
+            setCurrentScreen("programming");
+          }
         }
       }
-    } else if (line === "B") {
-      if (lineB.status === 'infusing' || lineB.status === 'paused') {
-        setLineB((prev) => ({ 
-          ...prev, 
-          status: "paused",
-          pausedAt: new Date()
-        }));
-        
-        if (showProgrammingScreen) {
-          setCurrentScreen('programming');
-        }
+
+      // Verificar si ambas están pausadas para cambiar estado general
+      if (
+        (line === "A" && lineB.status !== "infusing") ||
+        (line === "B" && lineA.status !== "infusing")
+      ) {
+        setStep(5); // Estado de pausa
       }
-    }
-    
-    // Verificar si ambas están pausadas para cambiar estado general
-    if ((line === "A" && lineB.status !== 'infusing') || 
-        (line === "B" && lineA.status !== 'infusing')) {
-      setStep(5); // Estado de pausa
-    }
-  }, [lineA.status, lineB.status]);
+    },
+    [lineA.status, lineB.status],
+  );
 
   // ============= FUNCIONES DE TITULACIÓN (Sección 4.4) =============
   const titrate = useCallback(
@@ -614,10 +626,10 @@ export const DeviceProvider = ({ children }) => {
         setInserted,
         closed,
         setClosed,
-        shuttingDown,        // <-- AGREGADO
-        showBatteryWarning,  // <-- AGREGADO
-        systemTestProgress,  // <-- AGREGADO
-        acPowerLost,         // <-- AGREGADO
+        shuttingDown, // <-- AGREGADO
+        showBatteryWarning, // <-- AGREGADO
+        systemTestProgress, // <-- AGREGADO
+        acPowerLost, // <-- AGREGADO
         setShowBatteryWarning, // <-- AGREGARDO (para cerrar el modal)
 
         // Estados de infusión
@@ -636,7 +648,7 @@ export const DeviceProvider = ({ children }) => {
         airInLine,
         setAirInLine,
         occlusion,
-        setBatteryLevel,  // <-- AGREGAR (para tests)
+        setBatteryLevel, // <-- AGREGAR (para tests)
 
         // Alarmas
         alarms,
