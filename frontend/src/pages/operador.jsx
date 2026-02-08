@@ -130,6 +130,16 @@ const operador = () => {
         tecla [SELECT] para resaltar Intensidad de Luz de Fondo o Contraste de
         Pantalla.
       </p>
+      <h1 className="text-4xl font-bold text-gray-800">
+        Teclas de Operación - Botón [[The numeric keys]]
+      </h1>
+      <p className="max-w-xl mx-auto text-gray-600">
+        Las teclas numéricas se utilizan para ingresar valores en cualquier
+        campo resaltado que requiera datos numéricos. La tecla [CLEAR] hará que
+        un campo numérico resaltado se borre en preparación para la entrada de
+        datos. La tecla [PUNTO DECIMAL] se utiliza para ingresar manualmente
+        números que no sean enteros (es decir, 1.2 mL).
+      </p>
     </section>
   );
 };
