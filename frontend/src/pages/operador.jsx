@@ -76,6 +76,60 @@ const operador = () => {
         la opción Continuar Tasa, el bombeo continúa a la tasa original.
         Presione para borrar la alarma.
       </p>
+      <h1 className="text-4xl font-bold text-gray-800">
+        Teclas de Operación - Botón [[SELECT]]
+      </h1>
+      <p className="max-w-xl mx-auto text-gray-600">
+        La tecla [SELECT] (o [▷]) se utiliza para mover el cursor de resaltado
+        entre los campos de programación. Úsela para resaltar el nombre del
+        fármaco deseado. Cuando la lista no contenga el nombre genérico del
+        fármaco deseado o el nombre del grupo, seleccione V[Page Down] (o V[Page
+        Up]) hasta que aparezca, luego use [SELECT] para resaltar la opción.
+        Seleccione V[Choose] para continuar. O, use [SELECT] para cambiar las
+        unidades a usar en la entrega. NOTA: Los nombres de fármacos previamente
+        seleccionados y las entradas de inicio diferido se borrarán si se
+        ingresan antes de la selección de terapia. La pantalla de Selección de
+        Concentración del Contenedor aparece siempre que las Unidades de Dosis
+        seleccionadas estén basadas en gramos (por ejemplo, gramos, mg, mcg o
+        ng); de lo contrario, se omite esta pantalla. NOTA: El cursor se
+        establece por defecto en las unidades de concentración recomendadas en
+        el inserto del paquete asociadas con el fármaco seleccionado. Seleccione
+        V[Choose] para continuar. O, use [SELECT] para cambiar las unidades de
+        Concentración del Contenedor a usar en la entrega. ADVERTENCIA PARA
+        USUARIOS DE PLUM A+3: TENER EN CUENTA QUE CAMBIAR EL PESO EN UN
+        DISPOSITIVO NO CAMBIA EL PESO EN LOS OTROS DOS DISPOSITIVOS. EL PESO DEL
+        PACIENTE DEBE CAMBIARSE EN CADA DISPOSITIVO CUANDO SE ADMINISTRE TERAPIA
+        BASADA EN PESO DEPENDIENTE DE LOS REQUISITOS DE MEDICAMENTO. La
+        siguiente página de la pantalla de Cálculo de Dosis Programada aparece
+        para permitir la entrada de parámetros del programa de entrega. Úsela
+        para resaltar el nombre del fármaco deseado. Cuando la lista no contenga
+        el nombre genérico del fármaco deseado o el nombre del grupo, seleccione
+        V[Page Down] (o V[Page Up]) hasta que aparezca, luego use [SELECT] para
+        resaltar la opción. Seleccione V[Choose] para continuar. O, use [SELECT]
+        para cambiar las unidades a usar en la entrega. La pantalla de Selección
+        de Concentración del Contenedor aparece siempre que las Unidades de
+        Dosis seleccionadas estén basadas en gramos (por ejemplo, gramos, mg,
+        mcg o ng); de lo contrario, se omite esta pantalla. NOTA: El cursor se
+        establece por defecto en las unidades de concentración recomendadas en
+        el inserto del paquete asociadas con el fármaco seleccionado. Seleccione
+        V[Choose] para continuar. O, use [SELECT] para cambiar las unidades de
+        Concentración del Contenedor a usar en la entrega. Úsela para resaltar
+        el nombre del fármaco deseado. Cuando la lista no contenga el nombre
+        genérico del fármaco deseado o el nombre del grupo, seleccione V[Page
+        Down] (o V[Page Up]) hasta que aparezca, luego use [SELECT] para
+        resaltar la opción. Use la tecla [SELECT] para resaltar las unidades a
+        usar en la entrega. Úsela para resaltar el nombre del fármaco deseado.
+        Cuando la lista no contenga el nombre genérico del fármaco deseado o el
+        nombre del grupo, seleccione V[Page Down] (o V[Page Up]) hasta que
+        aparezca, luego use [SELECT] para resaltar la opción. Úsela para
+        resaltar una opción. Úsela para desplazarse a la Línea A o B. Para
+        restablecer el Volumen Infundido de la Línea A (o B), use [SELECT] para
+        resaltar y presione [CLEAR]. Para restablecer todos los volúmenes, use
+        [SELECT] para resaltar Volumen Total, luego presione [CLEAR]. Úsela para
+        resaltar el campo Continuar Tasa o Límite de Presión Distal. Presione la
+        tecla [SELECT] para resaltar Intensidad de Luz de Fondo o Contraste de
+        Pantalla.
+      </p>
     </section>
   );
 };
