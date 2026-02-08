@@ -5,8 +5,9 @@ import { useState } from "react";
 
 const NumericKeys = () => {
   const { isOn, loading, shuttingDown } = useDevice();
-  const { selectedField, inputBuffer, setInputBuffer, applyInput } = useSelection();
-  
+  const { selectedField, inputBuffer, setInputBuffer, applyInput } =
+    useSelection();
+
   const [decimalEntered, setDecimalEntered] = useState(false);
 
   const isButtonActive = () => isOn && !loading && !shuttingDown;
@@ -14,7 +15,7 @@ const NumericKeys = () => {
   const handleKeyPress = (key) => {
     if (!isButtonActive()) return;
 
-    switch(key) {
+    switch (key) {
       case "CLEAR":
         handleClear();
         break;
@@ -30,26 +31,26 @@ const NumericKeys = () => {
   const handleNumber = (number) => {
     // Obtener configuración del campo actual
     const fieldConfig = getCurrentFieldConfig();
-    
+
     if (!fieldConfig) return;
-    
+
     let newBuffer = inputBuffer + number;
-    
+
     // Validar límites
     if (fieldConfig.maxDigits && newBuffer.length > fieldConfig.maxDigits) {
       return;
     }
-    
+
     // Validar decimales
     if (decimalEntered) {
-      const decimalPart = newBuffer.split('.')[1] || '';
+      const decimalPart = newBuffer.split(".")[1] || "";
       if (decimalPart.length > fieldConfig.decimalPlaces) {
         return;
       }
     }
-    
+
     setInputBuffer(newBuffer);
-    
+
     // Auto-aplicar si es entrada simple
     if (newBuffer.length === 1 && !decimalEntered) {
       setTimeout(() => applyInput(newBuffer), 100);
@@ -58,7 +59,7 @@ const NumericKeys = () => {
 
   const handleDecimal = () => {
     if (!decimalEntered && inputBuffer.length > 0) {
-      setInputBuffer(prev => prev + ".");
+      setInputBuffer((prev) => prev + ".");
       setDecimalEntered(true);
     }
   };
@@ -76,11 +77,11 @@ const NumericKeys = () => {
   const getCurrentFieldConfig = () => {
     // Configuración según tipo de campo
     const configs = {
-      'rate': { maxDigits: 3, decimalPlaces: 1, min: 0.1, max: 999.9 },
-      'vtbi': { maxDigits: 4, decimalPlaces: 0, min: 1, max: 9999 },
-      'volumeInfused': { maxDigits: 4, decimalPlaces: 1, min: 0, max: 9999 }
+      rate: { maxDigits: 3, decimalPlaces: 1, min: 0.1, max: 999.9 },
+      vtbi: { maxDigits: 4, decimalPlaces: 0, min: 1, max: 9999 },
+      volumeInfused: { maxDigits: 4, decimalPlaces: 1, min: 0, max: 9999 },
     };
-    
+
     return configs[selectedField.type] || configs.rate;
   };
 
@@ -95,8 +96,8 @@ const NumericKeys = () => {
     { label: "8", size: "normal" },
     { label: "9", size: "normal" },
     { label: "CLEAR", size: "normal", special: true },
-    { label: "0", size: "normal" }, 
-    { label: ".", size: "normal", special: true }
+    { label: "0", size: "normal" },
+    { label: ".", size: "normal", special: true },
   ];
 
   return (
@@ -104,8 +105,8 @@ const NumericKeys = () => {
       {/* Teclado */}
       <div className="grid grid-cols-3 gap-3">
         {keys.map((key) => (
-          <div 
-            key={key.label} 
+          <div
+            key={key.label}
             className={key.label === "0" ? "col-span-1" : ""}
           >
             <ButtonNumeric

@@ -3,10 +3,6 @@ import ActionButtonUno from "@/components/molecules/ActionButtonUno";
 import NumericKeys from "@/components/molecules/NumericKeys";
 
 const ControlPanel = () => {
-  const handleKeyPress = (key) => {
-    console.log("Tecla:", key);
-  };
-
   return (
     <>
       <div className="flex justify-between gap-5">
@@ -14,7 +10,7 @@ const ControlPanel = () => {
           <ActionButtonUno />
         </div>
         <div>
-          <NumericKeys onKeyPress={handleKeyPress} />
+          <NumericKeys />
         </div>
         <div>
           <ActionButtonDos />

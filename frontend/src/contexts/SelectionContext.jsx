@@ -8,9 +8,9 @@ export const SelectionProvider = ({ children }) => {
   const [selectedField, setSelectedField] = useState({
     type: "rate", // rate, vtbi, volumeInfused
     line: "A", // A, B
-    label: "Tasa Línea A"
+    label: "Tasa Línea A",
   });
-  
+
   const [inputBuffer, setInputBuffer] = useState("");
 
   // Campos navegables
@@ -20,12 +20,12 @@ export const SelectionProvider = ({ children }) => {
     { type: "volumeInfused", line: "A", label: "Vol. Infundido A" },
     { type: "rate", line: "B", label: "Tasa Línea B" },
     { type: "vtbi", line: "B", label: "VTBI Línea B" },
-    { type: "volumeInfused", line: "B", label: "Vol. Infundido B" }
+    { type: "volumeInfused", line: "B", label: "Vol. Infundido B" },
   ];
 
   const selectNextField = () => {
     const currentIndex = fields.findIndex(
-      f => f.type === selectedField.type && f.line === selectedField.line
+      (f) => f.type === selectedField.type && f.line === selectedField.line,
     );
     const nextIndex = (currentIndex + 1) % fields.length;
     setSelectedField(fields[nextIndex]);
@@ -34,7 +34,7 @@ export const SelectionProvider = ({ children }) => {
 
   const selectPrevField = () => {
     const currentIndex = fields.findIndex(
-      f => f.type === selectedField.type && f.line === selectedField.line
+      (f) => f.type === selectedField.type && f.line === selectedField.line,
     );
     const prevIndex = currentIndex === 0 ? fields.length - 1 : currentIndex - 1;
     setSelectedField(fields[prevIndex]);
@@ -43,35 +43,41 @@ export const SelectionProvider = ({ children }) => {
 
   const applyInput = (value, deviceContext) => {
     if (!value || value === "0") return;
-    
+
     const numValue = parseFloat(value);
-    
+
     if (selectedField.line === "A") {
-      switch(selectedField.type) {
+      switch (selectedField.type) {
         case "rate":
-          deviceContext.setLineA(prev => ({ ...prev, rate: numValue }));
+          deviceContext.setLineA((prev) => ({ ...prev, rate: numValue }));
           break;
         case "vtbi":
-          deviceContext.setLineA(prev => ({ ...prev, vtbi: numValue }));
+          deviceContext.setLineA((prev) => ({ ...prev, vtbi: numValue }));
           break;
         case "volumeInfused":
-          deviceContext.setLineA(prev => ({ ...prev, volumeInfused: numValue }));
+          deviceContext.setLineA((prev) => ({
+            ...prev,
+            volumeInfused: numValue,
+          }));
           break;
       }
     } else {
-      switch(selectedField.type) {
+      switch (selectedField.type) {
         case "rate":
-          deviceContext.setLineB(prev => ({ ...prev, rate: numValue }));
+          deviceContext.setLineB((prev) => ({ ...prev, rate: numValue }));
           break;
         case "vtbi":
-          deviceContext.setLineB(prev => ({ ...prev, vtbi: numValue }));
+          deviceContext.setLineB((prev) => ({ ...prev, vtbi: numValue }));
           break;
         case "volumeInfused":
-          deviceContext.setLineB(prev => ({ ...prev, volumeInfused: numValue }));
+          deviceContext.setLineB((prev) => ({
+            ...prev,
+            volumeInfused: numValue,
+          }));
           break;
       }
     }
-    
+
     setInputBuffer("");
   };
 
@@ -85,7 +91,7 @@ export const SelectionProvider = ({ children }) => {
         fields,
         selectNextField,
         selectPrevField,
-        applyInput
+        applyInput,
       }}
     >
       {children}
