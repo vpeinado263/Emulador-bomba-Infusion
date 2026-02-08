@@ -236,13 +236,42 @@ export const DeviceProvider = ({ children }) => {
     }
   }, [isOn, inserted, closed, lineA.rate, lineA.vtbi, lineA.status]);
 
-  const stopInfusion = useCallback((line = "A") => {
+  const stopInfusion = useCallback((line = "A", showProgrammingScreen = false) => {
     if (line === "A") {
-      setLineA((prev) => ({ ...prev, status: "paused" }));
-    } else {
-      setLineB((prev) => ({ ...prev, status: "paused" }));
+      // Verificar que realmente esté infundiendo o pausada
+      if (lineA.status === 'infusing' || lineA.status === 'paused') {
+        setLineA((prev) => ({ 
+          ...prev, 
+          status: "paused",
+          pausedAt: new Date()  // Guardar cuando se pausó
+        }));
+        
+        // NOTA del manual: Si V[A] está seleccionado antes de STOP,
+        // muestra pantalla de programación
+        if (showProgrammingScreen) {
+          setCurrentScreen('programming');
+        }
+      }
+    } else if (line === "B") {
+      if (lineB.status === 'infusing' || lineB.status === 'paused') {
+        setLineB((prev) => ({ 
+          ...prev, 
+          status: "paused",
+          pausedAt: new Date()
+        }));
+        
+        if (showProgrammingScreen) {
+          setCurrentScreen('programming');
+        }
+      }
     }
-  }, []);
+    
+    // Verificar si ambas están pausadas para cambiar estado general
+    if ((line === "A" && lineB.status !== 'infusing') || 
+        (line === "B" && lineA.status !== 'infusing')) {
+      setStep(5); // Estado de pausa
+    }
+  }, [lineA.status, lineB.status]);
 
   // ============= FUNCIONES DE TITULACIÓN (Sección 4.4) =============
   const titrate = useCallback(
