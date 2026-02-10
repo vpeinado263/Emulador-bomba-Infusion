@@ -1,7 +1,7 @@
 import { createContext, useContext, useReducer, useCallback } from 'react';
-import { softkeysReducer } from '@/reducer/softkeys.Reducer';   
-import { softkeysInitialState } from '@/initialState/softkeys.InitialState'; 
-import * as actions from '@/actions/softkeys.Actions';
+import { softkeysReducer } from '@/reducer/softkeys.reducer';   
+import { softkeysInitialState } from '@/initialStates/softkeys.initialState'; 
+import * as actions from '@/actions/softkeys.actions';
 
 const SoftkeysContext = createContext();
 

@@ -1,4 +1,4 @@
-import { SOFTKEYS_TYPES } from '@/actions/softkeys.Actions';
+import { SOFTKEYS_TYPES } from '@/actions/softkeys.actions';
 
 export const softkeysReducer = (state, action) => {
   console.log('Softkeys Reducer:', action.type, action.payload);
