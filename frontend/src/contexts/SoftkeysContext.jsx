@@ -1,14 +1,19 @@
 import { createContext, useContext, useReducer, useCallback } from 'react';
-import { softkeysReducer } from '@/reducer/softkeys.reducer';
-import { softkeysInitialState } from '@/initialState/softkeys.initialState';
-import * as actions from '@/actions/softkeys.actions';
+import { softkeysReducer } from '@/reducer/softkeys.Reducer';   
+import { softkeysInitialState } from '@/initialState/softkeys.InitialState'; 
+import * as actions from '@/actions/softkeys.Actions';
 
 const SoftkeysContext = createContext();
 
 export const useSoftkeys = () => {
   const context = useContext(SoftkeysContext);
   if (!context) {
-    throw new Error('useSoftkeys debe usarse dentro de SoftkeysProvider');
+    console.warn('useSoftkeys debe usarse dentro de SoftkeysProvider');
+    return {
+      state: softkeysInitialState,
+      actions: {},
+      dispatch: () => {}
+    };
   }
   return context;
 };
@@ -16,7 +21,7 @@ export const useSoftkeys = () => {
 export const SoftkeysProvider = ({ children }) => {
   const [state, dispatch] = useReducer(softkeysReducer, softkeysInitialState);
 
-  // Wrappers para las acciones
+  // Action wrappers
   const softkeyActions = {
     selectLineA: useCallback(() => dispatch(actions.selectLineA()), []),
     selectLineB: useCallback(() => dispatch(actions.selectLineB()), []),
