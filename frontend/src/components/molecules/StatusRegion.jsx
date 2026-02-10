@@ -28,7 +28,7 @@ const StatusRegion = ({ variant }) => {
       // Sin variant = pantalla apagada (vacia)
       return (
         <StatusRow>
-          <StatusLabel className="bg-green-800 border-green-900"></StatusLabel>
+          <StatusLabel className="bg-green-300 border-green-300"></StatusLabel>
         </StatusRow>
       );
   }

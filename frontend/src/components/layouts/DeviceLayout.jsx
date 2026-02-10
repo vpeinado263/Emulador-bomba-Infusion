@@ -2,10 +2,13 @@ import ControlSet from "@/components/molecules/ControlSet";
 import ControlPanel from "@/components/organisms/ControlPanel";
 import FluidIndicators from "@/components/organisms/FluidIndicators";
 import Lcd from "@/components/organisms/Lcd";
+import { useDevice } from "@/contexts/DeviceContext";
 
 const DeviceLayout = () => {
+  const { isOn } = useDevice();
+
   return (
-    <div className="flex gap-10 items-start">
+    <div className="flex gap-4 items-start">
       {/* Lateral izquierdo */}
       <div className="flex flex-col justify-start">
         <ControlSet />
