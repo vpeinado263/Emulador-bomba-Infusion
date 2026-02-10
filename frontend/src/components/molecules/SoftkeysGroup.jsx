@@ -54,10 +54,10 @@ const SoftkeysGroup = () => {
                 disabled={!softkey.action}
                 active={isSoftkeyActive(softkey)}
               />
-              {/* Indicador de función activa */}
+              {/* Indicador de función activa
               {isSoftkeyActive(softkey) && (
                 <div className="mt-1 w-2 h-2 bg-green-500 rounded-full"></div>
-              )}
+              )} */}
             </>
           ) : (
             <div className="h-16"></div> // Espacio para mantener alineación

@@ -1,7 +1,7 @@
 import MessageRegion from "@/components/molecules/MessageRegion";
 import StatusRegion from "@/components/molecules/StatusRegion";
 import WorkingRegion from "@/components/molecules/WorkingRegion";
-import SoftkeysSelector from "@/components/organisms/SoftkeysSelector";
+
 
 const StartupScreen = () => {
   return (
@@ -14,7 +14,7 @@ const StartupScreen = () => {
         <MessageRegion />
       </div>
       <div>
-        <SoftkeysSelector />
+        
       </div>
     </div>
   );

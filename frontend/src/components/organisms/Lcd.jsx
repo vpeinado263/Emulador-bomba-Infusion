@@ -3,7 +3,7 @@ import ScreenLayout from "@/components/layouts/ScreenLayout";
 import MessageRegion from "@/components/molecules/MessageRegion";
 import StatusRegion from "@/components/molecules/StatusRegion";
 import WorkingRegion from "@/components/molecules/WorkingRegion";
-import SoftkeysSelector from "@/components/organisms/SoftkeysSelector";
+import SoftkeysGroup from "@/components/molecules/SoftkeysGroup";
 
 const Lcd = () => {
   const { step, isOn, loading } = useDevice();
@@ -17,7 +17,7 @@ const Lcd = () => {
           <StatusRegion variant="setup" />
           <WorkingRegion />
           <MessageRegion />
-          <SoftkeysSelector />
+          <SoftkeysGroup />
         </ScreenLayout>
       );
     case 2:
@@ -26,7 +26,7 @@ const Lcd = () => {
           <StatusRegion variant="setup" />
           <WorkingRegion />
           <MessageRegion />
-          <SoftkeysSelector />
+          <SoftkeysGroup />
         </ScreenLayout>
       );
     case 5:
