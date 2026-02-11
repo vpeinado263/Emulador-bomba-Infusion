@@ -1,289 +1,868 @@
-const operador = () => {
-  return (
-    <section className="text-center space-y-6">
-      <h1 className="text-4xl font-bold text-gray-800">
-        Teclas de Operación - Botón [ENCENDIDO/APAGADO]
-      </h1>
+import { useState } from "react";
+import { useDevice } from "@/contexts/DeviceContext";
+import OnOff from "@/components/atoms/Botones Individuales/OnOff";
+import Start from "@/components/atoms/Botones Individuales/Start";
+import Stop from "@/components/atoms/Botones Individuales/Stop";
+import Silence from "@/components/atoms/Botones Individuales/Silence";
+import Select from "@/components/atoms/Botones Individuales/Select";
+import NumericKeys from "@/components/molecules/NumericKeys";
+import SoftkeysGroup from "@/components/molecules/SoftkeysGroup";
+import FluidIndicators from "@/components/organisms/FluidIndicators";
+import ChargeIndicator from "@/components/atoms/Indicadores/ChargeIndicator";
+import BatteryCapacitySymbol from "@/components/atoms/Indicadores/BatteryCapacitySymbol";
 
-      <p className="max-w-xl mx-auto text-gray-600">
-        La tecla [ON/OFF] se utiliza para controlar la alimentación eléctrica
-        del Plum A+. NOTA: Todas las infusiones deben estar detenidas para poder
-        apagar el dispositivo. NOTA: Para confirmar el apagado correcto de la
-        bomba, no desconecte el cable de alimentación hasta escuchar el "doble
-        pitido" (aproximadamente 5 segundos). Si no se escucha el "doble
-        pitido", la bomba se encenderá automáticamente al detectar que se perdió
-        la alimentación AC y cambiará a modo de batería de respaldo.
-      </p>
-      <h1>Encendido</h1>
-      <p>
-        Presione para encender el Plum A+ y verá la pantalla de Auto-pruebas del
-        Sistema. PRECAUCIÓN: LA BOMBA DEBE INICIARSE INICIALMENTE CON ENERGÍA DE
-        CORRIENTE ALTERNA (AC), DE LO CONTRARIO EL PUERTO DE DATOS PODRÍA NO
-        FUNCIONAR CORRECTAMENTE. Después de que las auto-pruebas se completen
-        exitosamente, la pantalla procederá a la siguiente pantalla. La
-        programación de la bomba puede comenzar durante la fase de verificación
-        del cassette de las pruebas de inicio. NOTA: Si la batería está ausente
-        o defectuosa, aparecerá un mensaje "Batería no instalada" con un aviso
-        "Continuar sin batería" (solo con energía AC). PRECAUCIÓN: NO OPERAR EL
-        PLUM A+ EN PACIENTES CON LA BATERÍA REMOVIDA. EL USO DE UNA BATERÍA
-        ADECUADAMENTE MANTENIDA Y CARGADA AYUDA A CONFIRMAR EL FUNCIONAMIENTO
-        ADECUADO.
-      </p>
-      <h1 className="text-4xl font-bold text-gray-800">
-        Teclas de Operación - Botón [START]
-      </h1>
-      <p className="max-w-xl mx-auto text-gray-600">
-        La tecla [INICIAR] se utiliza para comenzar la infusión y como
-        confirmación final de la programación.
-      </p>
-      <p>
-        Presione para comenzar la infusión. Ejemplo de la Pantalla de Entrega
-        Principal justo después de ser programada e iniciada. NOTA: El Indicador
-        de Flujo de Líquido de la Línea A también parpadeará para indicar
-        bombeo.
-      </p>
-      <h1 className="text-4xl font-bold text-gray-800">
-        Teclas de Operación - Botón [STOP]
-      </h1>
-      <p className="max-w-xl mx-auto text-gray-600">
-        La tecla [INICIAR] se utiliza para comenzar la infusión y como
-        confirmación final de la programación.
-      </p>
-      <p>
-        La tecla [STOP] se utiliza para detener la entrega actual en una línea;
-        se usa en conjunto con las teclas suaves para detener la entrega en
-        ambas líneas. Presione en la Pantalla de Entrega Principal. NOTA: Si
-        V[A] (o V[B]) está seleccionado antes de [STOP], la línea se detiene y
-        la pantalla mostrará la pantalla de programación. Seleccione
-        V[Cancel/Back] para regresar a la pantalla principal de entrega.
-        Presione en la Pantalla de Entrega Principal. Presione en la Pantalla de
-        Entrega Principal. Borrar TODAS las configuraciones cuando cambie de
-        paciente o múltiples parámetros de programación.
-      </p>
-      <h1 className="text-4xl font-bold text-gray-800">
-        Teclas de Operación - Botón [SILENCE]
-      </h1>
-      <p className="max-w-xl mx-auto text-gray-600">
-        La tecla [SILENCE] se utiliza para silenciar una alarma audible durante
-        las acciones para corregir su causa. El usuario debe reconocer el
-        mensaje de Callback y detener la alarma de audio presionando [SILENCE].
-        Al completar la entrega, la pantalla muestra un mensaje parpadeante
-        "Línea A VTBI completado" y suena la alarma audible.
-      </p>
-      <p>
-        NOTA: La tasa KVO cambiará a la tasa de 1.0 mL/h o menos dependiendo de
-        la tasa de entrega y el modo "Bombeo" cambia a "KVO". Si se seleccionó
-        la opción Continuar Tasa, el bombeo continúa a la tasa original.
-        Presione para borrar la alarma.
-      </p>
-      <h1 className="text-4xl font-bold text-gray-800">
-        Teclas de Operación - Botón [[SELECT]]
-      </h1>
-      <p className="max-w-xl mx-auto text-gray-600">
-        La tecla [SELECT] (o [▷]) se utiliza para mover el cursor de resaltado
-        entre los campos de programación. Úsela para resaltar el nombre del
-        fármaco deseado. Cuando la lista no contenga el nombre genérico del
-        fármaco deseado o el nombre del grupo, seleccione V[Page Down] (o V[Page
-        Up]) hasta que aparezca, luego use [SELECT] para resaltar la opción.
-        Seleccione V[Choose] para continuar. O, use [SELECT] para cambiar las
-        unidades a usar en la entrega. NOTA: Los nombres de fármacos previamente
-        seleccionados y las entradas de inicio diferido se borrarán si se
-        ingresan antes de la selección de terapia. La pantalla de Selección de
-        Concentración del Contenedor aparece siempre que las Unidades de Dosis
-        seleccionadas estén basadas en gramos (por ejemplo, gramos, mg, mcg o
-        ng); de lo contrario, se omite esta pantalla. NOTA: El cursor se
-        establece por defecto en las unidades de concentración recomendadas en
-        el inserto del paquete asociadas con el fármaco seleccionado. Seleccione
-        V[Choose] para continuar. O, use [SELECT] para cambiar las unidades de
-        Concentración del Contenedor a usar en la entrega. ADVERTENCIA PARA
-        USUARIOS DE PLUM A+3: TENER EN CUENTA QUE CAMBIAR EL PESO EN UN
-        DISPOSITIVO NO CAMBIA EL PESO EN LOS OTROS DOS DISPOSITIVOS. EL PESO DEL
-        PACIENTE DEBE CAMBIARSE EN CADA DISPOSITIVO CUANDO SE ADMINISTRE TERAPIA
-        BASADA EN PESO DEPENDIENTE DE LOS REQUISITOS DE MEDICAMENTO. La
-        siguiente página de la pantalla de Cálculo de Dosis Programada aparece
-        para permitir la entrada de parámetros del programa de entrega. Úsela
-        para resaltar el nombre del fármaco deseado. Cuando la lista no contenga
-        el nombre genérico del fármaco deseado o el nombre del grupo, seleccione
-        V[Page Down] (o V[Page Up]) hasta que aparezca, luego use [SELECT] para
-        resaltar la opción. Seleccione V[Choose] para continuar. O, use [SELECT]
-        para cambiar las unidades a usar en la entrega. La pantalla de Selección
-        de Concentración del Contenedor aparece siempre que las Unidades de
-        Dosis seleccionadas estén basadas en gramos (por ejemplo, gramos, mg,
-        mcg o ng); de lo contrario, se omite esta pantalla. NOTA: El cursor se
-        establece por defecto en las unidades de concentración recomendadas en
-        el inserto del paquete asociadas con el fármaco seleccionado. Seleccione
-        V[Choose] para continuar. O, use [SELECT] para cambiar las unidades de
-        Concentración del Contenedor a usar en la entrega. Úsela para resaltar
-        el nombre del fármaco deseado. Cuando la lista no contenga el nombre
-        genérico del fármaco deseado o el nombre del grupo, seleccione V[Page
-        Down] (o V[Page Up]) hasta que aparezca, luego use [SELECT] para
-        resaltar la opción. Use la tecla [SELECT] para resaltar las unidades a
-        usar en la entrega. Úsela para resaltar el nombre del fármaco deseado.
-        Cuando la lista no contenga el nombre genérico del fármaco deseado o el
-        nombre del grupo, seleccione V[Page Down] (o V[Page Up]) hasta que
-        aparezca, luego use [SELECT] para resaltar la opción. Úsela para
-        resaltar una opción. Úsela para desplazarse a la Línea A o B. Para
-        restablecer el Volumen Infundido de la Línea A (o B), use [SELECT] para
-        resaltar y presione [CLEAR]. Para restablecer todos los volúmenes, use
-        [SELECT] para resaltar Volumen Total, luego presione [CLEAR]. Úsela para
-        resaltar el campo Continuar Tasa o Límite de Presión Distal. Presione la
-        tecla [SELECT] para resaltar Intensidad de Luz de Fondo o Contraste de
-        Pantalla.
-      </p>
-      <h1 className="text-4xl font-bold text-gray-800">
-        Teclas de Operación - Botón [[The numeric keys]]
-      </h1>
-      <p className="max-w-xl mx-auto text-gray-600">
-        Las teclas numéricas se utilizan para ingresar valores en cualquier
-        campo resaltado que requiera datos numéricos. La tecla [CLEAR] hará que
-        un campo numérico resaltado se borre en preparación para la entrada de
-        datos. La tecla [PUNTO DECIMAL] se utiliza para ingresar manualmente
-        números que no sean enteros (es decir, 1.2 mL).
-      </p>
-      <h1 className="text-4xl font-bold text-gray-800">
-        Teclas de Operación - Botón [[Sofkeys]]
-      </h1>
-      <p className="max-w-xl mx-auto text-gray-600">
-        Descripción General: Las teclas suaves se encuentran en la parte
-        inferior de la pantalla principal y sirven para una variedad de
-        funciones. Lo que hace cada tecla se indica mediante el texto en la
-        pantalla encima de la tecla suave real. 1. Borrar Configuraciones: El
-        mensaje en pantalla "¿Borrar configuraciones?" puede aparecer.
-        Seleccione ▲ [Sí] para borrar todas las configuraciones. Borrar TODAS
-        las configuraciones al cambiar de paciente o múltiples parámetros de
-        programación. NOTA: Esto borra todos los parámetros de entrega, como
-        Tasa y VTBI en ambas líneas, así como elementos de configuración, como
-        las opciones de KVO y Llamada a Enfermería, a sus valores
-        predeterminados. NOTA: Si actualmente no existen configuraciones o todas
-        las configuraciones son cero, se omitirá esta pantalla. 2. Programar una
-        Tasa de Entrega: Para programar una tasa de entrega, seleccione ▲ [A].
-        Seleccione Línea ▲ [A] (o ▲ [B]) en la Pantalla de Entrega Principal.
-        NOTA: Volumen Infundido es un valor incremental que se borra en ▲
-        [Opciones/Vol Inf]. Desde la Pantalla de Entrega Principal, seleccione ▲
-        [A]. 3. Programación Piggyback: Con la Línea A bombeando, para programar
-        una entrega Piggyback, seleccione ▲ [B]. Si el campo dice "Concurrente",
-        seleccione ▲ [Cambiar Modo] para cambiar a "Piggyback". Seleccione ▲
-        [Sí] para continuar. 4. Programación Concurrente: Con el bombeo iniciado
-        en la línea A, para programar una tasa de entrega Concurrente,
-        seleccione ▲ [B]. Si el campo dice "Piggyback", seleccione ▲ [Cambiar
-        Modo] para cambiar a "Concurrente". NOTA: Si ▲ [A] (o V [B]) está
-        seleccionado antes de [STOP], la línea se detiene y la pantalla mostrará
-        la pantalla de programación. Seleccione ▲ [Cancelar/Retroceder] para
-        regresar a la pantalla principal de entrega. 5. Detener Infusiones:
-        Seleccione ▲ [Detener A], ▲ [Detener B], o ▲ [Detener Todo]. NOTA: Si ▲
-        [A] (o ▲ [B]) está seleccionado antes de [STOP], la pantalla mostrará la
-        pantalla de programación. Seleccione ▲ [Cancelar/Retroceder] para
-        regresar a la pantalla principal de entrega. NOTA: Este es un ejemplo
-        usando ▲ [Detener Todo]. 6. Iniciar/Reanudar Infusiones: Seleccione ▲
-        [Iniciar A], ▲ [Iniciar B], o ▲ [Iniciar Todo]. O, para descontinuar. 7.
-        Backprime (Cebado Inverso): Para iniciar un backprime, seleccione ▲
-        [Back Prime]. Seleccione y mantenga ▲ [Back Prime] hasta que el líquido
-        bombeado de la línea A a la línea B haya expulsado el aire de la trampa
-        de aire del cassette hacia el contenedor Secundario. Al soltar ▲ [Back
-        Prime], se realiza la prueba del cassette para confirmar la preparación
-        para el bombeo. Presionando [START] se reanudará la entrega programada.
-        8. Borrar Programa: Use ▲ [Borrar Programa] cuando cambie SOLO la Línea
-        A o B. Seleccione ▲ [Borrar Programa]. NOTA: Si la Línea A o B está
-        programada con una Terapia (es decir, Cálculo de Dosis), Tasa, VTBI y
-        Duración no mostrarán valores. Los valores a borrar pueden verse en la
-        pantalla de programación aplicable bajo ▲ [Terapia]. Seleccione ▲ [Sí].
-        9. Cancelar/Retroceder: Seleccione ▲ [Cancelar/Retroceder] para regresar
-        a la Pantalla de Entrega Principal o programar nuevas configuraciones.
-        10. Programación de Terapia (Cálculo de Dosis): Seleccione ▲ [A] en la
-        Pantalla de Entrega Principal. Seleccione ▲ [Terapia] para programación
-        de Cálculo de Dosis. Cuando la lista no contenga el nombre genérico del
-        fármaco deseado o el nombre del grupo, seleccione ▲ [Página Abajo] (o ▲
-        [Página Arriba]) hasta que aparezca, luego use [SELECT] para resaltar la
-        opción. Seleccione ▲ [Ingresar] para indicar la selección y avanzar a la
-        pantalla de selección de Terapia. Seleccione ▲ [Elegir] para seleccionar
-        Cálculo de Dosis y continuar. 11. Concentración del Contenedor:
-        Seleccione ▲ [Elegir] para continuar. O, use [SELECT] para cambiar las
-        unidades de Concentración del Contenedor a usar en la entrega. NOTA: En
-        este punto, la programación está completa a menos que se deseen ▲
-        [Opciones de Programa]. Consulte la Sección 6, Funciones Adicionales,
-        para más información. 12. Confirmación de Programación: Después de
-        ingresar el valor VTBI deseado y cualquier ▲ [Opciones de Programa]
-        deseada, presione [START]. Si Dosis, Fármaco, Conc. y Peso aparecen
-        correctos, seleccione ▲ [Sí] para comenzar el programa. 13. Modo
-        Piggyback: Para anular el valor predeterminado del Modo de Entrega
-        Piggyback, desplácese hacia abajo hasta Modo usando [SELECT], luego
-        seleccione ▲ [Cambiar Modo]. 14. Inicio Diferido: Para programar un
-        Inicio Diferido usando una Terapia (es decir, Cálculo de Dosis) primero
-        debe seleccionar qué línea quiere (A o B), luego seleccione ▲ [Terapia],
-        y luego ▲ [Opciones de Programa]. Si programa el Inicio Diferido
-        primero, se borrará al entrar en el modo Terapia. Seleccione ▲
-        [Ingresar] para confirmar el inicio diferido. 15. Llamada a Enfermería
-        (Callback): Después de programar los valores deseados para ambas líneas,
-        seleccione ▲ [Opciones de Programa]. Use [SELECT] para resaltar el campo
-        "Callback" y seleccione ▲ [Sí/No], si es necesario para obtener "Sí",
-        luego seleccione ▲ [Ingresar]. Seleccione V [Sí] para continuar con la
-        entrega. O, seleccione ▲ [No] para cancelar. 16. Modo Standby (En
-        Espera): Si la Línea A está infundiendo, seleccione ▲ [A] o ▲ [B] para
-        acceder a la pantalla de programa de la línea a colocar en Standby.
-        Seleccione ▲ [OPCIONES DE PROGRAMA]. Seleccione ▲ [STANDBY]. Confirme
-        que la información mostrada es correcta, luego seleccione ▲ [SÍ] para
-        colocar el programa en modo Standby. NOTA: Esta pantalla de ejemplo
-        muestra un Programa de Cálculo de Dosis con un Standby. Se parece a la
-        pantalla de Confirmación de Programa con la sustitución de "Poner
-        entrega en Standby" reemplazando "Confirmar Programa". Seleccionar ▲
-        [Sí] confirma tanto el Programa como el Standby. 17. Pantalla de
-        Opciones/Volúmenes Infundidos: Para seleccionar la Pantalla de Opciones,
-        seleccione ▲ [Opciones/Vol Inf]. Seleccione V [Elegir] para seleccionar
-        la pantalla de Volúmenes Infundidos. Para restaurar la cantidad borrada,
-        seleccione ▲ [Cancelar/Retroceder]. Para restaurar todas las cantidades,
-        seleccione la tecla suave ▲ [Cancelar/Retroceder]. Cuando se complete el
-        borrado de cantidades, seleccione ▲ [Ingresar] para regresar a la
-        Pantalla de Entrega Principal. 18. Presión/Tasa Post-Infusión:
-        Seleccione ▲ [Opciones/Vol Inf] desde la Pantalla de Entrega Principal
-        para regresar a la pantalla de Opciones. Use [SELECT] para resaltar la
-        opción Presión/Tasa Post-Infusión. Seleccione ▲ [Elegir] para continuar.
-        Tasa de Continuación permite una elección cuando se completa el VTBI.
-        Seleccione ▲ [KVO/Tasa]. KVO: La bomba volverá a un KVO fijo de 1 mL/h o
-        la última Tasa programada, la que sea menor. Tasa: La bomba continuará a
-        la Tasa programada. Seleccione ▲ [Ingresar] para mantener los cambios y
-        regresar a la Pantalla de Entrega Principal, o ▲ [Cancelar/Retroceder]
-        para restaurar los valores originales en la pantalla de Opciones. 19.
-        Iluminación/Contraste: Seleccione ▲ [Opciones/Vol Inf] desde la Pantalla
-        de Entrega Principal para regresar a la pantalla de Opciones. Use la
-        tecla [SELECT] para resaltar la Opción Iluminación/Contraste. Seleccione
-        ▲ [Elegir] para continuar. Mientras ve la pantalla para el efecto
-        deseado, seleccione V [Aumentar Configuración] o ▲ [Disminuir
-        Configuración] para cambiar el nivel. Seleccione ▲ [Ingresar] para
-        mantener el/los cambio(s) y regresar a la Pantalla de Entrega Principal,
-        o V [Cancelar/Retroceder] para restaurar las configuraciones anteriores
-        y regresar a la pantalla de Opciones.
-      </p>
-      <h1 className="text-4xl font-bold text-gray-800">INDICADORES</h1>
-      <p className="max-w-xl mx-auto text-gray-600">
-        Indicador de Carga/Línea El Indicador de Carga/Línea se ilumina para
-        indicar que la batería está cargándose actualmente. NOTA: Si el
-        dispositivo está conectado a alimentación AC, con una batería instalada,
-        y el Indicador de Carga no está iluminado, contacte al soporte técnico.
-        Advertencia: Servicio de Cargador El circuito de carga no se está
-        comportando como se espera (el voltaje de carga no está cambiando) y
-        puede reducir la vida útil de la batería. Tecla Silence presionada La
-        tecla [SILENCE] ha sido presionada.
-      </p>
-      <h1 className="text-4xl font-bold text-gray-800">
-        INDICADOR DE FLUIDO Símbolo de Gota de Fluido
-      </h1>
-      <p className="max-w-xl mx-auto text-gray-600">
-        El símbolo de gota de fluido, cuando parpadea, indica una infusión
-        activa en la Línea A y/o Línea B. NOTA: El Indicador de Flujo de Fluido
-        de la Línea A también parpadeará para indicar bombeo. 💧 GOTA
-        PARPADEANTE → Infusión activa en una o ambas líneas 💧 GOTA FIJA →
-        Infusión programada pero no activa 💧 GOTA APAGADA → Sin infusión
-        programada
-      </p>
-      <h1 className="text-4xl font-bold text-gray-800"></h1>
-      <p className="max-w-xl mx-auto text-gray-600"></p>
-      <h1 className="text-4xl font-bold text-gray-800"></h1>
-      <p className="max-w-xl mx-auto text-gray-600"></p>
-      <h1 className="text-4xl font-bold text-gray-800"></h1>
-      <p className="max-w-xl mx-auto text-gray-600"></p>
-      <h1 className="text-4xl font-bold text-gray-800"></h1>
-      <p className="max-w-xl mx-auto text-gray-600"></p>
-    </section>
+const operador = () => {
+  const { isOn, batteryLevel, isCharging, lineA, lineB } = useDevice();
+  const [activeSection, setActiveSection] = useState("onoff");
+  const [audioLevel, setAudioLevel] = useState(70);
+  const [keypadLocked, setKeypadLocked] = useState(false);
+  const [wandActive, setWandActive] = useState(false);
+  const [passwordBuffer, setPasswordBuffer] = useState("");
+
+  // ========== CONFIGURACIÓN DE AUDIO ==========
+  const handleAudioChange = (level) => {
+    setAudioLevel(Math.min(100, Math.max(0, level)));
+  };
+
+  // ========== CONTRASEÑA DE BLOQUEO (.963) ==========
+  const handlePasswordInput = (key) => {
+    const newBuffer = passwordBuffer + key;
+    setPasswordBuffer(newBuffer);
+
+    if (newBuffer === ".963") {
+      setKeypadLocked(!keypadLocked);
+      setPasswordBuffer("");
+    }
+
+    setTimeout(() => setPasswordBuffer(""), 3000);
+  };
+
+  // ========== SECCIONES DEL MANUAL ==========
+  const sections = [
+    { id: "onoff", label: "ON/OFF", icon: "⏻" },
+    { id: "start", label: "START", icon: "▶" },
+    { id: "stop", label: "STOP", icon: "⏹" },
+    { id: "silence", label: "SILENCE", icon: "🔇" },
+    { id: "select", label: "SELECT", icon: "▷" },
+    { id: "numeric", label: "TECLADO", icon: "🔢" },
+    { id: "softkeys", label: "SOFTKEYS", icon: "🎯" },
+    { id: "indicators", label: "INDICADORES", icon: "💡" },
+    { id: "rear", label: "PANEL TRASERO", icon: "🔌" },
+  ];
+
+  return (
+    <div className="min-h-screen bg-linear-to-b from-gray-900 to-gray-950 text-white">
+      {/* ========== HEADER ========== */}
+      <div className="bg-gray-800 border-b border-gray-700 sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-6 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-4">
+              <span className="text-3xl">📘</span>
+              <h1 className="text-2xl font-bold text-blue-300">
+                Manual de Operación - Plum A+
+              </h1>
+            </div>
+            <div className="flex items-center space-x-6">
+              <div className="flex items-center space-x-2">
+                <ChargeIndicator />
+                <BatteryCapacitySymbol />
+              </div>
+              <div
+                className={`px-3 py-1 rounded-full text-xs ${isOn ? "bg-green-900 text-green-300" : "bg-gray-700 text-gray-400"}`}
+              >
+                {isOn ? "● ENCENDIDO" : "○ APAGADO"}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ========== NAVEGACIÓN DE SECCIONES ========== */}
+      <div className="bg-gray-800/50 border-b border-gray-700 overflow-x-auto">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex space-x-2 py-3">
+            {sections.map((section) => (
+              <button
+                key={section.id}
+                onClick={() => setActiveSection(section.id)}
+                className={`
+                px-4 py-2 rounded-lg text-sm font-medium transition-all
+                flex items-center space-x-2 whitespace-nowrap
+                ${
+                  activeSection === section.id
+                    ? "bg-blue-600 text-white shadow-lg"
+                    : "bg-gray-700 text-gray-300 hover:bg-gray-600"
+                }
+              `}
+              >
+                <span>{section.icon}</span>
+                <span>{section.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* ========== CONTENIDO PRINCIPAL ========== */}
+      <div className="max-w-7xl mx-auto px-6 py-12">
+        {/* ===== SECCIÓN ON/OFF ===== */}
+        {activeSection === "onoff" && (
+          <section className="space-y-8">
+            <div className="flex items-center space-x-4 mb-8">
+              <div className="w-16 h-16 bg-yellow-400 rounded-full flex items-center justify-center text-blue-950 font-bold text-xl">
+                ON/OFF
+              </div>
+              <div>
+                <h2 className="text-3xl font-bold text-yellow-300">
+                  Tecla [ENCENDIDO/APAGADO]
+                </h2>
+                <p className="text-gray-400">
+                  Control de alimentación eléctrica principal
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {/* Columna izquierda - Documentación */}
+              <div className="space-y-6">
+                <div className="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
+                  <h3 className="text-xl font-bold text-yellow-400 mb-4">
+                    📋 Descripción
+                  </h3>
+                  <p className="text-gray-300 leading-relaxed">
+                    La tecla [ON/OFF] se utiliza para controlar la alimentación
+                    eléctrica del Plum A+.
+                  </p>
+                </div>
+
+                <div className="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
+                  <h3 className="text-xl font-bold text-red-400 mb-4">
+                    ⚠️ NOTAS IMPORTANTES
+                  </h3>
+                  <ul className="space-y-3 text-gray-300">
+                    <li className="flex items-start">
+                      <span className="text-yellow-400 mr-2">•</span>
+                      <span>
+                        Todas las infusiones deben estar detenidas para poder
+                        apagar el dispositivo.
+                      </span>
+                    </li>
+                    <li className="flex items-start">
+                      <span className="text-yellow-400 mr-2">•</span>
+                      <span>
+                        Para confirmar el apagado correcto, no desconecte el
+                        cable de alimentación hasta escuchar el "doble pitido"
+                        (aproximadamente 5 segundos).
+                      </span>
+                    </li>
+                    <li className="flex items-start">
+                      <span className="text-yellow-400 mr-2">•</span>
+                      <span>
+                        Si no se escucha el "doble pitido", la bomba se
+                        encenderá automáticamente al detectar pérdida de
+                        alimentación AC.
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
+                  <h3 className="text-xl font-bold text-blue-400 mb-4">
+                    🔋 Encendido
+                  </h3>
+                  <div className="space-y-4">
+                    <p className="text-gray-300">
+                      Presione para encender y verá la pantalla de Auto-pruebas
+                      del Sistema.
+                    </p>
+                    <div className="bg-red-900/50 border-l-4 border-red-500 p-4">
+                      <span className="font-bold text-red-300">
+                        PRECAUCIÓN:
+                      </span>
+                      <p className="text-red-200 text-sm mt-1">
+                        LA BOMBA DEBE INICIARSE INICIALMENTE CON ENERGÍA DE
+                        CORRIENTE ALTERNA (AC), DE LO CONTRARIO EL PUERTO DE
+                        DATOS PODRÍA NO FUNCIONAR CORRECTAMENTE.
+                      </p>
+                    </div>
+                    <div className="bg-yellow-900/50 border-l-4 border-yellow-500 p-4">
+                      <span className="font-bold text-yellow-300">NOTA:</span>
+                      <p className="text-yellow-200 text-sm mt-1">
+                        Si la batería está ausente o defectuosa, aparecerá
+                        "Batería no instalada" con aviso "Continuar sin batería"
+                        (solo con energía AC).
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Columna derecha - Simulación/Configuración */}
+              <div className="space-y-6">
+                <div className="bg-gray-800 p-6 rounded-xl border-2 border-yellow-500">
+                  <h3 className="text-xl font-bold text-yellow-400 mb-6">
+                    🎮 SIMULADOR - Botón ON/OFF
+                  </h3>
+
+                  <div className="flex flex-col items-center space-y-6">
+                    <div className="transform scale-150">
+                      <OnOff />
+                    </div>
+
+                    <div className="w-full bg-gray-900 p-4 rounded-lg">
+                      <div className="text-sm text-gray-400 mb-2">
+                        Estado actual:
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-lg font-bold text-white">
+                          {isOn ? "ENCENDIDO" : "APAGADO"}
+                        </span>
+                        <div
+                          className={`px-3 py-1 rounded-full text-xs ${isOn ? "bg-green-900 text-green-300" : "bg-gray-700 text-gray-400"}`}
+                        >
+                          {isOn ? "● Operativo" : "○ Standby"}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="w-full bg-gray-900 p-4 rounded-lg">
+                      <div className="text-sm text-gray-400 mb-3">
+                        Estado de energía:
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex justify-between">
+                          <span>Batería:</span>
+                          <span
+                            className={`font-bold ${batteryLevel > 20 ? "text-green-400" : "text-red-400"}`}
+                          >
+                            {batteryLevel}%
+                          </span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Cargando:</span>
+                          <span
+                            className={
+                              isCharging ? "text-green-400" : "text-gray-400"
+                            }
+                          >
+                            {isCharging ? "SÍ" : "NO"}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                  <h3 className="text-lg font-bold text-gray-300 mb-4">
+                    📌 Secuencia de apagado correcto:
+                  </h3>
+                  <ol className="list-decimal list-inside space-y-2 text-gray-400 text-sm">
+                    <li>Verificar que no hay infusiones activas</li>
+                    <li>Presionar [ON/OFF]</li>
+                    <li>Esperar 5 segundos</li>
+                    <li>Escuchar "doble pitido"</li>
+                    <li>Desconectar AC (opcional)</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* ===== SECCIÓN START ===== */}
+        {activeSection === "start" && (
+          <section className="space-y-8">
+            <div className="flex items-center space-x-4 mb-8">
+              <div className="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                START
+              </div>
+              <div>
+                <h2 className="text-3xl font-bold text-green-300">
+                  Tecla [INICIAR]
+                </h2>
+                <p className="text-gray-400">
+                  Comienzo de infusión y confirmación final de programación
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div className="space-y-6">
+                <div className="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
+                  <h3 className="text-xl font-bold text-green-400 mb-4">
+                    ▶️ Función principal
+                  </h3>
+                  <p className="text-gray-300">
+                    La tecla [START] se utiliza para comenzar la infusión y como
+                    confirmación final de la programación.
+                  </p>
+                  <div className="mt-4 p-4 bg-gray-900 rounded-lg">
+                    <span className="text-blue-400 font-bold">NOTA:</span>
+                    <p className="text-gray-400 text-sm mt-1">
+                      El Indicador de Flujo de Líquido de la Línea A también
+                      parpadeará para indicar bombeo.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-gray-800 p-6 rounded-xl border-2 border-green-500">
+                <h3 className="text-xl font-bold text-green-400 mb-6">
+                  🎮 SIMULADOR - Botón START
+                </h3>
+                <div className="flex flex-col items-center space-y-6">
+                  <div className="transform scale-150">
+                    <Start />
+                  </div>
+                  <div className="w-full bg-gray-900 p-4 rounded-lg">
+                    <div className="text-sm text-gray-400 mb-2">
+                      Estado Línea A:
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span
+                        className={
+                          lineA.status === "infusing"
+                            ? "text-green-400 font-bold"
+                            : "text-gray-400"
+                        }
+                      >
+                        {lineA.status === "infusing"
+                          ? "● INFUNDIENDO"
+                          : "○ DETENIDA"}
+                      </span>
+                      <span className="text-sm">
+                        {lineA.rate.toFixed(1)} mL/h
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* ===== SECCIÓN STOP ===== */}
+        {activeSection === "stop" && (
+          <section className="space-y-8">
+            <div className="flex items-center space-x-4 mb-8">
+              <div className="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                STOP
+              </div>
+              <div>
+                <h2 className="text-3xl font-bold text-red-300">
+                  Tecla [DETENER]
+                </h2>
+                <p className="text-gray-400">
+                  Detención de entrega actual en una o ambas líneas
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div className="space-y-6">
+                <div className="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
+                  <h3 className="text-xl font-bold text-red-400 mb-4">
+                    ⏹️ Funciones
+                  </h3>
+                  <ul className="space-y-3 text-gray-300">
+                    <li className="flex items-start">
+                      <span className="text-red-400 mr-2">•</span>
+                      <span>Detener entrega actual en una línea</span>
+                    </li>
+                    <li className="flex items-start">
+                      <span className="text-red-400 mr-2">•</span>
+                      <span>
+                        Usar con teclas suaves para detener ambas líneas
+                      </span>
+                    </li>
+                    <li className="flex items-start">
+                      <span className="text-red-400 mr-2">•</span>
+                      <span>
+                        V[A]/V[B] + STOP → Muestra pantalla de programación
+                      </span>
+                    </li>
+                    <li className="flex items-start">
+                      <span className="text-red-400 mr-2">•</span>
+                      <span>
+                        Borrar TODAS configuraciones al cambiar paciente
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="bg-gray-800 p-6 rounded-xl border-2 border-red-500">
+                <h3 className="text-xl font-bold text-red-400 mb-6">
+                  🎮 SIMULADOR - Botón STOP
+                </h3>
+                <div className="flex flex-col items-center space-y-6">
+                  <div className="transform scale-150">
+                    <Stop />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* ===== SECCIÓN SILENCE ===== */}
+        {activeSection === "silence" && (
+          <section className="space-y-8">
+            <div className="flex items-center space-x-4 mb-8">
+              <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                🔇
+              </div>
+              <div>
+                <h2 className="text-3xl font-bold text-blue-300">
+                  Tecla [SILENCE]
+                </h2>
+                <p className="text-gray-400">
+                  Silenciamiento de alarmas audibles
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div className="space-y-6">
+                <div className="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
+                  <h3 className="text-xl font-bold text-blue-400 mb-4">
+                    🔇 Función
+                  </h3>
+                  <p className="text-gray-300">
+                    Silencia una alarma audible durante las acciones para
+                    corregir su causa.
+                  </p>
+                  <div className="mt-4 p-4 bg-gray-900 rounded-lg">
+                    <span className="text-yellow-400 font-bold">KVO:</span>
+                    <p className="text-gray-400 text-sm mt-1">
+                      Al completar VTBI, cambia a modo KVO (1.0 mL/h o menos)
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-gray-800 p-6 rounded-xl border-2 border-blue-500">
+                <h3 className="text-xl font-bold text-blue-400 mb-6">
+                  🎮 SIMULADOR - Botón SILENCE
+                </h3>
+                <div className="flex flex-col items-center space-y-6">
+                  <div className="transform scale-150">
+                    <Silence />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* ===== SECCIÓN SELECT ===== */}
+        {activeSection === "select" && (
+          <section className="space-y-8">
+            <div className="flex items-center space-x-4 mb-8">
+              <div className="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                ▷
+              </div>
+              <div>
+                <h2 className="text-3xl font-bold text-purple-300">
+                  Tecla [SELECT]
+                </h2>
+                <p className="text-gray-400">
+                  Navegación entre campos de programación
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div className="space-y-6">
+                <div className="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
+                  <h3 className="text-xl font-bold text-purple-400 mb-4">
+                    🎯 Funciones principales
+                  </h3>
+                  <ul className="space-y-2 text-gray-300">
+                    <li>• Mover cursor entre campos</li>
+                    <li>• Resaltar fármacos en lista</li>
+                    <li>• Cambiar unidades de medida</li>
+                    <li>• Navegar entre Línea A y B</li>
+                    <li>• Seleccionar opciones</li>
+                  </ul>
+                </div>
+                <div className="bg-red-900/50 border-l-4 border-red-500 p-4">
+                  <span className="font-bold text-red-300">
+                    ADVERTENCIA PLUM A+3:
+                  </span>
+                  <p className="text-red-200 text-sm mt-1">
+                    Cambiar peso en un dispositivo no cambia el peso en los
+                    otros dos dispositivos.
+                  </p>
+                </div>
+              </div>
+
+              <div className="bg-gray-800 p-6 rounded-xl border-2 border-purple-500">
+                <h3 className="text-xl font-bold text-purple-400 mb-6">
+                  🎮 SIMULADOR - Botón SELECT
+                </h3>
+                <div className="flex flex-col items-center space-y-6">
+                  <div className="transform scale-150">
+                    <Select />
+                  </div>
+                  <div className="w-full bg-gray-900 p-4 rounded-lg">
+                    <div className="text-sm text-gray-400 mb-2">
+                      Campo actual:
+                    </div>
+                    <div className="text-lg font-bold text-purple-400 text-center">
+                      Tasa Línea A
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* ===== SECCIÓN TECLADO NUMÉRICO ===== */}
+        {activeSection === "numeric" && (
+          <section className="space-y-8">
+            <div className="flex items-center space-x-4 mb-8">
+              <div className="w-16 h-16 bg-gray-600 rounded-lg flex items-center justify-center text-white font-bold text-2xl">
+                123
+              </div>
+              <div>
+                <h2 className="text-3xl font-bold text-gray-300">
+                  Teclas Numéricas
+                </h2>
+                <p className="text-gray-400">
+                  Ingreso de valores en campos resaltados
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div className="space-y-6">
+                <div className="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
+                  <h3 className="text-xl font-bold text-gray-400 mb-4">
+                    🔢 Descripción
+                  </h3>
+                  <p className="text-gray-300">
+                    Las teclas numéricas se utilizan para ingresar valores en
+                    cualquier campo resaltado que requiera datos numéricos.
+                  </p>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="bg-gray-800/50 p-4 rounded-lg">
+                    <span className="text-lg font-bold text-blue-400">
+                      CLEAR
+                    </span>
+                    <p className="text-sm text-gray-400">
+                      Borra campo numérico resaltado
+                    </p>
+                  </div>
+                  <div className="bg-gray-800/50 p-4 rounded-lg">
+                    <span className="text-lg font-bold text-yellow-400">
+                      PUNTO .
+                    </span>
+                    <p className="text-sm text-gray-400">
+                      Números decimales (1.2 mL)
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-gray-800 p-6 rounded-xl border-2 border-gray-600">
+                <h3 className="text-xl font-bold text-gray-400 mb-6">
+                  🎮 SIMULADOR - Teclado Numérico
+                </h3>
+                <NumericKeys />
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* ===== SECCIÓN SOFTKEYS ===== */}
+        {activeSection === "softkeys" && (
+          <section className="space-y-8">
+            <div className="flex items-center space-x-4 mb-8">
+              <div className="w-16 h-16 bg-green-200 rounded-lg flex items-center justify-center text-gray-800 font-bold text-xl">
+                ▲
+              </div>
+              <div>
+                <h2 className="text-3xl font-bold text-green-300">
+                  Teclas Suaves (Softkeys)
+                </h2>
+                <p className="text-gray-400">
+                  Funciones dinámicas según contexto
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div className="space-y-6">
+                <div className="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
+                  <h3 className="text-xl font-bold text-green-400 mb-4">
+                    🎯 Funciones dinámicas
+                  </h3>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="bg-gray-900 p-2 rounded text-center">
+                      ▲ [A]
+                    </div>
+                    <div className="bg-gray-900 p-2 rounded text-center">
+                      ▲ [B]
+                    </div>
+                    <div className="bg-gray-900 p-2 rounded text-center">
+                      ▲ [Sí]
+                    </div>
+                    <div className="bg-gray-900 p-2 rounded text-center">
+                      ▲ [No]
+                    </div>
+                    <div className="bg-gray-900 p-2 rounded text-center">
+                      ▲ [Elegir]
+                    </div>
+                    <div className="bg-gray-900 p-2 rounded text-center">
+                      ▲ [Cancelar]
+                    </div>
+                    <div className="bg-gray-900 p-2 rounded text-center">
+                      ▲ [Terapia]
+                    </div>
+                    <div className="bg-gray-900 p-2 rounded text-center">
+                      ▲ [Opciones]
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-gray-800 p-6 rounded-xl border-2 border-green-500">
+                <h3 className="text-xl font-bold text-green-400 mb-6">
+                  🎮 SIMULADOR - Softkeys
+                </h3>
+                <SoftkeysGroup />
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* ===== SECCIÓN INDICADORES ===== */}
+        {activeSection === "indicators" && (
+          <section className="space-y-8">
+            <div className="flex items-center space-x-4 mb-8">
+              <div className="w-16 h-16 bg-blue-400 rounded-full flex items-center justify-center text-white font-bold text-2xl">
+                💡
+              </div>
+              <div>
+                <h2 className="text-3xl font-bold text-blue-300">
+                  Indicadores
+                </h2>
+                <p className="text-gray-400">Estado visual del dispositivo</p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Indicador de Carga */}
+              <div className="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                <h3 className="text-lg font-bold text-yellow-400 mb-4">
+                  🔌 Carga/Línea
+                </h3>
+                <div className="flex justify-center mb-4">
+                  <ChargeIndicator />
+                </div>
+                <p className="text-sm text-gray-400 text-center">
+                  LED verde = Cargando
+                </p>
+              </div>
+
+              {/* Indicador de Batería */}
+              <div className="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                <h3 className="text-lg font-bold text-green-400 mb-4">
+                  🔋 Batería
+                </h3>
+                <div className="flex justify-center mb-4">
+                  <BatteryCapacitySymbol />
+                </div>
+                <p className="text-sm text-gray-400 text-center">
+                  Nivel actual: {batteryLevel}%
+                </p>
+              </div>
+
+              {/* Indicadores de Fluido */}
+              <div className="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                <h3 className="text-lg font-bold text-blue-400 mb-4">
+                  💧 Gota de Fluido
+                </h3>
+                <div className="mb-4">
+                  <FluidIndicators />
+                </div>
+                <div className="text-xs text-gray-400 space-y-1">
+                  <div className="flex items-center">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></div>
+                    <span>Parpadea = Infundiendo</span>
+                  </div>
+                  <div className="flex items-center">
+                    <div className="w-2 h-2 bg-green-300 rounded-full mr-2"></div>
+                    <span>Fijo = Programada</span>
+                  </div>
+                  <div className="flex items-center">
+                    <div className="w-2 h-2 bg-gray-600 rounded-full mr-2"></div>
+                    <span>Apagado = Inactiva</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* ===== SECCIÓN PANEL TRASERO ===== */}
+        {activeSection === "rear" && (
+          <section className="space-y-8">
+            <div className="flex items-center space-x-4 mb-8">
+              <div className="w-16 h-16 bg-gray-700 rounded-lg flex items-center justify-center text-white font-bold text-2xl">
+                🔌
+              </div>
+              <div>
+                <h2 className="text-3xl font-bold text-gray-300">
+                  Panel Trasero
+                </h2>
+                <p className="text-gray-400">Controles físicos y conectores</p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {/* Control de Audio */}
+              <div className="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                <h3 className="text-lg font-bold text-blue-400 mb-6">
+                  🔊 Nivel de Audio
+                </h3>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <button
+                      onClick={() => handleAudioChange(audioLevel - 10)}
+                      className="w-10 h-10 bg-gray-700 rounded-full hover:bg-gray-600 flex items-center justify-center"
+                    >
+                      ➖
+                    </button>
+                    <div className="flex-1 mx-4">
+                      <div className="h-2 bg-gray-700 rounded-full overflow-hidden">
+                        <div
+                          className="h-full bg-linear-to-r from-blue-500 to-purple-500"
+                          style={{ width: `${audioLevel}%` }}
+                        />
+                      </div>
+                    </div>
+                    <button
+                      onClick={() => handleAudioChange(audioLevel + 10)}
+                      className="w-10 h-10 bg-gray-700 rounded-full hover:bg-gray-600 flex items-center justify-center"
+                    >
+                      ➕
+                    </button>
+                  </div>
+                  <div className="text-center text-sm text-gray-400">
+                    Nivel actual: {audioLevel}%
+                  </div>
+                </div>
+              </div>
+
+              {/* Bloqueo de Teclado */}
+              <div className="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                <h3 className="text-lg font-bold text-yellow-400 mb-6">
+                  🔒 Bloqueo de Teclado
+                </h3>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-gray-300">Estado:</span>
+                    <button
+                      onClick={() => setKeypadLocked(!keypadLocked)}
+                      className={`
+                      relative w-16 h-8 rounded-full transition-all
+                      ${keypadLocked ? "bg-red-600" : "bg-gray-600"}
+                    `}
+                    >
+                      <div
+                        className={`
+                      absolute top-1 w-6 h-6 bg-white rounded-full transition-all
+                      ${keypadLocked ? "left-9" : "left-1"}
+                    `}
+                      />
+                    </button>
+                  </div>
+                  <div className="bg-gray-900 p-3 rounded-lg">
+                    <div className="text-xs text-gray-400 mb-2">
+                      Contraseña de bloqueo:
+                    </div>
+                    <div className="font-mono text-lg text-center text-green-400">
+                      [ . ] → 9 → 6 → 3
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-4 gap-2">
+                    {[".", "9", "6", "3"].map((key) => (
+                      <button
+                        key={key}
+                        onClick={() => handlePasswordInput(key)}
+                        className="bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 rounded"
+                      >
+                        {key}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Conectores */}
+              <div className="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                <h3 className="text-lg font-bold text-purple-400 mb-6">
+                  🔌 Conectores
+                </h3>
+                <div className="space-y-3">
+                  <div className="flex justify-between p-3 bg-gray-900 rounded-lg">
+                    <span>Nurse Call Relay</span>
+                    <span className="text-xs text-gray-400">
+                      Notificación remota
+                    </span>
+                  </div>
+                  <div className="flex justify-between p-3 bg-gray-900 rounded-lg">
+                    <span>RS-232 DataPort</span>
+                    <span className="text-xs text-gray-400">
+                      Comunicación host
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Lector Código Barras */}
+              <div className="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                <h3 className="text-lg font-bold text-green-400 mb-6">
+                  📷 Barcode Wand
+                </h3>
+                <div className="space-y-4">
+                  <button
+                    onClick={() => setWandActive(!wandActive)}
+                    className={`
+                    w-full py-3 rounded-lg font-bold transition-all
+                    ${wandActive ? "bg-green-700 text-white animate-pulse" : "bg-blue-600 hover:bg-blue-700 text-white"}
+                  `}
+                  >
+                    {wandActive ? "WAND ACTIVE" : "Activar Lector"}
+                  </button>
+                  {wandActive && (
+                    <div className="bg-gray-900 p-4 rounded-lg">
+                      <div className="text-xs text-gray-400 mb-2">
+                        "Deslice la punta del lector a través de todo el código
+                        de barras, de punto a punto"
+                      </div>
+                      <div className="flex space-x-1 justify-center py-2">
+                        {[...Array(20)].map((_, i) => (
+                          <div
+                            key={i}
+                            className={`w-1 ${Math.random() > 0.5 ? "h-8" : "h-4"} bg-white`}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+      </div>
+    </div>
   );
 };
 
