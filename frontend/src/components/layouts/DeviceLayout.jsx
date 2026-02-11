@@ -1,4 +1,3 @@
-import ControlSet from "@/components/molecules/ControlSet";
 import ControlPanel from "@/components/organisms/ControlPanel";
 import FluidIndicators from "@/components/organisms/FluidIndicators";
 import Lcd from "@/components/organisms/Lcd";
@@ -9,11 +8,6 @@ const DeviceLayout = () => {
 
   return (
     <div className="flex gap-6 items-start p-6 bg-white">
-      {/* Lateral izquierdo - Botones físicos */}
-      <div>
-        <ControlSet />
-      </div>
-
       {/* Cuerpo principal del dispositivo */}
       <div
         className={`
