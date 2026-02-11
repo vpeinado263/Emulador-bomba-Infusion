@@ -8,39 +8,52 @@ const DeviceLayout = () => {
   const { isOn } = useDevice();
 
   return (
-    <div className="flex gap-4 items-start">
-      {/* Lateral izquierdo */}
+    <div className="flex gap-6 items-start p-6 bg-white">
+      {/* Lateral izquierdo - Botones físicos */}
       <div className="flex flex-col justify-start">
         <ControlSet />
       </div>
 
-      {/* Cuerpo del dispositivo */}
+      {/* Cuerpo principal del dispositivo */}
       <div
         className={`
-        bg-linear-to-b from-purple-900 to-gray-300
-        rounded-2xl
+        device-gradient
+        rounded-3xl
         flex flex-col
         items-center
-        gap-6
-        px-6 py-8
-        shadow-2xl
-        border-2 border-gray-700
-        ${!isOn ? 'opacity-80' : ''}
-        transition-all duration-300
+        gap-2
+        px-8 py-5
+        shadow-2xl shadow-purple-900/40
+        border border-gray-700
+        ${!isOn ? "opacity-100 grayscale-10" : ""}
+        transition-all duration-500
+        w-full max-w-4xl
+        min-h-162.5
+        relative
+        overflow-hidden
       `}
       >
-        {/* Indicadores superiores */}
-        <div className="w-full flex justify-center">
+        {/* Efecto de brillo/metálico */}
+        <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-transparent via-white/40 to-transparent"></div>
+
+        {/* Indicadores de fluido superiores */}
+        <div>
           <FluidIndicators />
         </div>
 
-        {/* Pantalla */}
-        <div className="flex flex-col items-center">
+        {/* Separador visual */}
+        <div className="w-full h-1 bg-linear-to-r from-transparent via-white/10 to-transparent"></div>
+
+        {/* Marco de la pantalla */}
+        <div>
           <Lcd />
         </div>
 
-        {/* Panel inferior */}
-        <div className="w-full mt-auto">
+        {/* Separador visual */}
+        <div className="w-full h-1 bg-linear-to-r from-transparent via-white/10 to-transparent"></div>
+
+        {/* Panel de control inferior */}
+        <div>
           <ControlPanel />
         </div>
       </div>

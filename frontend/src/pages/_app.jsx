@@ -27,9 +27,9 @@ export default function App({ Component, pageProps }) {
       <DeviceProvider>
         <SelectionProvider>
           <SoftkeysProvider>
-          <LayoutApp>
-            {loading ? <SpinnerInicio /> : <Component {...pageProps} />}
-          </LayoutApp>
+            <LayoutApp>
+              {loading ? <SpinnerInicio /> : <Component {...pageProps} />}
+            </LayoutApp>
           </SoftkeysProvider>
         </SelectionProvider>
       </DeviceProvider>

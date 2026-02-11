@@ -10,19 +10,19 @@ const SoftkeysGroup = () => {
 
     // Mapear acciones según tu reducer
     const actionMap = {
-      'SELECT_LINE_A': () => actions.selectLineA(),
-      'SELECT_LINE_B': () => actions.selectLineB(),
-      'CONFIRM_YES': () => actions.confirmYes(),
-      'CONFIRM_NO': () => actions.confirmNo(),
-      'NAVIGATE_BACK': () => actions.navigateBack(),
-      'OPEN_THERAPY': () => actions.openTherapy(),
-      'OPEN_OPTIONS': () => actions.openOptions(),
-      'CLEAR_PROGRAM': () => actions.clearProgram(),
-      'PAGE_UP': () => actions.pageUp(),
-      'PAGE_DOWN': () => actions.pageDown(),
-      'NAVIGATE_CHOOSE': () => console.log("Elegir"),
-      'NAVIGATE_ENTER': () => console.log("Ingresar"),
-      'OPEN_VOLUME_INF': () => console.log("Abrir Vol Inf")
+      SELECT_LINE_A: () => actions.selectLineA(),
+      SELECT_LINE_B: () => actions.selectLineB(),
+      CONFIRM_YES: () => actions.confirmYes(),
+      CONFIRM_NO: () => actions.confirmNo(),
+      NAVIGATE_BACK: () => actions.navigateBack(),
+      OPEN_THERAPY: () => actions.openTherapy(),
+      OPEN_OPTIONS: () => actions.openOptions(),
+      CLEAR_PROGRAM: () => actions.clearProgram(),
+      PAGE_UP: () => actions.pageUp(),
+      PAGE_DOWN: () => actions.pageDown(),
+      NAVIGATE_CHOOSE: () => console.log("Elegir"),
+      NAVIGATE_ENTER: () => console.log("Ingresar"),
+      OPEN_VOLUME_INF: () => console.log("Abrir Vol Inf"),
     };
 
     const action = actionMap[actionType];
@@ -33,10 +33,10 @@ const SoftkeysGroup = () => {
 
   // Determinar si un softkey está activo
   const isSoftkeyActive = (softkey) => {
-    if (softkey.action === 'SELECT_LINE_A' && screenData.selectedLine === 'A') {
+    if (softkey.action === "SELECT_LINE_A" && screenData.selectedLine === "A") {
       return true;
     }
-    if (softkey.action === 'SELECT_LINE_B' && screenData.selectedLine === 'B') {
+    if (softkey.action === "SELECT_LINE_B" && screenData.selectedLine === "B") {
       return true;
     }
     return false;

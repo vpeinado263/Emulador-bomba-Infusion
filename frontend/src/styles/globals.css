@@ -1,6 +1,57 @@
+/* frontend/src/styles/globals.css */
 @import "tailwindcss";
 
-/* Agregar a globals.css */
+/* Definir colores personalizados */
+@theme {
+  --color-device-top: #4d3557;
+  --color-device-middle: #6d4371;
+  --color-device-bottom: #7a5077;
+  --color-screen-top: #80c0a8;
+  --color-screen-middle: #a4d9ba;
+  --color-screen-bottom: #90c7a7;
+  --color-screen-text: #002719;
+
+  /* Gradientes predefinidos */
+  --gradient-device: linear-gradient(
+    to bottom,
+    var(--color-device-top),
+    var(--color-device-middle),
+    var(--color-device-bottom)
+  );
+  --gradient-screen: linear-gradient(
+    to bottom,
+    var(--color-screen-top),
+    var(--color-screen-middle),
+    var(--color-screen-bottom)
+  );
+}
+
+/* Agregar utilidades */
+@layer utilities {
+  .device-gradient {
+    background: var(--gradient-device);
+  }
+
+  .screen-gradient {
+    background: var(--gradient-screen);
+  }
+
+  .medical-text {
+    color: var(--color-screen-text);
+  }
+
+  /* Efecto de pantalla médica */
+  .medical-screen {
+    background: var(--gradient-screen);
+    color: var(--color-screen-text);
+    text-shadow: 0 0 1px rgba(0, 39, 25, 0.3);
+    box-shadow:
+      inset 0 0 20px rgba(0, 39, 25, 0.1),
+      0 0 30px rgba(0, 100, 0, 0.2);
+  }
+}
+
+/* Animaciones */
 @keyframes spin-slow {
   from {
     transform: rotate(0deg);
@@ -41,18 +92,18 @@
   animation: fade-in-out 2s ease-in-out infinite;
 }
 
-.animation-delay-150 {
-  animation-delay: 150ms;
-}
-
-.animation-delay-300 {
-  animation-delay: 300ms;
-}
-
-.animation-delay-500 {
-  animation-delay: 500ms;
-}
-
-.animate-pulse-medical {
-  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+/* Efecto de pantalla CRT (opcional) */
+.crt-effect::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.15) 50%);
+  background-size: 100% 3px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.2;
 }

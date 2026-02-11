@@ -1,18 +1,18 @@
-import { createContext, useContext, useReducer, useCallback } from 'react';
-import { softkeysReducer } from '@/reducer/softkeys.reducer';   
-import { softkeysInitialState } from '@/initialStates/softkeys.initialState'; 
-import * as actions from '@/actions/softkeys.actions';
+import { createContext, useContext, useReducer, useCallback } from "react";
+import { softkeysReducer } from "@/reducer/softkeys.reducer";
+import { softkeysInitialState } from "@/initialStates/softkeys.initialState";
+import * as actions from "@/actions/softkeys.actions";
 
 const SoftkeysContext = createContext();
 
 export const useSoftkeys = () => {
   const context = useContext(SoftkeysContext);
   if (!context) {
-    console.warn('useSoftkeys debe usarse dentro de SoftkeysProvider');
+    console.warn("useSoftkeys debe usarse dentro de SoftkeysProvider");
     return {
       state: softkeysInitialState,
       actions: {},
-      dispatch: () => {}
+      dispatch: () => {},
     };
   }
   return context;
@@ -33,14 +33,17 @@ export const SoftkeysProvider = ({ children }) => {
     clearProgram: useCallback(() => dispatch(actions.clearProgram()), []),
     pageUp: useCallback(() => dispatch(actions.pageUp()), []),
     pageDown: useCallback(() => dispatch(actions.pageDown()), []),
-    showMainDelivery: useCallback(() => dispatch(actions.showMainDelivery()), []),
-    showProgramming: useCallback(() => dispatch(actions.showProgramming()), [])
+    showMainDelivery: useCallback(
+      () => dispatch(actions.showMainDelivery()),
+      [],
+    ),
+    showProgramming: useCallback(() => dispatch(actions.showProgramming()), []),
   };
 
   const value = {
     state,
     dispatch,
-    actions: softkeyActions
+    actions: softkeyActions,
   };
 
   return (
