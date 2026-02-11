@@ -16,15 +16,18 @@ const DeviceLayout = () => {
 
       {/* Cuerpo del dispositivo */}
       <div
-        className="
-        bg-linear-to-b from-[#5c0c6f] to-white
+        className={`
+        bg-linear-to-b from-purple-900 to-gray-300
         rounded-2xl
         flex flex-col
         items-center
         gap-6
-        px-4 py-6
-        shadow-lg
-      "
+        px-6 py-8
+        shadow-2xl
+        border-2 border-gray-700
+        ${!isOn ? 'opacity-80' : ''}
+        transition-all duration-300
+      `}
       >
         {/* Indicadores superiores */}
         <div className="w-full flex justify-center">

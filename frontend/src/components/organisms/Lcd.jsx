@@ -4,7 +4,6 @@ import StatusRegion from "@/components/molecules/StatusRegion";
 import WorkingRegion from "@/components/molecules/WorkingRegion";
 import MessageRegion from "@/components/molecules/MessageRegion";
 import SoftkeysGroup from "@/components/molecules/SoftkeysGroup";
-import ScreenLayout from "@/components/layouts/ScreenLayout";
 
 const Lcd = () => {
   const { isOn, loading, shuttingDown, step } = useDevice();
@@ -13,25 +12,21 @@ const Lcd = () => {
   // Si está apagado o iniciando
   if (!isOn || loading) {
     return (
-      <div className="bg-green-300 border-4 border-green-300 rounded-xl p-8 min-h-100 flex flex-col justify-center items-center">
-        <div className="text-center">
+      <div className="bg-green-300">
+        <div>
           {loading ? (
             <>
-            <ScreenLayout>
               <StatusRegion />
               <WorkingRegion />
               <MessageRegion />
               <SoftkeysGroup />
-            </ScreenLayout>
             </>
           ) : (
             <>
-            <ScreenLayout>
               <StatusRegion />
               <WorkingRegion />
               <MessageRegion />
               <SoftkeysGroup />
-            </ScreenLayout>
             </>
           )}
         </div>

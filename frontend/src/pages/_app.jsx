@@ -1,13 +1,12 @@
 import Head from "next/head";
 import "@/styles/globals.css";
 import { useState, useEffect } from "react";
-
 import SpinnerInicio from "@/components/atoms/SpinnerInicio";
 import Seo from "@/components/seo/Seo";
 import { DeviceProvider } from "@/contexts/DeviceContext";
 import { SelectionProvider } from "@/contexts/SelectionContext";
 import LayoutApp from "@/components/layouts/LayoutApp";
-
+import { SoftkeysProvider } from "@/contexts/SoftkeysContext";
 export default function App({ Component, pageProps }) {
   const [loading, setLoading] = useState(true);
 
@@ -27,9 +26,11 @@ export default function App({ Component, pageProps }) {
 
       <DeviceProvider>
         <SelectionProvider>
+          <SoftkeysProvider>
           <LayoutApp>
             {loading ? <SpinnerInicio /> : <Component {...pageProps} />}
           </LayoutApp>
+          </SoftkeysProvider>
         </SelectionProvider>
       </DeviceProvider>
     </>
