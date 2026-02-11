@@ -36,11 +36,10 @@ const DeviceLayout = () => {
         {/* Efecto de brillo/metálico */}
         <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-transparent via-white/40 to-transparent"></div>
 
-        {/* Indicadores de fluido superiores */}
+        {/* ===== INDICADORES DE FLUIDO (SUPERIOR) ===== */}
         <div>
           <FluidIndicators />
         </div>
-
         {/* Separador visual */}
         <div className="w-full h-1 bg-linear-to-r from-transparent via-white/10 to-transparent"></div>
 
