@@ -138,8 +138,8 @@ const Lcd = () => {
       </div>
 
       {/* REGIÓN PRINCIPAL - Trabajo/Programación */}
-      <div className="grow p-4 flex flex-col">
-        <div className="grow rounded p-4">
+      <div className="grow p-10 flex flex-col">
+        <div>
           <WorkingRegion
             variant={getWorkingVariant()}
             screen={state.currentScreen}
@@ -149,9 +149,9 @@ const Lcd = () => {
       </div>
 
       {/* REGIÓN INFERIOR */}
-      <div className="border-t border-gray-600/50">
+      <div>
         {/* Mensaje contextual */}
-        <div className="px-3 pt-2 min-h-10">
+        <div>
           {shuttingDown && (
             <div className="text-center text-sm animate-pulse font-bold"></div>
           )}
@@ -166,15 +166,6 @@ const Lcd = () => {
         {/* Barra de mensajes y batería (5% de altura) */}
         <div>
           <MessageRegion />
-        </div>
-
-        {/* Indicador de estado */}
-        <div className="text-center text-xs opacity-70 pb-2">
-          {state.currentScreen === "main_delivery" && "Pantalla Principal"}
-          {state.currentScreen === "programming" && "Modo Programación"}
-          {state.currentScreen === "therapy_selection" &&
-            "Selección de Terapia"}
-          {state.currentScreen === "options_menu" && "Menú de Opciones"}
         </div>
       </div>
 

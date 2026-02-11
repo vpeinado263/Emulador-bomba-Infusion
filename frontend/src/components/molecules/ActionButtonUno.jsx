@@ -5,7 +5,7 @@ import ChargeIndicator from "@/components/atoms/Indicadores/ChargeIndicator";
 
 const ActionButtonUno = () => {
   return (
-    <div className="flex flex-col space-y-5">
+    <div className="flex flex-col space-y-6">
       <Start />
       <Stop />
       <ChargeIndicator />

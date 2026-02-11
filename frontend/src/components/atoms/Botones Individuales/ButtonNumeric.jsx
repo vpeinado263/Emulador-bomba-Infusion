@@ -6,8 +6,8 @@ const ButtonNumeric = ({
 }) => {
   const sizeClasses = {
     normal: "w-9 h-9 text-lg",
-    large: "w-16 h-16 text-xl",
-    small: "w-9 h-9 text-base",
+    large: "w-20 h-20 text-xl",
+    small: "w-10 h-10 text-base",
   };
 
   const getButtonClass = () => {

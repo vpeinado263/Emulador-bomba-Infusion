@@ -6,14 +6,14 @@ const MessageRegion = () => {
 
   // Si está apagado, mostrar área negra sin contenido
   if (!isOn) {
-    return <div className="h-7 bg-black/20"></div>;
+    return <div></div>;
   }
 
   // Estilo para la barra de mensajes (5% de altura aprox)
   return (
     <div
       className="
-      h-8 
+      h-15 
       text-xs bg-gray-600
       flex 
       items-center 

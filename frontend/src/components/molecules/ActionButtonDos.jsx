@@ -3,7 +3,7 @@ import Silence from "@/components/atoms/Botones Individuales/Silence";
 
 const ActionButtonDos = () => {
   return (
-    <div className="flex flex-col gap-3 items-center">
+    <div className="flex flex-col space-y-3">
       <Select />
       <Silence />
     </div>

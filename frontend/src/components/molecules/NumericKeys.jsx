@@ -1,5 +1,5 @@
 import { useDevice } from "@/contexts/DeviceContext";
-import { useSelection } from "@/contexts/SelectionContext"; // Crear este contexto
+import { useSelection } from "@/contexts/SelectionContext";
 import ButtonNumeric from "@/components/atoms/Botones Individuales/ButtonNumeric";
 import { useState } from "react";
 
@@ -103,7 +103,7 @@ const NumericKeys = () => {
   return (
     <div className="space-y-4">
       {/* Teclado */}
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-3 gap-5">
         {keys.map((key) => (
           <div
             key={key.label}

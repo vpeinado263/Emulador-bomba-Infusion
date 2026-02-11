@@ -235,7 +235,7 @@ const Select = () => {
     <div className="relative">
       {/* Botón SELECT vertical */}
       <div
-        className="flex flex-col justify-between items-center bg-white hover:bg-gray-300 rounded-full text-blue-950 font-bold h-40 w-12 transition-colors duration-200"
+        className="flex flex-col justify-between items-center bg-white hover:bg-gray-300 rounded-full text-blue-950 font-bold h-39 w-15 transition-colors duration-200"
         title={getTooltip()}
       >
         {/* Flecha ARRIBA */}

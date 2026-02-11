@@ -43,7 +43,7 @@ const SoftkeysGroup = () => {
   };
 
   return (
-    <div className="flex justify-between space-x-1 px-2">
+    <div className="flex justify-between">
       {activeSoftkeys.map((softkey) => (
         <div key={softkey.id} className="flex-1 flex flex-col items-center">
           {softkey.visible ? (
@@ -54,13 +54,10 @@ const SoftkeysGroup = () => {
                 disabled={!softkey.action}
                 active={isSoftkeyActive(softkey)}
               />
-              {/* Indicador de función activa
-              {isSoftkeyActive(softkey) && (
-                <div className="mt-1 w-2 h-2 bg-green-500 rounded-full"></div>
-              )} */}
+  
             </>
           ) : (
-            <div className="h-16"></div> // Espacio para mantener alineación
+            <div></div> // Espacio para mantener alineación
           )}
         </div>
       ))}

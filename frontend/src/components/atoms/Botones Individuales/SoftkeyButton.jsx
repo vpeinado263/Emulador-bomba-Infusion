@@ -13,7 +13,7 @@ const SoftkeyButton = ({
           ${disabled ? "text-gray-600" : ""}
         `}
       >
-        <span className="w-18 h-10  screen-gradient medical-text border border-green-700">
+        <span className="w-18 h-12  screen-gradient medical-text border border-green-700">
           {label || ""}
         </span>
       </div>
