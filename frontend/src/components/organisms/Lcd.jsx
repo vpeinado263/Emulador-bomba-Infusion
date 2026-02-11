@@ -164,13 +164,8 @@ const Lcd = () => {
         </div>
 
         {/* Barra de mensajes y batería (5% de altura) */}
-        <div className="h-7">
+        <div>
           <MessageRegion />
-        </div>
-
-        {/* SOFTKEYS */}
-        <div className="px-3 py-2">
-          <SoftkeysGroup />
         </div>
 
         {/* Indicador de estado */}
@@ -181,6 +176,11 @@ const Lcd = () => {
             "Selección de Terapia"}
           {state.currentScreen === "options_menu" && "Menú de Opciones"}
         </div>
+      </div>
+
+        {/* SOFTKEYS */}
+      <div>
+        <SoftkeysGroup />
       </div>
     </div>
   );

@@ -2,7 +2,7 @@
 @import "tailwindcss";
 
 /* Definir colores personalizados */
-@theme {
+:root {
   --color-device-top: #4d3557;
   --color-device-middle: #6d4371;
   --color-device-bottom: #7a5077;

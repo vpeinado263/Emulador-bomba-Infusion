@@ -10,7 +10,7 @@ const DeviceLayout = () => {
   return (
     <div className="flex gap-6 items-start p-6 bg-white">
       {/* Lateral izquierdo - Botones físicos */}
-      <div className="flex flex-col justify-start">
+      <div>
         <ControlSet />
       </div>
 
