@@ -16,15 +16,16 @@ const ChargeIndicator = () => {
         height={60}
         className="absolute"
       />
-      
+
       {/* LED - SOLO se enciende cuando carga */}
       <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-        <div 
+        <div
           className={`
             w-3 h-3 rounded-full transition-all duration-300
-            ${isLedOn 
-              ? 'bg-green-500 shadow-lg shadow-green-500/50' 
-              : 'bg-gray-800'
+            ${
+              isLedOn
+                ? "bg-green-500 shadow-lg shadow-green-500/50"
+                : "bg-gray-800"
             }
           `}
         />

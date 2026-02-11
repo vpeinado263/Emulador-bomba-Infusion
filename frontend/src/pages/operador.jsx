@@ -264,8 +264,17 @@ const operador = () => {
         puede reducir la vida útil de la batería. Tecla Silence presionada La
         tecla [SILENCE] ha sido presionada.
       </p>
-      <h1 className="text-4xl font-bold text-gray-800"></h1>
-      <p className="max-w-xl mx-auto text-gray-600"></p>
+      <h1 className="text-4xl font-bold text-gray-800">
+        INDICADOR DE FLUIDO Símbolo de Gota de Fluido
+      </h1>
+      <p className="max-w-xl mx-auto text-gray-600">
+        El símbolo de gota de fluido, cuando parpadea, indica una infusión
+        activa en la Línea A y/o Línea B. NOTA: El Indicador de Flujo de Fluido
+        de la Línea A también parpadeará para indicar bombeo. 💧 GOTA
+        PARPADEANTE → Infusión activa en una o ambas líneas 💧 GOTA FIJA →
+        Infusión programada pero no activa 💧 GOTA APAGADA → Sin infusión
+        programada
+      </p>
       <h1 className="text-4xl font-bold text-gray-800"></h1>
       <p className="max-w-xl mx-auto text-gray-600"></p>
       <h1 className="text-4xl font-bold text-gray-800"></h1>
