@@ -253,6 +253,27 @@ const operador = () => {
         o V [Cancelar/Retroceder] para restaurar las configuraciones anteriores
         y regresar a la pantalla de Opciones.
       </p>
+      <h1 className="text-4xl font-bold text-gray-800">INDICADORES</h1>
+      <p className="max-w-xl mx-auto text-gray-600">
+        Indicador de Carga/Línea El Indicador de Carga/Línea se ilumina para
+        indicar que la batería está cargándose actualmente. NOTA: Si el
+        dispositivo está conectado a alimentación AC, con una batería instalada,
+        y el Indicador de Carga no está iluminado, contacte al soporte técnico.
+        Advertencia: Servicio de Cargador El circuito de carga no se está
+        comportando como se espera (el voltaje de carga no está cambiando) y
+        puede reducir la vida útil de la batería. Tecla Silence presionada La
+        tecla [SILENCE] ha sido presionada.
+      </p>
+      <h1 className="text-4xl font-bold text-gray-800"></h1>
+      <p className="max-w-xl mx-auto text-gray-600"></p>
+      <h1 className="text-4xl font-bold text-gray-800"></h1>
+      <p className="max-w-xl mx-auto text-gray-600"></p>
+      <h1 className="text-4xl font-bold text-gray-800"></h1>
+      <p className="max-w-xl mx-auto text-gray-600"></p>
+      <h1 className="text-4xl font-bold text-gray-800"></h1>
+      <p className="max-w-xl mx-auto text-gray-600"></p>
+      <h1 className="text-4xl font-bold text-gray-800"></h1>
+      <p className="max-w-xl mx-auto text-gray-600"></p>
     </section>
   );
 };

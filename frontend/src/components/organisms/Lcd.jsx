@@ -169,7 +169,7 @@ const Lcd = () => {
         </div>
       </div>
 
-        {/* SOFTKEYS */}
+      {/* SOFTKEYS */}
       <div>
         <SoftkeysGroup />
       </div>

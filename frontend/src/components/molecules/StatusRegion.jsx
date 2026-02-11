@@ -18,13 +18,9 @@ const StatusRegion = ({ variant }) => {
     case "active":
       return <StatusRow />;
     case "infusing":
-      return (
-        <StatusRow />
-      );
+      return <StatusRow />;
     case "ab":
-      return (
-        <StatusRow />
-      );
+      return <StatusRow />;
     default:
       // Sin variant = línea simple
       return (

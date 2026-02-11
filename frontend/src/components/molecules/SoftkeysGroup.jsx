@@ -54,7 +54,6 @@ const SoftkeysGroup = () => {
                 disabled={!softkey.action}
                 active={isSoftkeyActive(softkey)}
               />
-  
             </>
           ) : (
             <div></div> // Espacio para mantener alineación
