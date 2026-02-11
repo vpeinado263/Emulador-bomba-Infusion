@@ -99,10 +99,6 @@ const tecnicas = () => {
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
-              <span className="text-3xl">💉</span>
-              <h1 className="text-2xl font-bold text-blue-300">
-                Aprende a Colocar el Set - Plum A+
-              </h1>
             </div>
             <div className="flex items-center space-x-4">
               <button
@@ -909,26 +905,6 @@ const tecnicas = () => {
                   institucional.
                 </span>
               </div>
-            </div>
-          </div>
-        </div>
-
-        {/* NOTA FINAL */}
-        <div className="mt-8 p-6 bg-blue-900/50 rounded-xl border border-blue-500">
-          <div className="flex items-start">
-            <span className="text-blue-300 text-2xl mr-4">📘</span>
-            <div>
-              <h4 className="text-lg font-bold text-blue-300 mb-2">
-                Referencia del Manual
-              </h4>
-              <p className="text-blue-200 text-sm">
-                Sección 3.4 - Sets de Administración • Sección 3.5 - Flujo por
-                Gravedad • Sección 3.6 - Descarte
-              </p>
-              <p className="text-blue-200 text-sm mt-2">
-                El Plum A+ es compatible con una amplia gama de sets de
-                administración de la serie LifeCare Plum.
-              </p>
             </div>
           </div>
         </div>

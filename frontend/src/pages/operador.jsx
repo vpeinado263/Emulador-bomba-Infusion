@@ -39,43 +39,21 @@ const operador = () => {
 
   // ========== SECCIONES DEL MANUAL ==========
   const sections = [
-    { id: "onoff", label: "ON/OFF", icon: "⏻" },
-    { id: "start", label: "START", icon: "▶" },
-    { id: "stop", label: "STOP", icon: "⏹" },
-    { id: "silence", label: "SILENCE", icon: "🔇" },
-    { id: "select", label: "SELECT", icon: "▷" },
-    { id: "numeric", label: "TECLADO", icon: "🔢" },
-    { id: "softkeys", label: "SOFTKEYS", icon: "🎯" },
-    { id: "indicators", label: "INDICADORES", icon: "💡" },
-    { id: "rear", label: "PANEL TRASERO", icon: "🔌" },
+    { id: "onoff", label: "ON/OFF", icon: "" },
+    { id: "start", label: "START", icon: "" },
+    { id: "stop", label: "STOP", icon: "" },
+    { id: "silence", label: "SILENCE", icon: "" },
+    { id: "select", label: "SELECT", icon: "" },
+    { id: "numeric", label: "TECLADO", icon: "" },
+    { id: "softkeys", label: "SOFTKEYS", icon: "" },
+    { id: "indicators", label: "INDICADORES", icon: "" },
+    { id: "rear", label: "PANEL TRASERO", icon: "" },
   ];
 
   return (
     <div className="min-h-screen bg-linear-to-b from-gray-900 to-gray-950 text-white">
       {/* ========== HEADER ========== */}
-      <div className="bg-gray-800 border-b border-gray-700 sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
-              <span className="text-3xl">📘</span>
-              <h1 className="text-2xl font-bold text-blue-300">
-                Manual de Operación - Plum A+
-              </h1>
-            </div>
-            <div className="flex items-center space-x-6">
-              <div className="flex items-center space-x-2">
-                <ChargeIndicator />
-                <BatteryCapacitySymbol />
-              </div>
-              <div
-                className={`px-3 py-1 rounded-full text-xs ${isOn ? "bg-green-900 text-green-300" : "bg-gray-700 text-gray-400"}`}
-              >
-                {isOn ? "● ENCENDIDO" : "○ APAGADO"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+     
 
       {/* ========== NAVEGACIÓN DE SECCIONES ========== */}
       <div className="bg-gray-800/50 border-b border-gray-700 overflow-x-auto">
@@ -109,16 +87,10 @@ const operador = () => {
         {activeSection === "onoff" && (
           <section className="space-y-8">
             <div className="flex items-center space-x-4 mb-8">
-              <div className="w-16 h-16 bg-yellow-400 rounded-full flex items-center justify-center text-blue-950 font-bold text-xl">
-                ON/OFF
-              </div>
               <div>
                 <h2 className="text-3xl font-bold text-yellow-300">
                   Tecla [ENCENDIDO/APAGADO]
                 </h2>
-                <p className="text-gray-400">
-                  Control de alimentación eléctrica principal
-                </p>
               </div>
             </div>
 
@@ -127,11 +99,11 @@ const operador = () => {
               <div className="space-y-6">
                 <div className="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
                   <h3 className="text-xl font-bold text-yellow-400 mb-4">
-                    📋 Descripción
+                    Descripción
                   </h3>
                   <p className="text-gray-300 leading-relaxed">
                     La tecla [ON/OFF] se utiliza para controlar la alimentación
-                    eléctrica del Plum A+.
+                    eléctrica del la bomba de Infusión.
                   </p>
                 </div>
 
@@ -160,7 +132,7 @@ const operador = () => {
                       <span>
                         Si no se escucha el "doble pitido", la bomba se
                         encenderá automáticamente al detectar pérdida de
-                        alimentación AC.
+                        alimentación de corriente alterna.
                       </span>
                     </li>
                   </ul>
@@ -201,7 +173,7 @@ const operador = () => {
               <div className="space-y-6">
                 <div className="bg-gray-800 p-6 rounded-xl border-2 border-yellow-500">
                   <h3 className="text-xl font-bold text-yellow-400 mb-6">
-                    🎮 SIMULADOR - Botón ON/OFF
+                    SIMULADOR - Botón ON/OFF
                   </h3>
 
                   <div className="flex flex-col items-center space-y-6">
@@ -274,9 +246,6 @@ const operador = () => {
         {activeSection === "start" && (
           <section className="space-y-8">
             <div className="flex items-center space-x-4 mb-8">
-              <div className="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
-                START
-              </div>
               <div>
                 <h2 className="text-3xl font-bold text-green-300">
                   Tecla [INICIAR]
@@ -291,7 +260,7 @@ const operador = () => {
               <div className="space-y-6">
                 <div className="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
                   <h3 className="text-xl font-bold text-green-400 mb-4">
-                    ▶️ Función principal
+                    Función principal
                   </h3>
                   <p className="text-gray-300">
                     La tecla [START] se utiliza para comenzar la infusión y como
@@ -300,7 +269,7 @@ const operador = () => {
                   <div className="mt-4 p-4 bg-gray-900 rounded-lg">
                     <span className="text-blue-400 font-bold">NOTA:</span>
                     <p className="text-gray-400 text-sm mt-1">
-                      El Indicador de Flujo de Líquido de la Línea A también
+                      El Indicador de Flujo de Líquido del canal programado
                       parpadeará para indicar bombeo.
                     </p>
                   </div>
@@ -309,7 +278,7 @@ const operador = () => {
 
               <div className="bg-gray-800 p-6 rounded-xl border-2 border-green-500">
                 <h3 className="text-xl font-bold text-green-400 mb-6">
-                  🎮 SIMULADOR - Botón START
+                  SIMULADOR - Botón START
                 </h3>
                 <div className="flex flex-col items-center space-y-6">
                   <div className="transform scale-150">
@@ -346,9 +315,6 @@ const operador = () => {
         {activeSection === "stop" && (
           <section className="space-y-8">
             <div className="flex items-center space-x-4 mb-8">
-              <div className="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
-                STOP
-              </div>
               <div>
                 <h2 className="text-3xl font-bold text-red-300">
                   Tecla [DETENER]
@@ -363,7 +329,7 @@ const operador = () => {
               <div className="space-y-6">
                 <div className="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
                   <h3 className="text-xl font-bold text-red-400 mb-4">
-                    ⏹️ Funciones
+                    Funciones
                   </h3>
                   <ul className="space-y-3 text-gray-300">
                     <li className="flex items-start">
@@ -394,7 +360,7 @@ const operador = () => {
 
               <div className="bg-gray-800 p-6 rounded-xl border-2 border-red-500">
                 <h3 className="text-xl font-bold text-red-400 mb-6">
-                  🎮 SIMULADOR - Botón STOP
+                  SIMULADOR - Botón STOP
                 </h3>
                 <div className="flex flex-col items-center space-y-6">
                   <div className="transform scale-150">
@@ -410,9 +376,6 @@ const operador = () => {
         {activeSection === "silence" && (
           <section className="space-y-8">
             <div className="flex items-center space-x-4 mb-8">
-              <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
-                🔇
-              </div>
               <div>
                 <h2 className="text-3xl font-bold text-blue-300">
                   Tecla [SILENCE]
@@ -427,7 +390,7 @@ const operador = () => {
               <div className="space-y-6">
                 <div className="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
                   <h3 className="text-xl font-bold text-blue-400 mb-4">
-                    🔇 Función
+                    Función
                   </h3>
                   <p className="text-gray-300">
                     Silencia una alarma audible durante las acciones para
@@ -444,7 +407,7 @@ const operador = () => {
 
               <div className="bg-gray-800 p-6 rounded-xl border-2 border-blue-500">
                 <h3 className="text-xl font-bold text-blue-400 mb-6">
-                  🎮 SIMULADOR - Botón SILENCE
+                  SIMULADOR - Botón SILENCE
                 </h3>
                 <div className="flex flex-col items-center space-y-6">
                   <div className="transform scale-150">
@@ -460,9 +423,6 @@ const operador = () => {
         {activeSection === "select" && (
           <section className="space-y-8">
             <div className="flex items-center space-x-4 mb-8">
-              <div className="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
-                ▷
-              </div>
               <div>
                 <h2 className="text-3xl font-bold text-purple-300">
                   Tecla [SELECT]
@@ -477,7 +437,7 @@ const operador = () => {
               <div className="space-y-6">
                 <div className="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
                   <h3 className="text-xl font-bold text-purple-400 mb-4">
-                    🎯 Funciones principales
+                    Funciones principales
                   </h3>
                   <ul className="space-y-2 text-gray-300">
                     <li>• Mover cursor entre campos</li>
@@ -487,23 +447,14 @@ const operador = () => {
                     <li>• Seleccionar opciones</li>
                   </ul>
                 </div>
-                <div className="bg-red-900/50 border-l-4 border-red-500 p-4">
-                  <span className="font-bold text-red-300">
-                    ADVERTENCIA PLUM A+3:
-                  </span>
-                  <p className="text-red-200 text-sm mt-1">
-                    Cambiar peso en un dispositivo no cambia el peso en los
-                    otros dos dispositivos.
-                  </p>
-                </div>
               </div>
 
               <div className="bg-gray-800 p-6 rounded-xl border-2 border-purple-500">
                 <h3 className="text-xl font-bold text-purple-400 mb-6">
-                  🎮 SIMULADOR - Botón SELECT
+                  SIMULADOR - Botón SELECT
                 </h3>
                 <div className="flex flex-col items-center space-y-6">
-                  <div className="transform scale-150">
+                  <div className="transform scale-100">
                     <Select />
                   </div>
                   <div className="w-full bg-gray-900 p-4 rounded-lg">
@@ -524,9 +475,6 @@ const operador = () => {
         {activeSection === "numeric" && (
           <section className="space-y-8">
             <div className="flex items-center space-x-4 mb-8">
-              <div className="w-16 h-16 bg-gray-600 rounded-lg flex items-center justify-center text-white font-bold text-2xl">
-                123
-              </div>
               <div>
                 <h2 className="text-3xl font-bold text-gray-300">
                   Teclas Numéricas
@@ -541,7 +489,7 @@ const operador = () => {
               <div className="space-y-6">
                 <div className="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
                   <h3 className="text-xl font-bold text-gray-400 mb-4">
-                    🔢 Descripción
+                    Descripción
                   </h3>
                   <p className="text-gray-300">
                     Las teclas numéricas se utilizan para ingresar valores en
@@ -570,7 +518,7 @@ const operador = () => {
 
               <div className="bg-gray-800 p-6 rounded-xl border-2 border-gray-600">
                 <h3 className="text-xl font-bold text-gray-400 mb-6">
-                  🎮 SIMULADOR - Teclado Numérico
+                  SIMULADOR - Teclado Numérico
                 </h3>
                 <NumericKeys />
               </div>
@@ -582,9 +530,6 @@ const operador = () => {
         {activeSection === "softkeys" && (
           <section className="space-y-8">
             <div className="flex items-center space-x-4 mb-8">
-              <div className="w-16 h-16 bg-green-200 rounded-lg flex items-center justify-center text-gray-800 font-bold text-xl">
-                ▲
-              </div>
               <div>
                 <h2 className="text-3xl font-bold text-green-300">
                   Teclas Suaves (Softkeys)
@@ -599,7 +544,7 @@ const operador = () => {
               <div className="space-y-6">
                 <div className="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
                   <h3 className="text-xl font-bold text-green-400 mb-4">
-                    🎯 Funciones dinámicas
+                    Funciones dinámicas
                   </h3>
                   <div className="grid grid-cols-2 gap-3">
                     <div className="bg-gray-900 p-2 rounded text-center">
@@ -632,7 +577,7 @@ const operador = () => {
 
               <div className="bg-gray-800 p-6 rounded-xl border-2 border-green-500">
                 <h3 className="text-xl font-bold text-green-400 mb-6">
-                  🎮 SIMULADOR - Softkeys
+                  SIMULADOR - Softkeys
                 </h3>
                 <SoftkeysGroup />
               </div>
@@ -644,9 +589,6 @@ const operador = () => {
         {activeSection === "indicators" && (
           <section className="space-y-8">
             <div className="flex items-center space-x-4 mb-8">
-              <div className="w-16 h-16 bg-blue-400 rounded-full flex items-center justify-center text-white font-bold text-2xl">
-                💡
-              </div>
               <div>
                 <h2 className="text-3xl font-bold text-blue-300">
                   Indicadores
@@ -659,7 +601,7 @@ const operador = () => {
               {/* Indicador de Carga */}
               <div className="bg-gray-800 p-6 rounded-xl border border-gray-700">
                 <h3 className="text-lg font-bold text-yellow-400 mb-4">
-                  🔌 Carga/Línea
+                  Carga/Línea
                 </h3>
                 <div className="flex justify-center mb-4">
                   <ChargeIndicator />
@@ -672,7 +614,7 @@ const operador = () => {
               {/* Indicador de Batería */}
               <div className="bg-gray-800 p-6 rounded-xl border border-gray-700">
                 <h3 className="text-lg font-bold text-green-400 mb-4">
-                  🔋 Batería
+                  Batería
                 </h3>
                 <div className="flex justify-center mb-4">
                   <BatteryCapacitySymbol />
@@ -685,7 +627,7 @@ const operador = () => {
               {/* Indicadores de Fluido */}
               <div className="bg-gray-800 p-6 rounded-xl border border-gray-700">
                 <h3 className="text-lg font-bold text-blue-400 mb-4">
-                  💧 Gota de Fluido
+                  Gota de Fluido
                 </h3>
                 <div className="mb-4">
                   <FluidIndicators />
@@ -713,9 +655,6 @@ const operador = () => {
         {activeSection === "rear" && (
           <section className="space-y-8">
             <div className="flex items-center space-x-4 mb-8">
-              <div className="w-16 h-16 bg-gray-700 rounded-lg flex items-center justify-center text-white font-bold text-2xl">
-                🔌
-              </div>
               <div>
                 <h2 className="text-3xl font-bold text-gray-300">
                   Panel Trasero
@@ -807,7 +746,7 @@ const operador = () => {
               {/* Conectores */}
               <div className="bg-gray-800 p-6 rounded-xl border border-gray-700">
                 <h3 className="text-lg font-bold text-purple-400 mb-6">
-                  🔌 Conectores
+                  Conectores
                 </h3>
                 <div className="space-y-3">
                   <div className="flex justify-between p-3 bg-gray-900 rounded-lg">
@@ -828,7 +767,7 @@ const operador = () => {
               {/* Lector Código Barras */}
               <div className="bg-gray-800 p-6 rounded-xl border border-gray-700">
                 <h3 className="text-lg font-bold text-green-400 mb-6">
-                  📷 Barcode Wand
+                  Barcode Wand
                 </h3>
                 <div className="space-y-4">
                   <button
