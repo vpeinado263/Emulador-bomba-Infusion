@@ -16,10 +16,10 @@ const Navigation = () => {
         <nav className="hidden md:flex gap-8 items-center">
           <NavItem href="/">Inicio</NavItem>
           <NavItem href="/simulacion">Simulación</NavItem>
-          <NavItem href="/tecnicas">Técnicas UTI</NavItem>
-          <NavItem href="/protocolos">Protocolos</NavItem>
+          <NavItem href="/tecnicas">Técnicas</NavItem>
+          {/* <NavItem href="/protocolos">Protocolos</NavItem> */}
           <NavItem href="/operador">Manual</NavItem>
-          <NavItem href="/proyecto">Sobre el Proyecto</NavItem>
+          {/* <NavItem href="/proyecto">Sobre el Proyecto</NavItem> */}
         </nav>
 
         {/* Mobile button */}
@@ -43,17 +43,17 @@ const Navigation = () => {
               Simulación
             </NavItem>
             <NavItem href="/tecnicas" onClick={() => setOpen(false)}>
-              Técnicas UTI
+              Técnicas
             </NavItem>
-            <NavItem href="/protocolos" onClick={() => setOpen(false)}>
+            {/* <NavItem href="/protocolos" onClick={() => setOpen(false)}>
               Protocolos
-            </NavItem>
+            </NavItem> */}
             <NavItem href="/operador" onClick={() => setOpen(false)}>
               Manual
             </NavItem>
-            <NavItem href="/proyecto" onClick={() => setOpen(false)}>
+            {/* <NavItem href="/proyecto" onClick={() => setOpen(false)}>
               Sobre el Proyecto
-            </NavItem>
+            </NavItem> */}
           </div>
         </div>
       )}

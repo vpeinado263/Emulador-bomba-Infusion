@@ -51,7 +51,7 @@ const operador = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-linear-to-b from-gray-900 to-gray-950 text-white">
+    <div className="min-h-screen bg-linear-to-b from-white to-gray-50 text-white">
       {/* ========== HEADER ========== */}
      
 
