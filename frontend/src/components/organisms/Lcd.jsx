@@ -1,34 +1,14 @@
+// frontend/src/components/organisms/Lcd.jsx
 import { useDevice } from "@/contexts/DeviceContext";
 import { useSoftkeys } from "@/contexts/SoftkeysContext";
 import StatusRegion from "@/components/molecules/StatusRegion";
 import WorkingRegion from "@/components/molecules/WorkingRegion";
 import MessageRegion from "@/components/molecules/MessageRegion";
 import SoftkeysGroup from "@/components/molecules/SoftkeysGroup";
-import { useEffect, useState } from "react";
 
 const Lcd = () => {
   const { isOn, loading, shuttingDown, step } = useDevice();
   const { state } = useSoftkeys();
-  const [bootProgress, setBootProgress] = useState(0);
-
-  // Efecto para progreso de arranque
-  useEffect(() => {
-    if (loading) {
-      const interval = setInterval(() => {
-        setBootProgress((prev) => {
-          if (prev >= 100) {
-            clearInterval(interval);
-            return 100;
-          }
-          return prev + 10;
-        });
-      }, 300);
-
-      return () => clearInterval(interval);
-    } else {
-      setBootProgress(0);
-    }
-  }, [loading]);
 
   // ========== PANTALLA DE INICIO/APAGADO ==========
   if (!isOn || loading) {
@@ -36,57 +16,48 @@ const Lcd = () => {
       <div
         className="
         screen-gradient
-        rounded-lg
-        p-8 
-        min-h-100 
-        flex flex-col 
-        justify-center 
-        items-center
         medical-text
+        font-mono 
+        rounded-lg
+        border-2 
+        border-gray-700 
+        shadow-inner
+        min-h-105
+        flex flex-col
         relative
         crt-effect
       "
       >
-        <div className="text-center space-y-6">
+        {/* REGIÓN SUPERIOR - Vacía */}
+        <div className="border-b border-gray-600/50 p-3">
+          <StatusRegion variant="off" />
+        </div>
+
+        {/* REGIÓN PRINCIPAL - Vacía con indicador de estado */}
+        <div className="grow p-10 flex flex-col items-center justify-center">
           {loading ? (
-            <>
-              {/* Logo/Icono de arranque */}
-              <div className="relative">
-                <div className="text-5xl animate-pulse mb-2 opacity-80"></div>
-                <div className="absolute -top-2 -right-2 w-4 h-4 bg-green-600 rounded-full animate-ping"></div>
-              </div>
-
-              {/* Título */}
-              <div className="text-2xl font-bold tracking-wider"></div>
-              <div className="text-sm opacity-80"></div>
-
-              {/* Barra de progreso */}
-              <div className="w-64 mx-auto mt-6">
-                <div className="flex justify-between text-xs opacity-70 mb-1">
-                  <span></span>
-                  <span>{bootProgress}</span>
-                </div>
-                <div className="h-2 bg-gray-800/50 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-green-700 transition-all duration-300"
-                    style={{ width: `${bootProgress}%` }}
-                  />
-                </div>
-              </div>
-
-              {/* Mensaje */}
-              <div className="text-sm opacity-70 mt-4"></div>
-            </>
+            <div className="text-center space-y-4">
+            </div>
           ) : (
-            <>
-              {/* Pantalla apagada */}
-              <div className="text-5xl opacity-50 mb-4"></div>
-              <div className="text-xl font-bold opacity-70"></div>
-              <div className="text-sm opacity-60 mt-2">
-                Presione ON/OFF para encender
-              </div>
-            </>
+            <div className="text-center space-y-4">
+              <div className="text-5xl opacity-30 mb-4"></div>
+              <div className="text-xl font-bold opacity-50"></div>
+              <div className="text-sm opacity-40"></div>
+            </div>
           )}
+        </div>
+
+        {/* REGIÓN INFERIOR */}
+        <div>
+          {/* Barra de mensajes y batería - Vacía */}
+          <div>
+            <MessageRegion />
+          </div>
+        </div>
+
+        {/* SOFTKEYS - Vacías */}
+        <div>
+          <SoftkeysGroup variant="off" />
         </div>
       </div>
     );
@@ -138,32 +109,15 @@ const Lcd = () => {
       </div>
 
       {/* REGIÓN PRINCIPAL - Trabajo/Programación */}
-      <div className="grow p-10 flex flex-col">
-        <div>
-          <WorkingRegion
-            variant={getWorkingVariant()}
-            screen={state.currentScreen}
-            selectedLine={state.screenData.selectedLine}
-          />
-        </div>
+      <div className="grow p-4 flex flex-col">
+        <WorkingRegion
+          variant={getWorkingVariant()}
+          screen={state.currentScreen}
+          selectedLine={state.screenData.selectedLine}
+        />
       </div>
-
-      {/* REGIÓN INFERIOR */}
       <div>
-        {/* Mensaje contextual */}
-        <div>
-          {shuttingDown && (
-            <div className="text-center text-sm animate-pulse font-bold"></div>
-          )}
-
-          {state.screenData.showConfirmation && (
-            <div className="text-center text-sm font-bold">
-              ⚠️ {state.screenData.confirmationMessage}
-            </div>
-          )}
-        </div>
-
-        {/* Barra de mensajes y batería (5% de altura) */}
+        {/* Barra de mensajes y batería */}
         <div>
           <MessageRegion />
         </div>
