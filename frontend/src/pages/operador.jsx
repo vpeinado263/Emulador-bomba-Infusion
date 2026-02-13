@@ -51,10 +51,354 @@ const operador = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-linear-to-b from-white to-gray-50 text-white">
-      {/* ========== HEADER ========== */}
-     
+    <div>
+      <div className="min-h-screen bg-linear-to-b from-slate-50 to-white">
+        
+        {/* ========== ENCABEZADO ========== */}
+        <div className="bg-slate-800 text-white py-16 px-6">
+          <div className="max-w-4xl mx-auto text-center">
+            <span className="text-sm uppercase tracking-wider text-slate-300 border-b border-slate-600 pb-2 inline-block mb-6">
+              Formación para el personal de salud
+            </span>
+            <h1 className="text-4xl md:text-5xl font-bold mb-6">
+              Operadores de Bomba de Infusión
+            </h1>
+            <p className="text-xl text-slate-300 max-w-2xl mx-auto">
+              Personal autorizado, responsabilidades y requisitos para la operación segura del equipo
+            </p>
+          </div>
+        </div>
 
+        {/* ========== CONTENIDO PRINCIPAL ========== */}
+        <div className="max-w-5xl mx-auto px-6 py-16 space-y-16">
+          
+          {/* SECCIÓN 1: ¿QUIÉNES PUEDEN OPERAR EL EQUIPO? */}
+          <section className="space-y-6">
+            <div className="flex items-center gap-4 mb-8">
+              <h2 className="text-3xl font-bold text-slate-800">
+                Personal autorizado
+              </h2>
+            </div>
+            
+            <div className="grid md:grid-cols-2 gap-8">
+              <div className="bg-white rounded-2xl p-8 shadow-lg border border-slate-200">
+                <h3 className="text-xl font-bold text-slate-700 mb-4 flex items-center gap-2">
+                  <span className="w-2 h-6 bg-green-500 rounded-full"></span>
+                  Profesionales habilitados
+                </h3>
+                <ul className="space-y-4 text-slate-600">
+                  <li className="flex items-start gap-3">
+                    <span className="text-green-600 text-xl">✓</span>
+                    <div>
+                      <span className="font-semibold text-slate-800">Enfermeros/as</span>
+                      <p className="text-sm text-slate-500">Profesionales con título habilitante</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-green-600 text-xl">✓</span>
+                    <div>
+                      <span className="font-semibold text-slate-800">Médicos</span>
+                      <p className="text-sm text-slate-500">En áreas de cuidados intensivos, emergencias y cirugía</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-green-600 text-xl">✓</span>
+                    <div>
+                      <span className="font-semibold text-slate-800">Técnicos en enfermería</span>
+                      <p className="text-sm text-slate-500">Bajo supervisión directa del profesional a cargo</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+              
+              <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
+                <h3 className="text-xl font-bold text-slate-700 mb-4 flex items-center gap-2">
+                  <span className="w-2 h-6 bg-amber-500 rounded-full"></span>
+                  Personal en formación
+                </h3>
+                <ul className="space-y-4 text-slate-600">
+                  <li className="flex items-start gap-3">
+                    <div>
+                      <span className="font-semibold text-slate-800">Estudiantes avanzados</span>
+                      <p className="text-sm text-slate-500">Solo bajo supervisión directa y en contextos de práctica supervisada</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <div>
+                      <span className="font-semibold text-slate-800">Residentes</span>
+                      <p className="text-sm text-slate-500">Durante su rotación por servicios de alta complejidad</p>
+                    </div>
+                  </li>
+                </ul>
+                <div className="mt-6 p-4 bg-amber-50 rounded-xl border-l-4 border-amber-500">
+                  <p className="text-sm text-amber-800">
+                    <span className="font-bold">IMPORTANTE:</span> La formación práctica debe realizarse en entornos simulados o con supervisión directa antes de operar el equipo en pacientes reales.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* SECCIÓN 2: RESPONSABILIDADES DEL OPERADOR */}
+          <section className="space-y-6">
+            <div className="flex items-center gap-4 mb-8">
+              <h2 className="text-3xl font-bold text-slate-800">
+                Responsabilidades del operador
+              </h2>
+            </div>
+            
+            <div className="grid md:grid-cols-3 gap-6">
+              <div className="bg-white rounded-xl p-6 shadow-md border border-slate-200">
+                <h3 className="font-bold text-slate-800 mb-3">Verificación previa</h3>
+                <ul className="space-y-2 text-sm text-slate-600">
+                  <li className="flex items-start gap-2">• Inspeccionar el equipo antes de cada uso</li>
+                  <li className="flex items-start gap-2">• Confirmar que no haya daños visibles</li>
+                  <li className="flex items-start gap-2">• Verificar que las autopruebas se completen exitosamente</li>
+                  <li className="flex items-start gap-2">• Revisar fecha de calibración y mantenimiento</li>
+                </ul>
+              </div>
+              
+              <div className="bg-white rounded-xl p-6 shadow-md border border-slate-200">
+                <h3 className="font-bold text-slate-800 mb-3">Programación segura</h3>
+                <ul className="space-y-2 text-sm text-slate-600">
+                  <li className="flex items-start gap-2">• Verificar prescripción médica antes de programar</li>
+                  <li className="flex items-start gap-2">• Confirmar fármaco, concentración y dosis</li>
+                  <li className="flex items-start gap-2">• Doble verificación con otro profesional</li>
+                  <li className="flex items-start gap-2">• Programar y confirmar parámetros antes de iniciar</li>
+                </ul>
+              </div>
+              
+              <div className="bg-white rounded-xl p-6 shadow-md border border-slate-200">
+                <h3 className="font-bold text-slate-800 mb-3">Monitoreo y alarmas</h3>
+                <ul className="space-y-2 text-sm text-slate-600">
+                  <li className="flex items-start gap-2">• Responder a todas las alarmas de inmediato</li>
+                  <li className="flex items-start gap-2">• Verificar la causa antes de silenciar</li>
+                  <li className="flex items-start gap-2">• Monitorear periódicamente la infusión</li>
+                  <li className="flex items-start gap-2">• Registrar eventos y complicaciones</li>
+                </ul>
+              </div>
+            </div>
+            
+            <div className="mt-8 bg-slate-800 text-white rounded-2xl p-8">
+              <div className="flex items-start gap-4">
+                <div>
+                  <p className="text-lg font-medium text-slate-200 mb-2">
+                    "El operador es responsable no solo de conocer el funcionamiento técnico del equipo, 
+                    sino de garantizar que la terapia prescrita se administre de forma segura y efectiva."
+                  </p>
+                  <p className="text-sm text-slate-400">— Guía de buenas prácticas en infusión continua</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* SECCIÓN 3: REQUISITOS DE FORMACIÓN */}
+          <section className="space-y-6">
+            <div className="flex items-center gap-4 mb-8">
+              <h2 className="text-3xl font-bold text-slate-800">
+                Requisitos de formación
+              </h2>
+            </div>
+            
+            <div className="bg-white rounded-2xl p-8 shadow-lg border border-slate-200">
+              <div className="grid md:grid-cols-2 gap-8">
+                <div>
+                  <h3 className="font-bold text-slate-800 mb-4 text-lg">Conocimientos teóricos necesarios</h3>
+                  <ul className="space-y-3 text-slate-600">
+                    <li className="flex items-start gap-2">• Fundamentos de infusión intravenosa</li>
+                    <li className="flex items-start gap-2">• Cálculo de dosis y velocidades de infusión</li>
+                    <li className="flex items-start gap-2">• Farmacología de fármacos de uso intravenoso</li>
+                    <li className="flex items-start gap-2">• Principios de asepsia y técnica estéril</li>
+                    <li className="flex items-start gap-2">• Interpretación de alarmas y resolución de problemas</li>
+                  </ul>
+                </div>
+                <div>
+                  <h3 className="font-bold text-slate-800 mb-4 text-lg">Habilidades prácticas requeridas</h3>
+                  <ul className="space-y-3 text-slate-600">
+                    <li className="flex items-start gap-2">• Cebado y carga correcta del cassette</li>
+                    <li className="flex items-start gap-2">• Programación de infusiones simples y complejas</li>
+                    <li className="flex items-start gap-2">• Cambio de líneas y contenedores</li>
+                    <li className="flex items-start gap-2">• Respuesta a alarmas y situaciones de emergencia</li>
+                    <li className="flex items-start gap-2">• Mantenimiento básico y limpieza del equipo</li>
+                  </ul>
+                </div>
+              </div>
+              
+              <div className="mt-8 pt-8 border-t border-slate-200">
+                <div className="flex items-center gap-4">
+                  <div>
+                    <p className="text-slate-700">
+                      <span className="font-bold">Actualización recomendada:</span> Se recomienda capacitación anual 
+                      o ante cualquier cambio en los protocolos institucionales o versiones del equipo.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* SECCIÓN 4: CONTEXTOS DE OPERACIÓN */}
+          <section className="space-y-6">
+            <div className="flex items-center gap-4 mb-8">
+              <h2 className="text-3xl font-bold text-slate-800">
+                Contextos de operación
+              </h2>
+            </div>
+            
+            <div className="grid md:grid-cols-3 gap-6">
+              <div className="bg-linear-to-br from-purple-50 to-white p-6 rounded-xl border border-purple-100">
+                <h3 className="font-bold text-slate-800 mb-3">Unidades de Cuidados Intensivos</h3>
+                <p className="text-sm text-slate-600">
+                  Mayor complejidad, infusiones múltiples, fármacos de alto riesgo, 
+                  monitoreo continuo y respuesta inmediata a alarmas.
+                </p>
+              </div>
+              
+              <div className="bg-linear-to-br from-blue-50 to-white p-6 rounded-xl border border-blue-100">
+                <h3 className="font-bold text-slate-800 mb-3">Emergencias</h3>
+                <p className="text-sm text-slate-600">
+                  Situaciones críticas, inicio rápido de infusiones, 
+                  traslados intrahospitalarios y operación con batería.
+                </p>
+              </div>
+              
+              <div className="bg-linear-to-br from-green-50 to-white p-6 rounded-xl border border-green-100">
+                <h3 className="font-bold text-slate-800 mb-3">Hospitalización general</h3>
+                <p className="text-sm text-slate-600">
+                  Infusiones prolongadas, antibióticos, analgesia, 
+                  monitoreo periódico y menor complejidad.
+                </p>
+              </div>
+            </div>
+            
+            <div className="mt-6 p-6 bg-amber-50 rounded-xl border-l-4 border-amber-500">
+              <p className="text-sm text-amber-800">
+                <span className="font-bold">Contexto rural o baja complejidad:</span> En instituciones sin unidades de cuidados intensivos, 
+                el personal debe estar igualmente capacitado para operar el equipo en caso de pacientes críticos 
+                que requieran infusión continua durante su traslado o estabilización.
+              </p>
+            </div>
+          </section>
+
+          {/* SECCIÓN 5: SEGURIDAD DEL PACIENTE */}
+          <section className="space-y-6">
+            <div className="flex items-center gap-4 mb-8">
+              <h2 className="text-3xl font-bold text-slate-800">
+                Seguridad del paciente
+              </h2>
+            </div>
+            
+            <div className="grid md:grid-cols-2 gap-8">
+              <div className="bg-white p-8 rounded-2xl shadow-lg border border-slate-200">
+                <h3 className="text-xl font-bold text-slate-700 mb-6 flex items-center gap-2">
+                  <span className="w-2 h-6 bg-rose-500 rounded-full"></span>
+                  Verificaciones obligatorias
+                </h3>
+                <ul className="space-y-4">
+                  <li className="flex items-start gap-3">
+                    <span className="text-rose-600 text-lg font-bold">1</span>
+                    <div>
+                      <span className="font-semibold text-slate-800">Paciente correcto</span>
+                      <p className="text-sm text-slate-500">Verificar identidad mediante dos identificadores</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-rose-600 text-lg font-bold">2</span>
+                    <div>
+                      <span className="font-semibold text-slate-800">Fármaco correcto</span>
+                      <p className="text-sm text-slate-500">Comparar con prescripción médica</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-rose-600 text-lg font-bold">3</span>
+                    <div>
+                      <span className="font-semibold text-slate-800">Dosis correcta</span>
+                      <p className="text-sm text-slate-500">Verificar concentración, velocidad y volumen</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-rose-600 text-lg font-bold">4</span>
+                    <div>
+                      <span className="font-semibold text-slate-800">Vía correcta</span>
+                      <p className="text-sm text-slate-500">Confirmar acceso venoso permeable</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+              
+              <div className="bg-slate-800 text-white p-8 rounded-2xl">
+                <h3 className="text-xl font-bold text-white mb-6">Eventos adversos a prevenir</h3>
+                <ul className="space-y-4">
+                  <li className="flex items-start gap-3">
+                    <div>
+                      <span className="font-semibold text-white">Sobredosis/infradosis</span>
+                      <p className="text-sm text-slate-300">Por programación incorrecta</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <div>
+                      <span className="font-semibold text-white">Embolia gaseosa</span>
+                      <p className="text-sm text-slate-300">Por aire en la línea</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <div>
+                      <span className="font-semibold text-white">Flebitis/infiltración</span>
+                      <p className="text-sm text-slate-300">Por monitoreo insuficiente</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          {/* SECCIÓN 6: RECOMENDACIONES GENERALES */}
+          <section className="bg-slate-100 rounded-3xl p-10">
+            <h2 className="text-2xl font-bold text-slate-800 mb-6 text-center">
+              Recomendaciones generales para operadores
+            </h2>
+            
+            <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+              <div className="flex items-start gap-3">
+                <span className="text-blue-600 text-xl">✓</span>
+                <p className="text-slate-700">Nunca operar el equipo sin formación previa</p>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="text-blue-600 text-xl">✓</span>
+                <p className="text-slate-700">Siempre verificar la programación antes de iniciar</p>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="text-blue-600 text-xl">✓</span>
+                <p className="text-slate-700">Responder a todas las alarmas de inmediato</p>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="text-blue-600 text-xl">✓</span>
+                <p className="text-slate-700">Mantener actualizada la capacitación</p>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="text-blue-600 text-xl">✓</span>
+                <p className="text-slate-700">Reportar cualquier mal funcionamiento del equipo</p>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="text-blue-600 text-xl">✓</span>
+                <p className="text-slate-700">Seguir protocolos institucionales</p>
+              </div>
+            </div>
+            
+            <div className="mt-10 text-center text-sm text-slate-500 border-t border-slate-300 pt-8">
+              <p>
+                Basado en manual de operación Plum A+ y recomendaciones de buenas prácticas en infusión continua.
+              </p>
+              <p className="mt-2">
+                Material educativo - No reemplaza la formación institucional obligatoria.
+              </p>
+            </div>
+          </section>
+
+        </div>
+      </div>
+      <div className="min-h-screen bg-linear-to-b from-white to-gray-50 text-white">
+      {/* ========== HEADER ========== */}
       {/* ========== NAVEGACIÓN DE SECCIONES ========== */}
       <div className="bg-gray-800/50 border-b border-gray-700 overflow-x-auto">
         <div className="max-w-7xl mx-auto px-6">
@@ -108,8 +452,8 @@ const operador = () => {
                 </div>
 
                 <div className="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
-                  <h3 className="text-xl font-bold text-red-400 mb-4">
-                    ⚠️ NOTAS IMPORTANTES
+                  <h3 className="text-xl font-bold text-blue-800 mb-4">
+                    NOTAS IMPORTANTES
                   </h3>
                   <ul className="space-y-3 text-gray-300">
                     <li className="flex items-start">
@@ -139,8 +483,8 @@ const operador = () => {
                 </div>
 
                 <div className="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
-                  <h3 className="text-xl font-bold text-blue-400 mb-4">
-                    🔋 Encendido
+                  <h3 className="text-xl font-bold text-blue-700 mb-4">
+                    Encendido
                   </h3>
                   <div className="space-y-4">
                     <p className="text-gray-300">
@@ -227,7 +571,7 @@ const operador = () => {
 
                 <div className="bg-gray-800 p-6 rounded-xl border border-gray-700">
                   <h3 className="text-lg font-bold text-gray-300 mb-4">
-                    📌 Secuencia de apagado correcto:
+                    Secuencia de apagado correcto:
                   </h3>
                   <ol className="list-decimal list-inside space-y-2 text-gray-400 text-sm">
                     <li>Verificar que no hay infusiones activas</li>
@@ -801,7 +1145,8 @@ const operador = () => {
           </section>
         )}
       </div>
-    </div>
+      </div>
+    </div> 
   );
 };
 
