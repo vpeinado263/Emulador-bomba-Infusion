@@ -11,16 +11,18 @@
 |   |   |-- oncologicos.json
 |   |-- package.json
 |-- frontend/
-|   |-- node_modules
 |   |-- public/
 |   |   |-- icons/
 |   |   |   |-- batery.svg
 |   |   |   |-- enchufe.svg
 |   |   |   |-- lineflowindicator.svg
 |   |   |   |-- softkeybutton.svg
+|   |   |-- Agile-Nurshing.png
 |   |   |-- nurshing.ico
 |   |   |-- og-image.png
 |   |-- src/
+|   |   |-- actions/
+|   |   |   |-- softkeys.actions.js
 |   |   |-- components/
 |   |   |   |-- atoms/
 |   |   |   |   |-- Botones Individuales/
@@ -49,12 +51,9 @@
 |   |   |   |-- layouts/
 |   |   |   |   |-- DeviceLayout.jsx
 |   |   |   |   |-- LayoutApp.jsx
-|   |   |   |   |-- ScreenLayout.jsx
-|   |   |   |   |-- ScreenLayoutOff.jsx
 |   |   |   |-- molecules/
 |   |   |   |   |-- ActionButtonDos.jsx
 |   |   |   |   |-- ActionButtonsUno.jsx
-|   |   |   |   |-- ControlSet.jsx
 |   |   |   |   |-- FluidDrop.jsx
 |   |   |   |   |-- MessageRegion.jsx
 |   |   |   |   |-- NumericKeys.jsx
@@ -67,12 +66,14 @@
 |   |   |   |   |-- Footer.jsx
 |   |   |   |   |-- Lcd.jsx
 |   |   |   |   |-- Navigation.jsx
-|   |   |   |   |-- SoftkeysSelector.jsx
-|   |   |   |   |-- StartupScreen.jsx
 |   |   |   |-- seo/
 |   |   |   |   |-- Seo.jsx
 |   |   |-- contexts/
 |   |   |   |-- DeviceContext.jsx
+|   |   |   |-- SelectionContext.jsx
+|   |   |   |-- SoftkeysContext.jsx
+|   |   |-- initialStates/
+|   |   |   |-- softkeys.initialState.js
 |   |   |-- pages/
 |   |   |   |-- _app.jsx
 |   |   |   |-- _document.jsx
@@ -82,6 +83,8 @@
 |   |   |   |-- proyecto.jsx
 |   |   |   |-- simulacion.jsx
 |   |   |   |-- tecnicas.jsx
+|   |   |-- reducer/
+|   |   |   |-- softkeys.reducer.js
 |   |   |-- styles/
 |   |   |   |-- globals.css
 |   |-- .gitignore
@@ -92,7 +95,6 @@
 |   |-- package.json
 |   |-- postcss.config.js
 |   |-- prettier.config.json
-|   |-- tailwind.config.js
 |-- .gitignore
 |-- generate_tree.sh
 |-- LICENSE
