@@ -103,7 +103,7 @@ const tecnicas = () => {
             <div className="flex items-center space-x-4">
               <button
                 onClick={resetExercise}
-                className="px-4 py-2 bg-red-600 hover:bg-red-700 rounded-lg text-sm font-bold transition-all"
+                className="px-4 py-2 bg-green-900 hover:bg-red-700 rounded-lg text-sm font-bold transition-all"
               >
                 ↺ Reiniciar Ejercicio
               </button>
@@ -159,7 +159,7 @@ const tecnicas = () => {
                 <div className="flex-1">
                   <div className="flex items-center justify-between mb-2">
                     <h3 className="text-xl font-bold text-yellow-400">
-                      ⚠️ ADVERTENCIA
+                      ADVERTENCIA
                     </h3>
                     {completedSteps.includes(1) && (
                       <span className="text-green-400 text-sm">
@@ -318,7 +318,7 @@ const tecnicas = () => {
 
                   <div className="mt-4 p-3 bg-blue-900/50 rounded-lg border-l-4 border-blue-500">
                     <span className="text-sm text-blue-300">
-                      📌 NOTA: Para evitar alarmas de aire distal, confirme que
+                      NOTA: Para evitar alarmas de aire distal, confirme que
                       la bolsa de fluido esté posicionada más alta que la bomba.
                     </span>
                   </div>
@@ -677,7 +677,6 @@ const tecnicas = () => {
             {/* Estado actual del set */}
             <div className="bg-gray-800 p-6 rounded-xl border-2 border-blue-500 sticky top-24">
               <h3 className="text-xl font-bold text-blue-400 mb-6 flex items-center">
-                <span className="mr-2">📊</span>
                 Estado del Set
               </h3>
 
@@ -807,13 +806,12 @@ const tecnicas = () => {
                   onClick={checkAirAlarm}
                   className="w-full py-3 bg-blue-600 hover:bg-blue-700 rounded-lg font-bold transition-all"
                 >
-                  🔍 Verificar alarmas
+                  Verificar alarmas
                 </button>
 
                 {/* Indicador de éxito */}
                 {completedSteps.length === totalSteps && (
                   <div className="mt-6 p-6 bg-green-900 border-2 border-green-500 rounded-lg text-center animate-pulse">
-                    <span className="text-4xl block mb-3">🎉</span>
                     <h4 className="text-xl font-bold text-green-300 mb-2">
                       ¡Excelente trabajo!
                     </h4>
@@ -833,7 +831,7 @@ const tecnicas = () => {
           {/* Suspensión del control electrónico */}
           <div className="bg-gray-800 p-6 rounded-xl border border-gray-700">
             <h3 className="text-xl font-bold text-yellow-400 mb-4">
-              ⚖️ Flujo por Gravedad
+              Flujo por Gravedad
             </h3>
             <div className="space-y-3">
               <div className="flex items-center p-3 bg-gray-900 rounded-lg">
@@ -870,7 +868,7 @@ const tecnicas = () => {
           {/* Descarte del set */}
           <div className="bg-gray-800 p-6 rounded-xl border border-gray-700">
             <h3 className="text-xl font-bold text-red-400 mb-4">
-              🗑️ Descarte del Set
+              Descarte del Set
             </h3>
             <div className="space-y-3">
               <div className="flex items-center p-3 bg-gray-900 rounded-lg">
@@ -901,7 +899,7 @@ const tecnicas = () => {
               </div>
               <div className="mt-4 p-3 bg-gray-900 rounded-lg border-l-4 border-red-500">
                 <span className="text-sm text-red-400 font-bold">
-                  ⚠️ El set debe cambiarse según guías CDC o política
+                  El set debe cambiarse según guías CDC o política
                   institucional.
                 </span>
               </div>
