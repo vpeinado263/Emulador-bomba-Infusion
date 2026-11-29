@@ -20,9 +20,9 @@ const SoftkeysGroup = () => {
       CLEAR_PROGRAM: () => actions.clearProgram(),
       PAGE_UP: () => actions.pageUp(),
       PAGE_DOWN: () => actions.pageDown(),
-      NAVIGATE_CHOOSE: () => console.log("Elegir"),
-      NAVIGATE_ENTER: () => console.log("Ingresar"),
-      OPEN_VOLUME_INF: () => console.log("Abrir Vol Inf"),
+      NAVIGATE_CHOOSE: () => console.log(),
+      NAVIGATE_ENTER: () => console.log(),
+      OPEN_VOLUME_INF: () => console.log(),
     };
 
     const action = actionMap[actionType];

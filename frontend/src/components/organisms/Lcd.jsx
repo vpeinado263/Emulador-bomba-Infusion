@@ -1,4 +1,3 @@
-// frontend/src/components/organisms/Lcd.jsx
 import { useDevice } from "@/contexts/DeviceContext";
 import { useSoftkeys } from "@/contexts/SoftkeysContext";
 import StatusRegion from "@/components/molecules/StatusRegion";
@@ -7,7 +6,7 @@ import MessageRegion from "@/components/molecules/MessageRegion";
 import SoftkeysGroup from "@/components/molecules/SoftkeysGroup";
 
 const Lcd = () => {
-  const { isOn, loading, shuttingDown, step } = useDevice();
+  const { isOn, loading, step } = useDevice();
   const { state } = useSoftkeys();
 
   // ========== PANTALLA DE INICIO/APAGADO ==========
@@ -46,16 +45,12 @@ const Lcd = () => {
             </div>
           )}
         </div>
-
-        {/* REGIÓN INFERIOR */}
         <div>
-          {/* Barra de mensajes y batería - Vacía */}
-          <div>
-            <MessageRegion />
-          </div>
+        {/* Barra de mensajes y batería */}
+        <div>
+          <MessageRegion variant="on" />
         </div>
-
-        {/* SOFTKEYS - Vacías */}
+      </div>
         <div>
           <SoftkeysGroup variant="off" />
         </div>
@@ -65,23 +60,23 @@ const Lcd = () => {
 
   // ========== DETERMINAR VARIANTES ==========
   const getStatusVariant = () => {
-    if (step === 5) return "infusing";
-    if (step >= 3) return "active";
-    return "setup";
+    if (step === 5) return "";
+    if (step >= 3) return "";
+    return "";
   };
 
   const getWorkingVariant = () => {
     switch (state.currentScreen) {
-      case "therapy_selection":
-        return "therapy";
-      case "programming":
-        return "programming";
-      case "options_menu":
-        return "options";
-      case "confirmation":
-        return "confirmation";
+      case "":
+        return "";
+      case "":
+        return "";
+      case "":
+        return "";
+      case "":
+        return "";
       default:
-        return step >= 3 ? "infusing" : "setup";
+        return step >= 3 ? "" : "";
     }
   };
 

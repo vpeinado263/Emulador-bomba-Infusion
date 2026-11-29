@@ -42,8 +42,8 @@
 
   /* Efecto de pantalla médica */
   .medical-screen {
-    background: var(--gradient-screen);
-    color: var(--color-screen-text);
+    background: var(--color-screen-text);
+    color: white;
     text-shadow: 0 0 1px rgba(0, 39, 25, 0.3);
     box-shadow:
       inset 0 0 20px rgba(0, 39, 25, 0.1),

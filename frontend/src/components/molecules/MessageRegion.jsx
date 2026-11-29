@@ -14,12 +14,12 @@ const MessageRegion = () => {
     <div
       className="
       h-15 
-      text-xs bg-gray-600
+      text-xs
       flex 
       items-center 
       justify-between 
       px-1
-      medical-text
+      medical-screen
       font-medium
     "
     >
@@ -30,7 +30,7 @@ const MessageRegion = () => {
             ⚠️ {alarms[alarms.length - 1].message || alarms[alarms.length - 1]}
           </span>
         ) : (
-          <span>Ingrese valor usando el teclado</span>
+          <span></span>
         )}
       </div>
 
